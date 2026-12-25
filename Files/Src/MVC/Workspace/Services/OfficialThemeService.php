@@ -340,6 +340,23 @@ final class OfficialThemeService
         return PrivateStorage::ensure('themes/installed').'/'.$id.'.json';
     }
 
+    public function verifiedSharedInstall(string $id, string $version): bool
+    {
+        if (!preg_match('/^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/D', $id)) return false;
+        $dir = $this->locator->sharedThemesRoot() . '/' . $id;
+        if (!is_dir($dir) || is_link($dir)) return false;
+        try {
+            $file = PrivateStorage::path('themes/installed/' . $id . '.json');
+            if (!is_file($file)) return false;
+            $state = json_decode(file_get_contents($file), true);
+            return ($state['version'] ?? null) === $version
+                && ($state['origin'] ?? null) === 'official'
+                && hash_equals((string) ($state['hash'] ?? ''), $this->fingerprint($this->inventory($dir)));
+        } catch (\Throwable $error) {
+            return false;
+        }
+    }
+
     public function upgrade(array $row): bool
     {
         $id=$row['id'];

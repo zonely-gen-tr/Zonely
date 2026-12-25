@@ -164,7 +164,11 @@ final class ThemeService
             else $category = 'digital';
 
             $ownerDomain = (string)($meta['ownerDomain'] ?? $meta['domain'] ?? '');
-            $isPublic = $origin === 'core' ? true : ($origin === 'shared');
+            $platformTheme = $origin === 'core' || (
+                $origin === 'shared' && $ownerDomain === '' && class_exists(OfficialThemeService::class)
+                && (new OfficialThemeService())->verifiedSharedInstall($slug, (string) ($meta['version'] ?? ''))
+            );
+            $isPublic = $platformTheme || $origin === 'shared';
             $managedMarketplace = !empty($meta['managedMarketplace']) || strtolower(trim((string)($meta['source'] ?? ''))) === 'managed';
             $canManage = !$managedMarketplace && ($origin === 'domain' || ($origin === 'shared' && $ownerDomain !== '' && strcasecmp($ownerDomain, $this->domain) === 0));
 
@@ -196,7 +200,7 @@ final class ThemeService
                 'protected' => !$canManage,
                 'domainScoped' => $origin === 'domain',
                 'sharedPublic' => $origin === 'shared',
-                'platformTheme' => $origin === 'core',
+                'platformTheme' => $platformTheme,
                 'ownerDomain' => $ownerDomain,
                 'canManage' => $canManage,
                 'managedMarketplace' => $managedMarketplace,
