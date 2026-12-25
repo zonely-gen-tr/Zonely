@@ -38,9 +38,9 @@ if (!function_exists('ov_status_badge')) {
     {
         $suspend = (int) ($order['suspendStatus'] ?? 0);
         if ($suspend > 0) {
-            return '<span class="badge badge-light-warning">' . _('Askıda') . '</span>';
+            return '<span class="badge badge-light-warning">' . \mvc_translate('Askıda') . '</span>';
         }
-        return '<span class="badge badge-light-success">' . _('Başarılı') . '</span>';
+        return '<span class="badge badge-light-success">' . \mvc_translate('Başarılı') . '</span>';
     }
 }
 
@@ -83,7 +83,7 @@ if (!function_exists('ov_purchase_answer')) {
             return ['text' => $name !== '' ? $name : ($url !== '' ? basename($url) : '-'), 'url' => $url];
         }
         if (is_bool($answer))
-            return ['text' => $answer ? _('Evet') : _('Hayır'), 'url' => ''];
+            return ['text' => $answer ? \mvc_translate('Evet') : \mvc_translate('Hayır'), 'url' => ''];
         $value = trim((string) $answer);
         return ['text' => $value !== '' ? $value : '-', 'url' => ''];
     }
@@ -116,7 +116,7 @@ if (!function_exists('ov_apply_purchase_snapshot_pricing')) {
         $pricing['net_price'] = $net;
         $pricing['discount_amount'] = $discount;
         $pricing['discount_rate'] = $base > 0 ? round(($discount / $base) * 100, 2) : 0.0;
-        $pricing['discount_label'] = $coupon > 0 ? _('Kupon ve Diğer İndirimler') : _('Uygulanan İndirim');
+        $pricing['discount_label'] = $coupon > 0 ? \mvc_translate('Kupon ve Diğer İndirimler') : \mvc_translate('Uygulanan İndirim');
         $pricing['tax_rate'] = round(max(0, (float) ($recorded['tax_rate'] ?? 0)), 2);
         $pricing['tax_amount'] = $tax;
         $pricing['paid_total'] = $paid;
@@ -342,13 +342,13 @@ if (!function_exists('ov_campaign_price_at')) {
         }
 
         $days = [
-            'Monday' => _('Pazartesi'),
-            'Tuesday' => _('Salı'),
-            'Wednesday' => _('Çarşamba'),
-            'Thursday' => _('Perşembe'),
-            'Friday' => _('Cuma'),
-            'Saturday' => _('Cumartesi'),
-            'Sunday' => _('Pazar'),
+            'Monday' => \mvc_translate('Pazartesi'),
+            'Tuesday' => \mvc_translate('Salı'),
+            'Wednesday' => \mvc_translate('Çarşamba'),
+            'Thursday' => \mvc_translate('Perşembe'),
+            'Friday' => \mvc_translate('Cuma'),
+            'Saturday' => \mvc_translate('Cumartesi'),
+            'Sunday' => \mvc_translate('Pazar'),
         ];
         $week = $days[date('l', $timestamp)] ?? date('l', $timestamp);
         $time = date('H:i', $timestamp);
@@ -598,14 +598,14 @@ if (!function_exists('ov_build_price_summary')) {
         }
 
         $labels = [
-            'product' => _('Ürün İndirimi'),
-            'global' => _('Toplu İndirim'),
-            'campaign' => _('Kampanya İndirimi'),
-            'coupon' => _('Kupon İndirimi'),
-            'discount' => _('İndirim'),
-            'normal' => _('İndirim'),
+            'product' => \mvc_translate('Ürün İndirimi'),
+            'global' => \mvc_translate('Toplu İndirim'),
+            'campaign' => \mvc_translate('Kampanya İndirimi'),
+            'coupon' => \mvc_translate('Kupon İndirimi'),
+            'discount' => \mvc_translate('İndirim'),
+            'normal' => \mvc_translate('İndirim'),
         ];
-        $discountLabel = $sourceLabelRaw !== '' ? $sourceLabelRaw : ($labels[$source] ?? _('İndirim'));
+        $discountLabel = $sourceLabelRaw !== '' ? $sourceLabelRaw : ($labels[$source] ?? \mvc_translate('İndirim'));
 
         $bonusAmountRaw = ov_doc_value($documents, ['cashback_amount', 'bonus_credit_amount', 'bonus_credit', 'bonus_amount']);
         $bonusRateRaw = ov_doc_value($documents, ['cashback_rate', 'bonus_credit_rate', 'bonus_rate']);

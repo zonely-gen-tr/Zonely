@@ -30,16 +30,23 @@ final class ZonelyInstallSeedLocale
         'widgets' => ['title', 'description', 'content'],
     ];
 
-    public static function catalog(string $locale): array
+    public static function catalog(string $locale, bool $ui = false): array
     {
         if (preg_match('/^[a-z]{2}_[a-z]{2}$/iD', $locale))
             $locale = strtolower(substr($locale, 0, 2)) . '_' . strtoupper(substr($locale, 3, 2));
         if (!preg_match('/^[a-z]{2}_[A-Z]{2}$/D', $locale) || $locale === 'tr_TR')
             return [];
         static $cache = [];
-        if (isset($cache[$locale]))
-            return $cache[$locale];
+        $index = $locale . ($ui ? ':ui' : ':seed');
+        if (isset($cache[$index])) return $cache[$index];
         $file = dirname(__DIR__, 3) . '/Lang/' . $locale . '/LC_MESSAGES/' . $locale . '.mo';
+        if (!is_file($file)) $file = dirname(__DIR__, 3) . '/Lang/' . $locale . '.mo';
+        $cacheKey = null;
+        if ($ui && function_exists('apcu_enabled') && apcu_enabled() && is_file($file)) {
+            $cacheKey = 'zonely:mo:1:' . hash('sha256', $file . '|' . filemtime($file) . '|' . filesize($file));
+            $existing = apcu_fetch($cacheKey);
+            if (is_array($existing)) return $cache[$index] = $existing;
+        }
         $raw = @file_get_contents($file);
         if ($raw === false || strlen($raw) < 28)
             return [];
@@ -64,14 +71,22 @@ final class ZonelyInstallSeedLocale
             $value = explode("\0", substr($raw, $b[2], $b[1]))[0];
             if ($value === '' || $key === '' || $value === $key)
                 continue;
+            if ($ui) {
+                if (!str_contains($key, "\0")) $map[$key] = $value;
+                continue;
+            }
             if (str_starts_with($key, "demo\004"))
                 $demo[substr($key, 5)] = $value;
             elseif (!str_contains($key, "\004") && !str_contains($key, "\0"))
                 $map[$key] = $value;
         }
+        if ($ui) {
+            if ($cacheKey !== null) apcu_store($cacheKey, $map, 3600);
+            return $cache[$index] = $map;
+        }
         $seedFile = __DIR__ . '/install-data/' . $locale . '.json';
         $seed = is_file($seedFile) ? json_decode((string) file_get_contents($seedFile), true) : [];
-        return $cache[$locale] = array_replace($map, $demo, is_array($seed) ? $seed : []);
+        return $cache[$index] = array_replace($map, $demo, is_array($seed) ? $seed : []);
     }
 
     public static function translateValue(string $value, string $locale): string

@@ -67,9 +67,13 @@ class ZonelySiteLocale
     protected static function apply(string $locale): void
     {
         $base = dirname(__DIR__, 3) . '/Lang';
-        @putenv('LC_ALL=' . $locale . '.UTF-8');
-        @putenv('LANG=' . $locale . '.UTF-8');
-        @setlocale(LC_ALL, $locale . '.UTF-8', $locale . '.utf8', $locale);
+        if (function_exists('putenv')) {
+            @putenv('LANGUAGE=' . $locale);
+            @putenv('LANG=' . $locale . '.UTF-8');
+        }
+        if (defined('LC_MESSAGES')) {
+            @setlocale(LC_MESSAGES, $locale . '.UTF-8', $locale . '.utf8', $locale, 'C.UTF-8', 'C.utf8');
+        }
         if (function_exists('bindtextdomain')) {
             bindtextdomain($locale, $base);
             if (function_exists('bind_textdomain_codeset'))

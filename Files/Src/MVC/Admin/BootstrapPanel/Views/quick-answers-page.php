@@ -16,6 +16,6 @@ $quickAnswersMarkup = preg_replace_callback(
 ?>
 <link rel="stylesheet" href="/Files/Assets/admin-panel/bootstrap-table-controls.css?v=4">
 <link rel="stylesheet" href="/Files/Assets/admin-panel/bootstrap-quick-answers.css?v=2">
-<section class="za-quick-answers-page" data-quick-answers-page data-back-label="<?= $e(_('Geri Dön')) ?>">
+<section class="za-quick-answers-page" data-quick-answers-page data-back-label="<?= $e(\mvc_translate('Geri Dön')) ?>">
     <?= $quickAnswersMarkup ?>
 </section>

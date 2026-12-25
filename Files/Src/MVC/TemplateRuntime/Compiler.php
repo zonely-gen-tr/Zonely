@@ -3,7 +3,7 @@ namespace Zonely\MVC\TemplateRuntime;
 
 final class Compiler
 {
-    const VERSION = '80.0.4';
+    const VERSION = '80.0.5';
 
     public function compile($template, array $blocks, $wrapContext = true)
     {
@@ -38,16 +38,16 @@ final class Compiler
 
         $compiled = preg_replace_callback('/\[%\s*_\(\s*(["\'])(.*?)\1\s*\)\s*%\]/s', function ($m) {
             $text = $this->decodeQuoted($m[2], $m[1]);
-            return '<?= mvc_e(function_exists("_") ? _(' . var_export($text, true) . ') : ' . var_export($text, true) . ') ?>';
+            return '<?= mvc_e(function_exists("mvc_translate") ? mvc_translate(' . var_export($text, true) . ') : ' . var_export($text, true) . ') ?>';
         }, $compiled);
 
         $compiled = preg_replace_callback('/\[%\s*t\s+(["\'])(.*?)\1\s*%\]/s', function ($m) {
             $text = $this->decodeQuoted($m[2], $m[1]);
-            return '<?= mvc_e(function_exists("_") ? _(' . var_export($text, true) . ') : ' . var_export($text, true) . ') ?>';
+            return '<?= mvc_e(function_exists("mvc_translate") ? mvc_translate(' . var_export($text, true) . ') : ' . var_export($text, true) . ') ?>';
         }, $compiled);
         $compiled = preg_replace_callback('/\[%\s*traw\s+(["\'])(.*?)\1\s*%\]/s', function ($m) {
             $text = $this->decodeQuoted($m[2], $m[1]);
-            return '<?= function_exists("_") ? _(' . var_export($text, true) . ') : ' . var_export($text, true) . ' ?>';
+            return '<?= function_exists("mvc_translate") ? mvc_translate(' . var_export($text, true) . ') : ' . var_export($text, true) . ' ?>';
         }, $compiled);
         $compiled = preg_replace_callback('/\[%\s*value\s+([A-Za-z0-9_.-]+)\s*%\]/', function ($m) {
             return '<?= mvc_e(mvc_tpl_value(' . var_export($m[1], true) . ', get_defined_vars())) ?>';

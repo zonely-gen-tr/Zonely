@@ -1,18 +1,18 @@
 <?php
 $cardTitle = static function (string $label, string $glyph) use ($e, $icon): void { ?>
-    <h2><span class="za-glyph"><?= $icon($glyph) ?></span><?= $e(_($label)) ?></h2>
+    <h2><span class="za-glyph"><?= $icon($glyph) ?></span><?= $e(\mvc_translate($label)) ?></h2>
 <?php };
 $cardLink = static function (string $route, string $label) use ($e, $icon): void { ?>
-    <a href="/admin/<?= $e($route) ?>" class="btn za-icon-button" aria-label="<?= $e(_($label)) ?>" data-tip="<?= $e(_($label)) ?>"><?= $icon('external') ?></a>
+    <a href="/admin/<?= $e($route) ?>" class="btn za-icon-button" aria-label="<?= $e(\mvc_translate($label)) ?>" data-tip="<?= $e(\mvc_translate($label)) ?>"><?= $icon('external') ?></a>
 <?php };
 ?>
 <div class="row za-dashboard-grid za-dashboard-row" data-layout-grid="zn26OrderTertiary" data-dashboard-traffic>
     <div class="col-12 col-xl-8" data-card-key="geo-map" data-card-columns="8">
         <section class="card za-work-card h-100">
-            <header class="card-header za-card-head"><?php $cardTitle('Ülkelere göre trafik', 'globe'); ?><small class="za-muted"><?= $e(_('Son 24 saat')) ?></small></header>
+            <header class="card-header za-card-head"><?php $cardTitle('Ülkelere göre trafik', 'globe'); ?><small class="za-muted"><?= $e(\mvc_translate('Son 24 saat')) ?></small></header>
             <div class="card-body za-geo-shell">
-                <div class="za-geo-map" data-geo-map role="group" aria-label="<?= $e(_('Ülkelere göre erişim haritası')) ?>"></div>
-                <div class="za-dashboard-list" data-geo-ledger aria-label="<?= $e(_('En yoğun erişim ülkeleri')) ?>"></div>
+                <div class="za-geo-map" data-geo-map role="group" aria-label="<?= $e(\mvc_translate('Ülkelere göre erişim haritası')) ?>"></div>
+                <div class="za-dashboard-list" data-geo-ledger aria-label="<?= $e(\mvc_translate('En yoğun erişim ülkeleri')) ?>"></div>
             </div>
         </section>
     </div>
@@ -20,8 +20,8 @@ $cardLink = static function (string $route, string $label) use ($e, $icon): void
         <section class="card za-work-card h-100">
             <header class="card-header za-card-head"><?php $cardTitle('Trafik ve Güvenlik', 'shield'); ?><small class="za-muted" data-traffic-period hidden></small></header>
             <div class="card-body">
-                <div class="za-traffic-key" aria-hidden="true"><span><?= $e(_('İstekler')) ?></span><span><?= $e(_('Engellenen')) ?></span></div>
-                <div class="za-traffic-bars" data-traffic-chart role="group" aria-label="<?= $e(_('Trafik ve Güvenlik')) ?>"></div>
+                <div class="za-traffic-key" aria-hidden="true"><span><?= $e(\mvc_translate('İstekler')) ?></span><span><?= $e(\mvc_translate('Engellenen')) ?></span></div>
+                <div class="za-traffic-bars" data-traffic-chart role="group" aria-label="<?= $e(\mvc_translate('Trafik ve Güvenlik')) ?>"></div>
             </div>
         </section>
     </div>
@@ -31,9 +31,9 @@ $cardLink = static function (string $route, string $label) use ($e, $icon): void
         <section class="card za-work-card h-100" data-agenda>
             <header class="card-header za-card-head"><?php $cardTitle('Ajanda', 'calendar'); ?>
                 <div class="za-calendar-nav">
-                    <button type="button" class="btn za-icon-button za-date-prev" data-calendar-step="-1" data-tip="<?= $e(_('Önceki ay')) ?>" aria-label="<?= $e(_('Önceki ay')) ?>"><?= $icon('chevron') ?></button>
+                    <button type="button" class="btn za-icon-button za-date-prev" data-calendar-step="-1" data-tip="<?= $e(\mvc_translate('Önceki ay')) ?>" aria-label="<?= $e(\mvc_translate('Önceki ay')) ?>"><?= $icon('chevron') ?></button>
                     <strong data-calendar-month aria-live="polite"></strong>
-                    <button type="button" class="btn za-icon-button" data-calendar-step="1" data-tip="<?= $e(_('Sonraki ay')) ?>" aria-label="<?= $e(_('Sonraki ay')) ?>"><?= $icon('chevron') ?></button>
+                    <button type="button" class="btn za-icon-button" data-calendar-step="1" data-tip="<?= $e(\mvc_translate('Sonraki ay')) ?>" aria-label="<?= $e(\mvc_translate('Sonraki ay')) ?>"><?= $icon('chevron') ?></button>
                 </div>
             </header>
             <div class="card-body za-agenda-body">
@@ -42,7 +42,7 @@ $cardLink = static function (string $route, string $label) use ($e, $icon): void
                     <div class="za-calendar-grid" data-calendar-days></div>
                 </div>
                 <div>
-                    <div class="za-widget-caption"><strong data-agenda-title><?= $e(_('Yaklaşan görevler')) ?></strong><a href="/admin/schedules"><?= $e(_('Tümü')) ?></a></div>
+                    <div class="za-widget-caption"><strong data-agenda-title><?= $e(\mvc_translate('Yaklaşan görevler')) ?></strong><a href="/admin/schedules"><?= $e(\mvc_translate('Tümü')) ?></a></div>
                     <div class="za-dashboard-list" data-agenda-list aria-live="polite"></div>
                 </div>
             </div>
@@ -53,11 +53,11 @@ $cardLink = static function (string $route, string $label) use ($e, $icon): void
             <header class="card-header za-card-head"><?php $cardTitle('Sipariş Akışı', 'store'); $cardLink('orders', 'Siparişlere git'); ?></header>
             <div class="card-body">
                 <dl class="za-mini-metrics za-well-metrics">
-                    <div><dt><?= $e(_('Son kayıtlar')) ?></dt><dd data-order-total>—</dd></div>
-                    <div><dt><?= $e(_('Aktif')) ?></dt><dd data-order-active>—</dd></div>
-                    <div><dt><?= $e(_('Bekleyen')) ?></dt><dd data-order-pending>—</dd></div>
+                    <div><dt><?= $e(\mvc_translate('Son kayıtlar')) ?></dt><dd data-order-total>—</dd></div>
+                    <div><dt><?= $e(\mvc_translate('Aktif')) ?></dt><dd data-order-active>—</dd></div>
+                    <div><dt><?= $e(\mvc_translate('Bekleyen')) ?></dt><dd data-order-pending>—</dd></div>
                 </dl>
-                <div class="za-order-chart" data-order-chart role="group" aria-label="<?= $e(_('Günlük sipariş hareketi')) ?>"></div>
+                <div class="za-order-chart" data-order-chart role="group" aria-label="<?= $e(\mvc_translate('Günlük sipariş hareketi')) ?>"></div>
                 <div class="za-dashboard-list" data-order-list></div>
             </div>
         </section>
@@ -67,8 +67,8 @@ $cardLink = static function (string $route, string $label) use ($e, $icon): void
             <header class="card-header za-card-head"><?php $cardTitle('Not Defteri', 'edit'); ?></header>
             <div class="card-body">
                 <form class="za-note-form" data-note-form>
-                    <textarea class="form-control ze-plain-textarea" data-zonely-editor="plain" name="note" rows="3" maxlength="420" required aria-label="<?= $e(_('Not')) ?>" placeholder="<?= $e(_('Hızlı bir not yaz...')) ?>"></textarea>
-                    <button class="btn za-button-neutral" type="submit"><?= $icon('plus') ?> <?= $e(_('Ekle')) ?></button>
+                    <textarea class="form-control ze-plain-textarea" data-zonely-editor="plain" name="note" rows="3" maxlength="420" required aria-label="<?= $e(\mvc_translate('Not')) ?>" placeholder="<?= $e(\mvc_translate('Hızlı bir not yaz...')) ?>"></textarea>
+                    <button class="btn za-button-neutral" type="submit"><?= $icon('plus') ?> <?= $e(\mvc_translate('Ekle')) ?></button>
                 </form>
                 <div class="za-dashboard-list" data-note-list aria-live="polite"></div>
             </div>
@@ -94,9 +94,9 @@ $cardLink = static function (string $route, string $label) use ($e, $icon): void
                 <div class="za-chat-attachment" data-chat-attachment hidden></div>
                 <form class="za-chat-form" data-chat-form autocomplete="off">
                     <input type="file" name="image" accept="image/*" data-zonely-native-file hidden>
-                    <button class="btn za-icon-button" type="button" data-chat-attach data-tip="<?= $e(_('Görsel ekle')) ?>" aria-label="<?= $e(_('Görsel ekle')) ?>"><?= $icon('image') ?></button>
-                    <textarea class="form-control ze-plain-textarea" data-zonely-editor="plain" name="message" rows="1" maxlength="2000" aria-label="<?= $e(_('Mesaj')) ?>" placeholder="<?= $e(_('Sohbete mesaj gönder...')) ?>"></textarea>
-                    <button class="btn za-button-neutral" type="submit"><?= $e(_('Gönder')) ?></button>
+                    <button class="btn za-icon-button" type="button" data-chat-attach data-tip="<?= $e(\mvc_translate('Görsel ekle')) ?>" aria-label="<?= $e(\mvc_translate('Görsel ekle')) ?>"><?= $icon('image') ?></button>
+                    <textarea class="form-control ze-plain-textarea" data-zonely-editor="plain" name="message" rows="1" maxlength="2000" aria-label="<?= $e(\mvc_translate('Mesaj')) ?>" placeholder="<?= $e(\mvc_translate('Sohbete mesaj gönder...')) ?>"></textarea>
+                    <button class="btn za-button-neutral" type="submit"><?= $e(\mvc_translate('Gönder')) ?></button>
                 </form>
                 <p class="za-status" data-chat-status role="status"></p>
             </div>
@@ -120,22 +120,22 @@ $cardLink = static function (string $route, string $label) use ($e, $icon): void
         <section class="card za-work-card h-100">
             <header class="card-header za-card-head"><?php $cardTitle('Son Hareketler', 'clock'); $cardLink('supports', 'Desteklere git'); ?></header>
             <div class="card-body za-activity-columns">
-                <div><h3><?= $e(_('Yeni kullanıcılar')) ?></h3><div class="za-dashboard-list" data-recent-users></div></div>
-                <div><h3><?= $e(_('Destek talepleri')) ?></h3><div class="za-dashboard-list" data-recent-tickets></div></div>
+                <div><h3><?= $e(\mvc_translate('Yeni kullanıcılar')) ?></h3><div class="za-dashboard-list" data-recent-users></div></div>
+                <div><h3><?= $e(\mvc_translate('Destek talepleri')) ?></h3><div class="za-dashboard-list" data-recent-tickets></div></div>
             </div>
         </section>
     </div>
 </div>
 <footer class="za-layout-toolbar">
-    <button type="button" class="btn za-button-neutral" data-layout-reset data-tip="<?= $e(_('Alanları ilk haline döndür')) ?>"><?= $icon('reset') ?> <?= $e(_('Alanları sıfırla')) ?></button>
+    <button type="button" class="btn za-button-neutral" data-layout-reset data-tip="<?= $e(\mvc_translate('Alanları ilk haline döndür')) ?>"><?= $icon('reset') ?> <?= $e(\mvc_translate('Alanları sıfırla')) ?></button>
     <span class="visually-hidden" data-layout-status role="status"></span>
 </footer>
 <template data-layout-tools>
     <div class="za-layout-tools">
-        <button type="button" class="btn za-icon-button za-layout-handle" draggable="true" data-layout-handle data-tip="<?= $e(_('Kartı taşı veya boyutlandır')) ?>" aria-label="<?= $e(_('Kartı taşı veya boyutlandır')) ?>" aria-expanded="false"><?= $icon('move') ?></button>
+        <button type="button" class="btn za-icon-button za-layout-handle" draggable="true" data-layout-handle data-tip="<?= $e(\mvc_translate('Kartı taşı veya boyutlandır')) ?>" aria-label="<?= $e(\mvc_translate('Kartı taşı veya boyutlandır')) ?>" aria-expanded="false"><?= $icon('move') ?></button>
         <div class="za-layout-menu" data-layout-menu hidden>
             <?php foreach (['previous' => 'Önceki konuma taşı', 'next' => 'Sonraki konuma taşı', 'narrower' => 'Daralt', 'wider' => 'Genişlet', 'shorter' => 'Kısalt', 'taller' => 'Uzat'] as $key => $label): ?>
-                <button type="button" data-layout-command="<?= $key ?>"><?= $e(_($label)) ?></button>
+                <button type="button" data-layout-command="<?= $key ?>"><?= $e(\mvc_translate($label)) ?></button>
             <?php endforeach; ?>
         </div>
     </div>

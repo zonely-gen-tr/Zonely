@@ -31,19 +31,8 @@ final class ThemeService
             throw new \RuntimeException('Core themes directory was not found.');
         }
 
-        $this->sharedThemesRoot = $this->root . '/Files/Templates/_shared/Views/Themes';
-        if (!is_dir($this->sharedThemesRoot)
-            && !@mkdir($this->sharedThemesRoot, 0775, true)
-            && !is_dir($this->sharedThemesRoot)) {
-            throw new \RuntimeException('Shared themes directory is not writable.');
-        }
-
-        $this->domainThemesRoot = $this->root . '/Files/Templates/' . $this->domain . '/Views/Themes';
-        if (!is_dir($this->domainThemesRoot)
-            && !@mkdir($this->domainThemesRoot, 0775, true)
-            && !is_dir($this->domainThemesRoot)) {
-            throw new \RuntimeException('Domain themes directory is not writable.');
-        }
+        $this->sharedThemesRoot = $this->locator->sharedThemesRoot();
+        $this->domainThemesRoot = $this->locator->domainThemesRoot();
     }
 
     public function activeTheme()
@@ -69,13 +58,13 @@ final class ThemeService
             if ($slug !== '' && $this->isSharedCoreTheme($slug)) $slugs[$slug] = 'core';
         }
 
-        foreach ((array) @scandir($this->sharedThemesRoot) as $entry) {
+        foreach (is_dir($this->sharedThemesRoot) ? (array) @scandir($this->sharedThemesRoot) : [] as $entry) {
             if ($entry === '.' || $entry === '..' || strcasecmp($entry, 'Drawers') === 0) continue;
             $slug = PathGuard::sanitizeSlug($entry, '');
             if ($slug !== '' && $this->isPublishedSharedTheme($slug, $sharedRegistry)) $slugs[$slug] ??= 'shared';
         }
 
-        foreach ((array) @scandir($this->domainThemesRoot) as $entry) {
+        foreach (is_dir($this->domainThemesRoot) ? (array) @scandir($this->domainThemesRoot) : [] as $entry) {
             if ($entry === '.' || $entry === '..' || strcasecmp($entry, 'Drawers') === 0) continue;
             $slug = PathGuard::sanitizeSlug($entry, '');
             if ($slug === '') continue;
@@ -155,7 +144,7 @@ final class ThemeService
             $stats = $this->effectiveDirectoryStats($slug, $origin === 'domain');
             $previews = $this->discoverPreviews($slug, $meta, $origin === 'domain');
             $description = (string)($meta['description'] ?? '');
-            if ($origin === 'core' && isset($publicPreviews[strtolower($slug)])) {
+            if ($origin !== 'domain' && isset($publicPreviews[strtolower($slug)])) {
                 $publicTheme = $publicPreviews[strtolower($slug)];
                 $previews = array('light'=>$publicTheme['previewLight'], 'dark'=>$publicTheme['previewDark']);
                 foreach (['light', 'dark'] as $mode) {
@@ -533,6 +522,9 @@ final class ThemeService
             $destination = ($isPublic ? $this->sharedThemesRoot : $this->domainThemesRoot) . '/' . $slug;
             if (($updatingOwnedShared || $updatingOwnedPrivate) && is_dir($destination)) {
                 $this->removeTree($destination);
+            }
+            if (!is_dir(dirname($destination)) && !@mkdir(dirname($destination), 0775, true) && !is_dir(dirname($destination))) {
+                throw new \RuntimeException('Theme directory could not be created.');
             }
             if (!@rename($staging, $destination)) {
                 $this->copyTree($staging, $destination);

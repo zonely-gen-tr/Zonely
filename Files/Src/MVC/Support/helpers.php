@@ -198,7 +198,8 @@ if (!function_exists('mvc_theme_text')) {
         }
         $key = (string) $key;
         if (array_key_exists($key, $messages)) {
-            return $messages[$key];
+            return is_string($messages[$key]) && function_exists('mvc_translate')
+                ? mvc_translate($messages[$key]) : $messages[$key];
         }
         return $default !== null ? $default : $key;
     }
@@ -1136,7 +1137,19 @@ if (!function_exists('mvc_unified_asset_extract')) {
 
         $begin = '/*@@ZONELY_ASSET:' . $relative . '@@*/';
         $end = '/*@@END_ZONELY_ASSET@@*/';
-        $start = strpos($source, $begin);
+        static $assetOffsets = [];
+        if (!isset($assetOffsets[$fingerprint])) {
+            $offsets = [];
+            $cursor = 0;
+            while (($offset = strpos($source, '/*@@ZONELY_ASSET:', $cursor)) !== false) {
+                $last = strpos($source, '@@*/', $offset + 17);
+                if ($last === false) break;
+                $cursor = $last + 4;
+                $offsets[substr($source, $offset, $cursor - $offset)] ??= $offset;
+            }
+            $assetOffsets[$fingerprint] = $offsets;
+        }
+        $start = $assetOffsets[$fingerprint][$begin] ?? false;
         if ($start === false) {
             if ($apcuEnabled)
                 @apcu_store($apcuKey, false, 600);

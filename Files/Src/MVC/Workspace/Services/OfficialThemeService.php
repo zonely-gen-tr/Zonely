@@ -170,6 +170,22 @@ final class OfficialThemeService
         throw new RuntimeException($failure);
     }
 
+    private function installDirectory(): string
+    {
+        $root = $this->locator->coreThemesRoot();
+        if (!is_link($root) && is_dir($root) && is_writable($root)) return $root;
+        $shared = $this->locator->sharedThemesRoot();
+        $dir = Runtime::root();
+        foreach (['Files', 'Templates', '_shared', 'Views', 'Themes'] as $segment) {
+            $dir .= '/' . $segment;
+            if (is_link($dir)) throw new RuntimeException('Tema dizini geçersiz.');
+        }
+        if ((!is_dir($shared) && !@mkdir($shared, 0755, true) && !is_dir($shared)) || !is_writable($shared)) {
+            throw new RuntimeException('PHP için Files/Src/Views/Themes dizinine yazma izni gerekiyor.');
+        }
+        return $shared;
+    }
+
     public function installIfNeeded(string $id): bool
     {
         if ($this->locator->isVisible($id)) return false;
@@ -180,16 +196,17 @@ final class OfficialThemeService
         if (!$lock || !flock($lock,LOCK_EX|LOCK_NB)) throw new RuntimeException('Bu tema şu anda kuruluyor.');
         $zip=null;
         try {
-            $root=$this->locator->coreThemesRoot();
+            $root=$this->installDirectory();
             $dest=$root.'/'.$id;
             clearstatcache();
             if ($this->locator->isVisible($id)) return false;
-            foreach ([$root,$this->locator->domainThemesRoot(),Runtime::root().'/Files/Templates/_shared/Views/Themes'] as $folder) {
+            foreach ([$this->locator->coreThemesRoot(),$this->locator->domainThemesRoot(),$this->locator->sharedThemesRoot()] as $folder) {
+                if (!is_dir($folder)) continue;
                 foreach ((array)@scandir($folder) as $file) {
                     if (strcasecmp((string)$file,$id)===0) throw new RuntimeException('Aynı isimde bir tema klasörü var. Dosyalarınız korundu.');
                 }
             }
-            if (is_link($root) || !is_writable($root)) throw new RuntimeException('Tema dizinine yazma izni gerekiyor.');
+            if (is_link($root) || !is_writable($root)) throw new RuntimeException('PHP için Files/Src/Views/Themes dizinine yazma izni gerekiyor.');
             $zip=$this->archive($row,$dir);
             $this->unpack($zip,$row,$dest);
             return true;
@@ -327,6 +344,7 @@ final class OfficialThemeService
     {
         $id=$row['id'];
         $dir=$this->locator->coreThemesRoot().'/'.$id;
+        if (!is_dir($dir) && is_file($this->state($id))) $dir=$this->locator->sharedThemesRoot().'/'.$id;
         if (!is_file($dir.'/theme.json') || is_link($dir)) return false;
         $manifest=json_decode(file_get_contents($dir.'/theme.json'),true);
         if (($manifest['id']??null)!==$id || !version_compare($row['version'],$manifest['version']??'0','>')) return false;

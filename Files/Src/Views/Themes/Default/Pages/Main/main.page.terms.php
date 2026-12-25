@@ -15,7 +15,6 @@
             <h1 class="h4 mb-1">[% text:privacy_agreement %]</h1>
             <p class="small text-body-secondary mb-0">[% text:last_updated_label %] [% server:value_getpageslistener_updated_kick_primary %]</p>
         </header>
-<p class="px-4"><button type="button" data-zonely-privacy-preferences>Çerez tercihleri</button></p>
         <div class="card-body px-4 zn-agreement-content">[% server:value_get_pages_listener_privacy_html %]</div>
     </article>
             [% server:elseif_get_action_equal_sale %]

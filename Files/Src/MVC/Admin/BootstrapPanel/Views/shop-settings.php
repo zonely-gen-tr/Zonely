@@ -7,8 +7,8 @@ $csrf = new CSRF('csrf-sessions', 'csrf-token');
 $text = static fn (string $key): string => mvc_theme_text($key);
 $fields = [
     ['directPurchaseStatus', $text('admin_main_shopsettings_message'), 'switch'],
-    ['guestDirectPurchaseStatus', _('Şifresiz giriş'), 'switch', 'directPurchaseStatus',
-        _('Kullanıcı adıyla sepete ve doğrudan ödemeye devam edilir. Mağazanın etkin ve şifresiz ödemeyi destekleyen yöntemleri gösterilir. Bakiye ve sipariş geçmişi için hesap girişi gerekir.')],
+    ['guestDirectPurchaseStatus', \mvc_translate('Şifresiz giriş'), 'switch', 'directPurchaseStatus',
+        \mvc_translate('Kullanıcı adıyla sepete ve doğrudan ödemeye devam edilir. Mağazanın etkin ve şifresiz ödemeyi destekleyen yöntemleri gösterilir. Bakiye ve sipariş geçmişi için hesap girişi gerekir.')],
     ['cashName', $text('credit_item_name'), 'text', null, null, $text('credit_other')],
     ['creditbonus', $text('bonus_credit'), 'switch'],
     ['creditbonusNumber', $text('bonus_credit_alternate') . ' (%)', 'number', 'creditbonus', null, $text('as_credit_enter')],
@@ -21,9 +21,9 @@ $fields = [
     ['popularProducts', $text('products_extended'), 'switch'],
     ['filters', $text('admin_main_shopsettings_product'), 'switch'],
     ['virgulluFiyat', $text('price_other'), 'switch'],
-    ['hideCurrencySymbol', _('Para birimi sembolünü gizle'), 'switch'],
-    ['billingInformationStatus', _('Fatura bilgilerini iste'), 'switch', null,
-        _('Sipariş ve kredi ödemelerinde ad, soyad, telefon ve fatura adresi istenir. Üyeler bilgilerini profilden düzenleyebilir.')],
+    ['hideCurrencySymbol', \mvc_translate('Para birimi sembolünü gizle'), 'switch'],
+    ['billingInformationStatus', \mvc_translate('Fatura bilgilerini iste'), 'switch', null,
+        \mvc_translate('Sipariş ve kredi ödemelerinde ad, soyad, telefon ve fatura adresi istenir. Üyeler bilgilerini profilden düzenleyebilir.')],
     ['shopMailSend', $text('purchase_email_send'), 'switch'],
     ['maxSiparis', $text('orders_user'), 'count', null, null, $text('total_user_enter')],
     ['maxKredi', $text('credit_user'), 'count', null, null, $text('total_user_enter')],
@@ -49,8 +49,8 @@ if ($hasLicense) {
 
 $dependents = [];
 $switchTips = [
-    'guestDirectPurchaseStatus' => _('Bakiye ve sipariş geçmişi için hesap girişi gerekir.'),
-    'billingInformationStatus' => _('Üyeler bilgilerini profilden düzenleyebilir.'),
+    'guestDirectPurchaseStatus' => \mvc_translate('Bakiye ve sipariş geçmişi için hesap girişi gerekir.'),
+    'billingInformationStatus' => \mvc_translate('Üyeler bilgilerini profilden düzenleyebilir.'),
 ];
 foreach ($fields as $field) {
     if (isset($field[3])) $dependents[$field[3]][] = 'za-setting-row-' . $field[0];
@@ -67,7 +67,7 @@ foreach ($fields as $field) {
     <header class="card-header za-card-head">
         <h1><?= $e($title) ?></h1>
             <?php if((int)($account["id"]??0)===1):?><button type="button" class="btn btn-sm btn-light-primary flex-shrink-0" data-bs-toggle="modal" data-bs-target="#p2Connectlicense" aria-haspopup="dialog">Ürün lisansları</button><?php endif?>
-        <label class="za-settings-search"><?= $icon('search') ?><input class="form-control" type="search" data-settings-search aria-controls="za-settings-fields" aria-label="<?= $e(_('Ayar ara')) ?>" placeholder="<?= $e($text('search')) ?>"></label>
+        <label class="za-settings-search"><?= $icon('search') ?><input class="form-control" type="search" data-settings-search aria-controls="za-settings-fields" aria-label="<?= $e(\mvc_translate('Ayar ara')) ?>" placeholder="<?= $e($text('search')) ?>"></label>
     </header>
     <div id="za-settings-fields" class="card-body">
         <?php foreach ($fields as $field): ?>
@@ -93,7 +93,7 @@ foreach ($fields as $field) {
                     <?php elseif ($kind === 'period'): ?>
                         <select id="<?= $id ?>" class="form-select" name="<?= $e($name) ?>" data-tip="<?= $e($label) ?>">
                             <option value=""><?= $e($text('giveaway_copy_message_secondary')) ?></option>
-                            <?php foreach ([1 => $text('weekly'), 2 => $text('monthly'), 3 => $text('hosting_update_message_other'), 4 => _('Yıllık')] as $option => $periodLabel): ?>
+                            <?php foreach ([1 => $text('weekly'), 2 => $text('monthly'), 3 => $text('hosting_update_message_other'), 4 => \mvc_translate('Yıllık')] as $option => $periodLabel): ?>
                                 <option value="<?= $option ?>" <?= (int)($values[$name] ?? 0) === $option ? 'selected' : '' ?>><?= $e($periodLabel) ?></option>
                             <?php endforeach; ?>
                         </select>
@@ -108,7 +108,7 @@ foreach ($fields as $field) {
                 </div>
             </div>
         <?php endforeach; ?>
-        <p class="za-settings-empty za-muted" data-settings-empty role="status" hidden><?= $e(_('Aramanıza uygun ayar bulunamadı.')) ?></p>
+        <p class="za-settings-empty za-muted" data-settings-empty role="status" hidden><?= $e(\mvc_translate('Aramanıza uygun ayar bulunamadı.')) ?></p>
     </div>
     <div class="za-form-actions"><p role="status" class="za-status" data-form-status></p><button type="submit" name="updateSettings" value="1" class="btn btn-primary"><?= $e($text('save')) ?></button></div>
 </form>

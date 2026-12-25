@@ -131,6 +131,8 @@ try {
 CSS
                     . $template;
                 } elseif ($relativeLegacy === 'Pages/Main/main.page.terms.php') {
+                    $template = preg_replace('~<p\b[^>]*>\s*<button\b[^>]*\bdata-zonely-privacy-preferences\b[^>]*>[^<]*</button>\s*</p>~iu', '', $template);
+                    $template = preg_replace('~<(button|a)\b[^>]*\bdata-zonely-privacy-preferences\b[^>]*>.*?</\1>~isu', '', $template);
                     $template = str_replace(
                         '<a data-no-spa href="/kvkk">Üyelik aydınlatma metni</a> · ',
                         '',

@@ -29,6 +29,9 @@ final class PrivateStorage
 
         if ($configured === '') {
             $configured = dirname(Runtime::root()) . '/zonely-private';
+            if (!file_exists($configured) && !is_writable(dirname($configured)) && class_exists('PremiumLocal', false)) {
+                $configured = \PremiumLocal::dir() . '/workspace-storage';
+            }
         }
 
         $configured = rtrim(str_replace('\\', '/', $configured), '/');

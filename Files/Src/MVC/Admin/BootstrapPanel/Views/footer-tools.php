@@ -23,14 +23,14 @@ if ($localPanel) {
     <?php if ($panelLanguages): ?>
         <select class="form-select form-select-sm" data-panel-language
             <?= $localPanel ? 'data-demo' : 'data-endpoint="' . $e(getControllers('Languages', 'LanguagesSwitchController')) . '"' ?>
-            aria-label="<?= $e(_('Dil')) ?>">
+            aria-label="<?= $e(\mvc_translate('Dil')) ?>">
             <?php foreach ($panelLanguages as $locale => $label): ?>
                 <option value="<?= $e($locale) ?>" <?= $selectedLocale === $locale ? 'selected' : '' ?>><?= $e($label) ?></option>
             <?php endforeach; ?>
         </select>
     <?php endif; ?>
     <button class="btn za-icon-button" type="button" data-panel-appearance-open aria-haspopup="dialog"
-        aria-controls="za-appearance-drawer" aria-label="<?= $e(_('Görünüm Paketleri')) ?>">
+        aria-controls="za-appearance-drawer" aria-label="<?= $e(\mvc_translate('Görünüm Paketleri')) ?>">
         <?= $icon('droplet') ?>
     </button>
 </div>

@@ -22454,7 +22454,8 @@ document.addEventListener('zonely:editors:refresh', function() {
             headers: {
                 'X-Requested-With': 'XMLHttpRequest',
                 'X-Zonely-SPA': '1',
-                'X-Zonely-Prefetch': '1'
+                'X-Zonely-Prefetch': '1',
+                ...(window.ZonelyBootstrapCurrent?.owns(url) ? { 'X-Zonely-Panel': '1' } : {})
             }
         }).then(function (response) {
             if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -22967,6 +22968,7 @@ document.addEventListener('zonely:editors:refresh', function() {
                         html = await cachedPage.promise;
                     }
                 }
+                if (html && window.ZonelyBootstrapCurrent && !html.includes('data-panel-page')) html = null;
                 if (!html) {
                     var response = await fetch(url.href, options);
                     if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -23033,7 +23035,8 @@ document.addEventListener('zonely:editors:refresh', function() {
             } catch (error) {
                 if (seq !== navSeq || (error && error.name === 'AbortError')) return false;
                 if (window.ZonelyDebug === true && window.console && console.warn) console.warn('[Zonely Admin MVC SPA]', error);
-                window.location.assign(url.href);
+                if (push !== false && !postData && url.href !== window.location.href) window.location.assign(url.href);
+                else if (window.toastr && window.ZonelyPanelLabels) window.toastr.error(window.ZonelyPanelLabels['Bir hata oluştu. Lütfen tekrar deneyin.'] || '');
                 return false;
             } finally {
                 window.clearTimeout(progressTimer);
@@ -78311,9 +78314,12 @@ $(document).ready(function() {
         if (window.NProgress && typeof window.NProgress.start === 'function') window.NProgress.start();
 
         var formData = new FormData(this);
-        var csrfToken = $('input[name="csrf_token"]').val();
-
-        formData.append('csrf_token', csrfToken);
+        for (const name of ['usernamelogin', 'maillogin', 'usernameregister', 'namelastnameregister']) {
+            const input = this.elements.namedItem(name);
+            if (input && input.type === 'checkbox') formData.set(name, input.checked ? '1' : '0');
+        }
+        const csrfToken = document.querySelector('input[name="csrf_token"]')?.value;
+        if (csrfToken && !formData.has('csrf_token')) formData.set('csrf_token', csrfToken);
 
         $.ajax({
             url: '[% server:controller_url_settings_settings_update_controller %]',

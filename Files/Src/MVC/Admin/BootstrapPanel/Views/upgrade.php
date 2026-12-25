@@ -5,6 +5,7 @@ if (!isset($permissions, $e, $icon) || !in_array('upgrades', $permissions, true)
     return;
 }
 
+require_once dirname(__DIR__) . '/Release.php';
 $versions = [];
 $allowCheck = true;
 try {
@@ -27,11 +28,11 @@ try {
                     <?= $icon('upgrade') ?>
                 </div>
                 <div>
-                    <h4 class="h6 mb-0"><?= $e(_('Yükseltmeler')) ?></h4>
-                    <div class="small za-muted mt-1" data-release-current><?php if ($versions): ?><?= $e(_('Mevcut sürüm')) ?> <?= (int) $versions[0]['version'] ?><?php endif ?></div>
+                    <h4 class="h6 mb-0"><?= $e(\mvc_translate('Yükseltmeler')) ?></h4>
+                    <div class="small za-muted mt-1" data-release-current><?php if ($versions): ?><?= $e(\mvc_translate('Sürüm')) ?> <?= $e(\Zonely\MVC\Admin\BootstrapPanel\Release::version((int)$versions[0]['version'])) ?><?php endif ?></div>
                 </div>
             </div>
-            <button type="button" class="btn btn-primary btn-sm flex-shrink-0 d-none" data-release-install aria-haspopup="dialog"><?= $e(_('Yükselt')) ?></button>
+            <button type="button" class="btn btn-primary btn-sm flex-shrink-0 d-none" data-release-install aria-haspopup="dialog"><?= $e(\mvc_translate('Yükselt')) ?></button>
         </div>
     </div>
     <div class="card show border-0 shadow-sm">
@@ -39,19 +40,19 @@ try {
             <div class="list-group list-group-flush" data-release-list aria-live="polite" aria-busy="false">
                 <?php foreach ($versions as $i => $item): ?>
                 <div class="d-flex align-items-center justify-content-between gap-3 py-3<?= $i ? ' border-top' : '' ?>">
-                    <span class="fw-semibold"><?= $e(_('Sürüm')) ?> <?= (int) $item['version'] ?></span>
+                    <span class="fw-semibold"><?= $e(\mvc_translate('Sürüm')) ?> <?= $e(\Zonely\MVC\Admin\BootstrapPanel\Release::version((int)$item['version'])) ?></span>
                     <?php if ($item['applied'] > 0): ?>
                         <time class="ms-auto za-muted small" datetime="<?= gmdate('c', $item['applied']) ?>"><?= date('d.m.Y', $item['applied']) ?></time>
                     <?php endif ?>
                     <?php if ($i): ?>
-                        <span class="badge fw-medium p-2 bg-secondary-subtle text-secondary-emphasis"><?= $e(_('Önceki sürüm')) ?></span>
+                        <span class="badge fw-medium p-2 bg-secondary-subtle text-secondary-emphasis"><?= $e(\mvc_translate('Önceki sürüm')) ?></span>
                     <?php else: ?>
-                        <span class="badge fw-medium p-2 bg-success-subtle text-success-emphasis"><?= $e(_('Yüklü')) ?></span>
+                        <span class="badge fw-medium p-2 bg-success-subtle text-success-emphasis"><?= $e(\mvc_translate('Yüklü')) ?></span>
                     <?php endif ?>
                 </div>
                 <?php endforeach ?>
             </div>
-            <div class="py-3 text-secondary<?= $versions ? ' d-none' : '' ?>" data-release-error role="status"><?php if (!$versions): ?><?= $e(_('Sürümler alınamadı.')) ?><?php endif ?></div>
+            <div class="py-3 text-secondary<?= $versions ? ' d-none' : '' ?>" data-release-error role="status"><?php if (!$versions): ?><?= $e(\mvc_translate('Sürümler alınamadı.')) ?><?php endif ?></div>
         </div>
     </div>
 </div>

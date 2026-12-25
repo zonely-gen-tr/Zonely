@@ -51,10 +51,32 @@
             cache: 'no-store',
             headers: { 'X-Zonely-Panel-Assets': '1' }
         });
-        if (!response.ok || response.headers.get('X-Zonely-Panel-Assets') !== 'bootstrap') {
+        if (!response.ok || !adminUrl(response.url)) {
             throw new Error('Bootstrap page assets are unavailable');
         }
         const markup = new DOMParser().parseFromString(await response.text(), 'text/html');
+        if (!markup.getElementById('zonely-admin-drawer-endpoints') || markup.querySelector('#zonely_content')) {
+            throw new Error('Unexpected panel asset response');
+        }
+        const hints = [];
+        for (const source of markup.querySelectorAll('script[src]')) {
+            const url = new URL(source.getAttribute('src'), location.href);
+            if (url.origin !== location.origin) continue;
+            const hint = document.createElement('link');
+            hint.rel = 'preload';
+            hint.as = 'script';
+            hint.href = url.href;
+            hints.push(hint);
+            document.head.append(hint);
+        }
+        try {
+            await installAssets(markup);
+        } finally {
+            for (const hint of hints) hint.remove();
+        }
+    }
+
+    async function installAssets(markup) {
         for (const source of markup.querySelectorAll('link[rel="stylesheet"], script')) {
             const asset = document.createElement(source.localName);
             for (const { name, value } of source.attributes) asset.setAttribute(name, value);
@@ -86,7 +108,8 @@
             if (!nativeNavigate) throw new Error('Admin page navigation is unavailable');
             return await nativeNavigate(url.href, postData, push);
         } catch {
-            if (version === navigationVersion) location.assign(url.href);
+            if (!nativeNavigate) assetRequest = undefined;
+            if (version === navigationVersion && push && !postData && url.href !== location.href) location.assign(url.href);
             return false;
         }
     }
@@ -182,7 +205,7 @@
         const href = link.getAttribute('href');
         if (!href || href.startsWith('#') || link.matches('[data-bs-toggle],[data-bs-dismiss],[data-toggle]')) return;
         const content = document.documentElement.hasAttribute('data-bootstrap-current-content');
-        if (!content && !link.hasAttribute('data-panel-link')) return;
+        if (!content && !link.hasAttribute('data-panel-link') && !link.closest('[data-panel-sidebar], [data-panel-top-group]')) return;
         const url = previewUrl(link.matches('.theme-builder-back') ? '/admin/graphics' : link.href);
         if (!url) return;
         link.href = url.href;

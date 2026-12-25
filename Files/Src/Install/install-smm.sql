@@ -285,9 +285,9 @@ CREATE TABLE `campaings` (
 
 CREATE TABLE `cartproducts` (
   `id` int(11) NOT NULL,
-  `cart_id` int(11) NOT NULL,
+  `cart_id` int(11) NOT NULL DEFAULT 0,
   `ipAdress` text DEFAULT NULL,
-  `productid` int(11) NOT NULL,
+  `productid` int(11) NOT NULL DEFAULT 0,
   `orderid` int(11) DEFAULT NULL,
   `packets_id` int(11) DEFAULT NULL,
   `auctions_id` int(11) DEFAULT NULL,
@@ -305,7 +305,7 @@ CREATE TABLE `cartproducts` (
 
 CREATE TABLE `carts` (
   `id` int(11) NOT NULL,
-  `userid` int(11) NOT NULL,
+  `userid` int(11) NOT NULL DEFAULT 0,
   `ipAdress` text DEFAULT NULL,
   `coupon_id` int(11) DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT '1000-01-01 00:00:00'
@@ -2170,6 +2170,12 @@ CREATE TABLE `settings` (
   `creditbonus` int(3) UNSIGNED NOT NULL DEFAULT 0,
   `ssl` text DEFAULT NULL,
   `maintenance` text DEFAULT NULL,
+  `maintenance_message` TEXT DEFAULT NULL,
+  `announcement` TEXT DEFAULT NULL,
+  `announcement_message` TEXT DEFAULT NULL,
+  `announcement_color` TEXT DEFAULT NULL,
+  `voice` TEXT DEFAULT NULL,
+  `hidePublicProfiles` TINYINT(1) NOT NULL DEFAULT 0,
   `creditcheck` enum('0','1') NOT NULL DEFAULT '1',
   `tfa_status` enum('0','1') NOT NULL DEFAULT '0',
   `debug` text DEFAULT NULL,

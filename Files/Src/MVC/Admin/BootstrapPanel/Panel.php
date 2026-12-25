@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Zonely\MVC\Admin\BootstrapPanel;
 
+require_once dirname(__DIR__, 2) . '/I18n/Runtime.php';
+
 final class Panel
 {
     private const DISCOUNT_PATH = '/admin/shop/discounts';
@@ -143,7 +145,7 @@ final class Panel
         if (\zonely_admin_canonical_route($match[1]) === 'graphics')
             return null;
         if ($path === '/admin/lottery' && defined('ZONELY_LOTTERY_REVIEW'))
-            return ['/admin/lottery', _('Piyango'), 'misc', null];
+            return ['/admin/lottery', \mvc_translate('Piyango'), 'misc', null];
         if (rtrim($path, '/') === self::MAIL_SETTINGS_PATH)
             return ['/admin/mail', 'Mail Ayarları', 'mail', 'mail'];
         if (rtrim($path, '/') === self::MAIL_BULK_PATH)
@@ -183,7 +185,8 @@ final class Panel
             return false;
         if ($mode === null &&
             ($_SERVER['HTTP_X_ZONELY_SPA'] ?? '') === '1' &&
-            ($_SERVER['HTTP_X_ZONELY_PANEL'] ?? '') !== '1')
+            ($_SERVER['HTTP_X_ZONELY_PANEL'] ?? '') !== '1' &&
+            ($_SERVER['HTTP_X_ZONELY_PREFETCH'] ?? '') !== '1')
             return false;
 
         return $mode === null || $mode === 'bootstrap';
@@ -268,6 +271,10 @@ final class Panel
             return false;
         }
 
+        require_once __DIR__ . '/Release.php';
+        if ($db instanceof \PDO && in_array('settings', $permissions, true)) {
+            Release::initialize($db);
+        }
         header('Cache-Control: private, no-store');
         header('Vary: X-Zonely-Panel', false);
         header('X-Zonely-Panel: bootstrap');
@@ -278,7 +285,7 @@ final class Panel
             return true;
         }
 
-        $title = _($label);
+        $title = \mvc_translate($label);
         $e = [self::class, 'escape'];
         $icon = [self::class, 'icon'];
         if ($userAction) {
@@ -308,7 +315,7 @@ final class Panel
         } elseif ($currentPage && $view !== 'upgrade') {
             $parentPath = $currentPage[0];
             if ($requestPath === '/admin/auctions/servers/create') {
-                $title = _('Sunucu Ekle');
+                $title = \mvc_translate('Sunucu Ekle');
                 $renderPage = static function () use ($account, $settings, $db): bool {
                     require_once __ROOT__ . '/Files/Src/MVC/Drawers/bootstrap.php';
                     $markup = \Zonely\MVC\Drawers\Core\DrawerKernel::instance()->renderer()->render('auction_servers', [
@@ -330,13 +337,13 @@ final class Panel
             }
             $punishmentForm = rtrim($requestPath, '/') === '/admin/banneds/forms/drawer_banneds_add';
             if ($punishmentForm)
-                $title = _('Kullanıcıyı Engelle');
+                $title = \mvc_translate('Kullanıcıyı Engelle');
             $transfer = $parentPath === '/admin/database' && in_array('convert', $permissions, true)
                 ? self::captureCurrentPage('/admin/convert', static fn() => $renderPage('convert'))
                 : null;
             $pageContent = $punishmentForm ? '' : self::captureCurrentPage($requestPath, $renderPage);
             if ($transfer !== null && $pageContent !== null) {
-                $transferLabel = $e(_('Veri Aktarımı'));
+                $transferLabel = $e(\mvc_translate('Veri Aktarımı'));
                 $pageContent = strtr($pageContent, [
                     '<!-- dbm-transfer-tab -->' => '<li class="nav-item" role="presentation"><button type="button" class="nav-link btn btn-active-light btn-color-muted" id="dbmTransferTab" data-bs-toggle="tab" data-bs-target="#dbmTransferPane" role="tab" aria-controls="dbmTransferPane">' . $transferLabel . '</button></li>',
                     '<!-- dbm-transfer-pane -->' => '<section class="tab-pane fade" id="dbmTransferPane" role="tabpanel" aria-labelledby="dbmTransferTab">' . $transfer . '</section>',
@@ -344,7 +351,7 @@ final class Panel
             }
             if ($pageContent === null) {
                 http_response_code(404);
-                $pageContent = '<p role="status">' . $e(_('Sayfa bulunamadı.')) . '</p>';
+                $pageContent = '<p role="status">' . $e(\mvc_translate('Sayfa bulunamadı.')) . '</p>';
             }
         }
         if ($view === 'orders-list') {

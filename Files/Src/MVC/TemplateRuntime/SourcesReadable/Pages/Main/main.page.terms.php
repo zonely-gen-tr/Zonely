@@ -35,11 +35,7 @@ unset($__mvcFragmentVars);
     ],
     'value_get_pages_listener_privacy_html' => [
         'kind' => 'php',
-        'code' => 'echo $getPagesListener["htmlGizlilik"];
-if (!empty($getAccount["id"]) && !empty($getAccount["loginToken"])) {
-    echo \'<p class="mt-3"><a data-no-spa="true" href="/Files/Controllers/ControllersAll.php?main=ZonelyPrivacy&amp;container=Requests">\',
-        htmlspecialchars(_("Başvurularım"), ENT_QUOTES, "UTF-8"), "</a></p>";
-}',
+        'code' => 'echo $getPagesListener["htmlGizlilik"];',
     ],
     'elseif_get_action_equal_sale' => [
         'kind' => 'php',
