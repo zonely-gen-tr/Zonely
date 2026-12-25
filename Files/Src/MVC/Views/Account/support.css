@@ -1,0 +1,155 @@
+/* Shared by storefront themes. Keep editor tools, uploads and ticket actions. */
+#support_create.zn-support-create-drawer {width:min(760px,100vw)!important;max-width:100vw;background:var(--bs-body-bg,#fff);color:var(--bs-body-color,#212529)}
+#support_create .offcanvas-header,#support_create .offcanvas-footer {flex-shrink:0;padding:20px 24px;border-color:var(--bs-border-color,#ddd)}
+#support_create .offcanvas-body {padding:24px;overflow-y:auto;min-height:0}
+#support_create .offcanvas-footer {display:flex;justify-content:flex-end;gap:12px;border-top:1px solid var(--bs-border-color,#ddd)}
+#support_create .form-group.row {display:block;margin-bottom:20px!important}
+#support_create .form-group.row>[class*="col-"] {width:100%;max-width:100%}
+#support_create .col-form-label {padding:0 0 8px;font-weight:600}
+#support_create textarea {min-height:160px}
+#drawer_supports_edit {width:min(900px,100vw)!important;max-width:100vw}
+#drawer_supports_edit .support-drawer-card {height:100dvh;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+#drawer_supports_edit .card-header {padding:18px 22px;flex-shrink:0;gap:12px;flex-wrap:wrap;min-height:72px}
+#drawer_supports_edit .card-toolbar {flex-wrap:wrap;gap:8px!important}
+#drawer_supports_edit .support-messages-scroll {min-height:120px;flex:1 1 auto;overflow:auto;overscroll-behavior:contain;padding:20px 24px}
+#drawer_supports_edit .support-messages-scroll img {max-width:100%;height:auto}
+#drawer_supports_edit .support-messages-scroll :is(p,a,pre) {overflow-wrap:anywhere}
+#drawer_supports_edit .support-compose-footer {flex:0 0 auto;padding:16px 22px;max-height:48dvh;overflow:auto;border-top:1px solid var(--bs-border-color,#ddd)}
+html body #drawer_supports_edit[id] .card-footer.support-compose-footer {display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;flex:0 1 auto!important;min-height:0!important;max-height:52dvh!important;overflow:hidden!important}
+html body #drawer_supports_edit[id] .support-compose-editor {width:100%!important;flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain}
+#drawer_supports_edit .support-compose-actions {width:100%!important;flex:0 0 auto!important;min-height:40px!important;position:relative!important}
+#drawer_supports_edit .support-messages-scroll {flex:1 1 0!important;min-height:0!important}
+#drawer_supports_edit .support-compose-actions {display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:12px}
+#drawer_supports_edit .support-typing-section {padding:0 22px!important;min-height:0;margin:0!important}
+#drawer_supports_edit .fr-wrapper {max-height:22dvh;overflow-y:auto}
+#drawer_supports_edit .fr-box,#support_create .fr-box {min-width:0;max-width:100%}
+body:has(#support_create.show) #zonely_aside,body:has(#drawer_supports_edit:is(.drawer-on,.zonely-drawer-on,.show)) #zonely_aside {z-index:0!important}
+#latest_supports {width:100%!important}
+/* Wide admin order/payment tables keep every column inside their own viewport. */
+#sonlisanslar_wrapper,#historiesTable_wrapper,#historyTable_wrapper,.dataTables_wrapper:has(> #sonlisanslar),.dataTables_wrapper:has(> #historyTable) {min-width:0;max-width:100%;overflow-x:auto!important;overscroll-behavior-x:contain}
+#sonlisanslar {width:100%!important;min-width:1150px;table-layout:auto}
+#sonlisanslar th,#sonlisanslar td {vertical-align:middle;white-space:normal;overflow-wrap:break-word}
+#sonlisanslar td:nth-child(3) {width:64px;min-width:64px}
+#sonlisanslar td:nth-child(3) .symbol {width:44px;height:44px}
+#sonlisanslar td:nth-child(3) img {max-width:44px;max-height:44px}
+#sonlisanslar td:nth-child(4) {min-width:130px;max-width:190px}
+#sonlisanslar td:nth-child(5) {min-width:160px;max-width:250px}
+#sonlisanslar td:nth-child(n+6) {min-width:100px}
+/* Match the shared admin editor without per-theme borders or blur on typing. */
+html body .ai-ed-shell {backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:1px solid var(--bs-border-color,rgba(128,128,128,.2))!important;border-radius:12px}
+html body .ai-ed-shell .fr-element.fr-view {outline:none!important;box-shadow:none!important;border:0!important;text-align:start}
+html body .ai-ed-shell .fr-box,html body .ai-ed-shell .fr-wrapper {outline:none!important;border:0!important}
+html body .ai-ed-shell .fr-counter {display:none!important}
+#support_create .select2-container {width:100%!important;max-width:100%}
+#support_create .select2-selection {min-height:46px;display:flex;align-items:center}
+#support_create .select2-selection__rendered {width:100%;text-align:start}
+#support_create .offcanvas-header .btn-close {background-image:none!important;position:relative!important;display:grid!important;place-items:center;flex:0 0 36px;font-size:25px;color:inherit;opacity:.8}
+#support_create .offcanvas-header .btn-close>* {display:none!important}
+#support_create .offcanvas-header .btn-close::before {content:none!important;display:none!important}
+#support_create .offcanvas-header .btn-close::after {all:unset!important;content:'×'!important;display:block!important;font:25px/1 Arial,sans-serif!important;color:inherit!important}
+#zn-dashboard-root .zn26-order-flow-body {min-height:0;min-width:0;grid-template-rows:auto 142px minmax(0,1fr)}
+#zn-dashboard-root .zn26-order-recent {min-width:0;max-height:240px;overflow:auto;overscroll-behavior:contain;align-content:start}
+#zn-dashboard-root .zn26-order-row {grid-template-columns:7px minmax(0,1fr) minmax(0,32%)}
+#zn-dashboard-root .zn26-order-row>span:last-child {overflow:hidden;text-overflow:ellipsis;text-align:right}
+#statsTopUsers td {vertical-align:middle;padding:14px 12px;white-space:nowrap}
+#statsTopUsers td:first-child {min-width:180px;max-width:300px;white-space:normal}
+#statsTopUsers .zn-stats-user {gap:12px!important;min-width:0}
+#statsTopUsers .zn-stats-user .symbol {width:36px;height:36px;flex:0 0 36px;overflow:hidden;border-radius:8px}
+#statsTopUsers .zn-stats-user img {width:36px!important;height:36px!important;object-fit:cover}
+#statsTopUsers .zn-stats-user>div:last-child {min-width:0;overflow:hidden;overflow-wrap:anywhere}
+#statsTopUsers .zn-stats-user a {font-weight:600;color:var(--bs-body-color,inherit);text-decoration:none}
+@media(max-width:600px){#drawer_supports_edit .card-header,#drawer_supports_edit .support-compose-footer,#drawer_supports_edit .support-messages-scroll {padding:14px}#support_create .offcanvas-body {padding:16px}#drawer_supports_edit .support-meta-pill {font-size:11px}#drawer_supports_edit .support-compose-actions .btn {padding:10px 12px}}
+
+/* Shared full-page ticket layout across storefront themes. */
+html body #drawer_supports_edit.developer-support-ticket {
+    width:100% !important; max-width:100%; min-width:0; box-sizing:border-box;
+}
+html body #drawer_supports_edit.developer-support-ticket .support-drawer-card {
+    height:auto; min-height:0; border:1px solid var(--bs-border-color); border-radius:14px;
+    background:var(--bs-body-bg); overflow:hidden !important;
+}
+html body #drawer_supports_edit.developer-support-ticket .card-header {
+    padding:12px 16px; min-height:0; border-bottom:1px solid var(--bs-border-color);
+}
+.developer-support-ticket .support-status-pill:has(.zn-account-status) {
+    padding:0; border:0; background:transparent; font-size:1em;
+}
+html body #drawer_supports_edit.developer-support-ticket :is(.support-category-pill,.support-date-pill) > .badge {
+    padding:0; border:0; background:transparent !important;
+    color:var(--bs-body-color,#212529) !important;
+}
+.developer-support-ticket .developer-ticket-columns {gap:12px; padding:14px}
+html body #drawer_supports_edit.developer-support-ticket .developer-ticket-columns .support-messages-scroll {
+    padding:14px; min-width:0; border:1px solid var(--bs-border-color);
+    border-radius:10px; background:var(--bs-tertiary-bg,var(--bs-body-bg));
+    max-height:clamp(10rem, 46dvh, 28rem) !important;
+    overflow-x:hidden !important; overflow-y:auto !important;
+    overscroll-behavior-y:contain; scrollbar-gutter:stable;
+}
+.developer-support-ticket .support-top-row {margin-bottom:12px}
+.developer-support-ticket .support-top-left {margin:0; overflow-wrap:anywhere}
+.developer-support-ticket .support-messages-scroll > .separator {margin:10px 0 14px !important}
+.developer-support-ticket :is(#firstMessageContainer2,#messagesContainer2) > div {
+    margin-bottom:12px !important; min-width:0;
+}
+.developer-support-ticket :is(#firstMessageContainer2,#messagesContainer2) > div > .flex-column {
+    min-width:0; max-width:min(100%, 40rem);
+}
+.developer-support-ticket :is(#firstMessageContainer2,#messagesContainer2) .d-flex.align-items-center.mb-2 {
+    gap:7px; flex-wrap:wrap; margin-bottom:4px !important; min-width:0;
+}
+.developer-support-ticket :is(#firstMessageContainer2,#messagesContainer2) .align-middle {
+    gap:6px 10px; flex-wrap:wrap; min-width:0;
+}
+.developer-support-ticket :is(#firstMessageContainer2,#messagesContainer2) :is(.symbol,.symbol > img) {
+    width:28px !important; height:28px !important;
+}
+.developer-support-ticket :is(#firstMessageContainer2,#messagesContainer2) .symbol {
+    margin:0 !important; flex:0 0 28px;
+}
+.developer-support-ticket :is(#firstMessageContainer2,#messagesContainer2) .user-span {font-size:.87rem}
+.developer-support-ticket :is(#firstMessageContainer2,#messagesContainer2) .align-middle > p {
+    margin:0 !important; color:var(--bs-secondary-color) !important; font-size:.76rem !important;
+}
+html body #drawer_supports_edit.developer-support-ticket [data-zonely-element="message-text"] {
+    display:block; padding:8px 12px !important; min-width:0; min-height:0;
+    max-width:100%; border:1px solid var(--bs-border-color); border-radius:10px !important;
+    background:var(--bs-body-bg) !important; color:var(--bs-body-color) !important;
+    text-align:start !important; font-size:.92rem; font-weight:400 !important;
+    line-height:1.5; overflow-wrap:anywhere;
+}
+html body #drawer_supports_edit.developer-support-ticket .justify-content-end [data-zonely-element="message-text"] {
+    border-color:color-mix(in srgb, var(--bs-primary) 35%, var(--bs-border-color));
+    background:color-mix(in srgb, var(--bs-primary) 12%, var(--bs-body-bg)) !important;
+}
+.developer-support-ticket [data-zonely-element="message-text"] > :first-child {margin-top:0}
+.developer-support-ticket [data-zonely-element="message-text"] > :last-child {margin-bottom:0}
+.developer-support-ticket [data-zonely-element="message-text"] :is(img,pre) {max-width:100%; overflow:auto}
+.developer-support-ticket .developer-ticket-sidebar {padding:12px; min-width:0; border-radius:10px}
+.developer-support-ticket .developer-ticket-sidebar .chips > .text-muted {background:transparent; padding:0}
+html body #drawer_supports_edit.developer-support-ticket .support-typing-section {
+    padding:0 14px !important; margin:0 !important;
+}
+.developer-support-ticket .support-typing-section .typing-indicator {
+    display:inline-flex; align-items:center; gap:6px; padding:4px 0; line-height:1.35;
+}
+.developer-support-ticket .support-typing-section :is(.typing-avatar,.typing-avatar img) {
+    width:22px !important; height:22px !important; object-fit:cover; border-radius:5px;
+}
+.developer-support-ticket .support-typing-section {font-size:.8rem; color:var(--bs-secondary-color)}
+html body #drawer_supports_edit.developer-support-ticket .support-compose-footer {
+    padding:12px 14px; background:var(--bs-body-bg);
+}
+html body #drawer_supports_edit.developer-support-ticket .support-compose-editor :is(textarea,.fr-element) {
+    min-height:64px !important; padding:10px 12px !important;
+}
+html body #drawer_supports_edit.developer-support-ticket .support-compose-editor :is(textarea,.fr-wrapper) {
+    max-height:clamp(84px, 22dvh, 144px) !important; overflow-y:auto !important;
+}
+@media(min-width:992px) {
+    .developer-support-ticket .developer-ticket-columns {grid-template-columns:minmax(0,1fr) clamp(11rem,21%,15rem)}
+}
+@media(max-width:600px) {
+    .developer-support-ticket .developer-ticket-columns {padding:9px; gap:8px}
+    html body #drawer_supports_edit.developer-support-ticket .developer-ticket-columns .support-messages-scroll {padding:10px}
+}

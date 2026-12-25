@@ -1,0 +1,43 @@
+{
+  "id": "Default",
+  "name": "Default",
+  "version": "5.1.1",
+  "author": "Zonely",
+  "description": "Start a Zonely community with illustrated news cards, player rankings and a familiar light or dark layout.",
+  "public": true,
+  "supports": {
+    "light": true,
+    "dark": true
+  },
+  "category": "digital",
+  "extends": "",
+  "base": true,
+  "role": "base",
+  "storageMode": "standalone",
+  "assetMode": "php-static",
+  "interiorFramework": "bootstrap",
+  "previewLight": "Assets/img/preview-light.png",
+  "previewDark": "Assets/img/preview-dark.png",
+  "previewAccent": "#6c38ac",
+  "localizedDescriptions": {
+    "cs_CZ": "Jednoduchý a vyvážený motiv.",
+    "de_DE": "Ein schlichtes, ausgewogenes Theme.",
+    "en_US": "Start a Zonely community with illustrated news cards, player rankings and a familiar light or dark layout.",
+    "es_ES": "Un tema sencillo y equilibrado.",
+    "fr_FR": "Un thème sobre et équilibré.",
+    "hi_IN": "एक सरल और संतुलित थीम।",
+    "hu_HU": "Letisztult, kiegyensúlyozott téma.",
+    "it_IT": "Un tema semplice ed equilibrato.",
+    "ja_JP": "すっきりした、バランスの良いテーマ。",
+    "nb_NO": "Et enkelt og balansert tema.",
+    "nl_NL": "Een eenvoudig, evenwichtig thema.",
+    "pl_PL": "Prosty, harmonijny motyw.",
+    "pt_BR": "Um tema simples e equilibrado.",
+    "ro_RO": "O temă simplă și echilibrată.",
+    "ru_RU": "Лаконичная и сбалансированная тема.",
+    "sv_SE": "Ett enkelt och balanserat tema.",
+    "tr_TR": "Sade ve dengeli bir tema.",
+    "vi_VN": "Một giao diện đơn giản và cân đối.",
+    "zh_CN": "简洁均衡的主题。"
+  }
+}

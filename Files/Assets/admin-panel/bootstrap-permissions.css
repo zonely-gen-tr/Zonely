@@ -1,0 +1,1208 @@
+/* ==========================================================================
+   ROLE FORMS
+   Role tabs, badge previews, and permission rows share the drawer palette.
+   ========================================================================== */
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot {
+    position: relative;
+    --flow-pos: 0%
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .hidden {
+    display: none !important
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .kt-style-switch {
+    gap: .5rem;
+    flex-wrap: wrap
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .live-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .9rem 1.1rem;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .03));
+    border: 1px solid rgba(255, 255, 255, .08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .25)
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .live-left {
+    display: flex;
+    align-items: center;
+    gap: .75rem
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: #3a4456;
+    display: inline-block
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .name-chip {
+    font-weight: 800
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .name-grad {
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .name-glow {
+    text-shadow: 0 0 4px var(--glow1, rgba(255, 255, 255, .12)), 0 0 8px var(--glow2, rgba(255, 255, 255, .08));
+    filter: drop-shadow(0 0 2px var(--glow1, rgba(255, 255, 255, .12)))
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .flow {
+    background-size: 200% 100%;
+    background-position: var(--flow-pos) 50%;
+    will-change: background-position
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .live-sub,
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .role-dot {
+    display: none !important
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .badge-edit {
+    --bdg-bg: #64748b;
+    --bdg-fg: #fff;
+    --bdg-bg2: transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .35rem .7rem;
+    border-radius: .65rem !important;
+    border: 1px solid transparent;
+    background: var(--bdg-bg);
+    color: var(--bdg-fg);
+    min-width: 2.4rem;
+    outline: none;
+    direction: ltr;
+    unicode-bidi: plaintext
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .badge-edit[contenteditable="true"] {
+    cursor: text
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .badge-edit:empty:before {
+    content: attr(data-placeholder);
+    opacity: .6
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .bdg-soft {
+    background: color-mix(in srgb, var(--bdg-bg) 18%, transparent);
+    color: var(--bdg-bg);
+    border-color: color-mix(in srgb, var(--bdg-bg) 35%, transparent)
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .bdg-outline {
+    background: transparent;
+    color: var(--bdg-bg);
+    border-color: var(--bdg-bg)
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .bdg-gradient {
+    background: linear-gradient(90deg, var(--bdg-bg) 0%, var(--bdg-bg2) 100%);
+    color: #fff
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .swatch {
+    width: 28px;
+    height: 26px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    cursor: pointer;
+    position: relative
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .box-lg {
+    width: 76px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    cursor: pointer;
+    position: relative
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .box-lg.dark {
+    background: #0c1118
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .box-lg .icon {
+    opacity: .65;
+    pointer-events: none
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .sel {
+    position: absolute;
+    inset: 0;
+    display: none;
+    place-items: center;
+    background: rgba(0, 0, 0, .22);
+    border-radius: inherit;
+    pointer-events: none
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .selected>.sel {
+    display: grid
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .grad-box {
+    height: 56px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 12px;
+    position: relative;
+    overflow: visible
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .grad-bg {
+    position: absolute;
+    inset: 0
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .pipette {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    backdrop-filter: blur(2px);
+    background: rgba(0, 0, 0, .32);
+    border: 2px solid rgba(255, 255, 255, .9);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    z-index: 2
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .pipette.p1 {
+    left: 8px
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .pipette.p2 {
+    right: 8px
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .role-name {
+    font-weight: bolder;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .pipette.p3 {
+    left: calc(50% - 18px)
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .picker-anchor {
+    position: absolute;
+    top: calc(100% + 6px);
+    width: 14px;
+    height: 14px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .picker-left {
+    left: 8px
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .picker-right {
+    right: 8px
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .picker-center {
+    left: 50%;
+    transform: translateX(-50%)
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .grad-preset {
+    display: block;
+    width: 100%;
+    height: 56px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .grad-preset .sel {
+    display: none
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .grad-preset.selected .sel {
+    display: grid
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .row-no-username .name-chip {
+    display: none !important
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .live-left .badge-edit {
+    margin-left: .1rem
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .pipette svg,
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .grad-preset .sel svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+    margin: auto;
+    pointer-events: none
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot {
+    --ze-role-surface: var(--ze-drawer-soft, var(--sq-bg-soft, var(--bs-card-bg, var(--bs-body-bg, #111113))));
+    --ze-role-input: var(--sq-input-bg, var(--ze-drawer-bg, var(--bs-body-bg, #18181b)));
+    --ze-role-border: var(--ze-drawer-border, var(--sq-border, var(--bs-border-color, #27272a)));
+    --ze-role-text: var(--ze-drawer-text, var(--sq-text-main, var(--bs-body-color, #f4f4f5)));
+    --ze-role-muted: var(--ze-drawer-muted, var(--sq-text-muted, var(--bs-secondary-color, #a1a1aa)));
+    --ze-role-accent: var(--ze-drawer-accent, var(--sq-primary, var(--bs-primary, #cceb22)));
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-1 {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+    margin: 14px 0 0 !important;
+    padding: 0 !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-1 > .live-bar {
+    grid-column: 1 / -1 !important;
+    margin: 0 !important;
+    min-height: 74px !important;
+    padding: 14px 16px !important;
+    border: 1px solid color-mix(in srgb, var(--ze-role-accent) 34%, var(--ze-role-border)) !important;
+    border-radius: 14px !important;
+    background: var(--ze-role-surface) !important;
+    box-shadow: 0 10px 26px rgba(0,0,0,.14) !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-1 > .col-12.mb-6,
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-1 > .mt-6.mb-6.col-12 {
+    min-width: 0 !important;
+    min-height: 238px !important;
+    margin: 0 !important;
+    padding: 18px !important;
+    border: 1px solid var(--ze-role-border) !important;
+    border-radius: 14px !important;
+    background: var(--ze-role-surface) !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,.10) !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-1 > .col-12.mb-6 > .row {
+    margin: 0 !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-1 > .col-12.mb-6 > .row > [class*="col-"] {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-1 > .col-12.mb-6 .form-label,
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-1 > .mt-6.mb-6.col-12 > .fw-bold {
+    display: block !important;
+    margin: 0 0 13px !important;
+    color: var(--ze-role-text) !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-1 > .col-12.mb-6 .rowSolid {
+    display: grid !important;
+    grid-template-columns: 52px 52px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 9px !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-1 > .col-12.mb-6 .rowSolid > #pfxGrid {
+    grid-column: 1 / -1 !important;
+    margin-top: 4px !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .box-lg {
+    width: 52px !important;
+    height: 44px !important;
+    min-width: 52px !important;
+    border: 1px solid var(--ze-role-border) !important;
+    border-radius: 10px !important;
+    background-color: var(--ze-role-input) !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot :is(#pfxGrid,#solidGrid) {
+    display: grid !important;
+    grid-template-columns: repeat(10, 26px) !important;
+    grid-template-rows: repeat(2, 26px) !important;
+    grid-auto-flow: column !important;
+    grid-auto-columns: 26px !important;
+    gap: 6px !important;
+    max-width: 100% !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot :is(#pfxGrid,#solidGrid) .swatch {
+    width: 26px !important;
+    height: 26px !important;
+    margin: 0 !important;
+    border-radius: 7px !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .kt-style-switch {
+    display: grid !important;
+    width: 100% !important;
+    gap: 6px !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-1 > .col-12.mb-6 .kt-style-switch {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    margin-top: 14px !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-1 > .mt-6.mb-6.col-12 .kt-style-switch {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    margin: 0 0 14px !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .kt-style-switch .btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    margin: 0 !important;
+    padding: 7px 8px !important;
+    border: 1px solid var(--ze-role-border) !important;
+    border-radius: 9px !important;
+    background: var(--ze-role-input) !important;
+    color: var(--ze-role-muted) !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .kt-style-switch .btn-check:checked + .btn {
+    border-color: color-mix(in srgb, var(--ze-role-accent) 58%, var(--ze-role-border)) !important;
+    background: color-mix(in srgb, var(--ze-role-accent) 13%, var(--ze-role-input)) !important;
+    color: var(--ze-role-accent) !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot #rowSolid > .d-flex:last-child {
+    display: grid !important;
+    grid-template-columns: 113px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 9px !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot #rowSolid > .d-flex:last-child > #solidGrid {
+    grid-column: 1 / -1 !important;
+    margin-top: 4px !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-1 > .form-group.row.mb-6 {
+    grid-column: 1 / -1 !important;
+    display: block !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 18px !important;
+    border: 1px solid var(--ze-role-border) !important;
+    border-radius: 14px !important;
+    background: var(--ze-role-surface) !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,.10) !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-1 > .form-group.row.mb-6 > .form-label {
+    display: block !important;
+    margin: 0 0 12px !important;
+    color: var(--ze-role-text) !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-1 > .form-group.row.mb-6 > .col-sm-10 {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 0 !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .badge-row {
+    display: grid !important;
+    grid-template-columns: 148px minmax(0, 1fr) !important;
+    gap: 20px !important;
+    align-items: stretch !important;
+    width: 100% !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .badge-card {
+    width: 148px !important;
+    max-width: 148px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    zoom: 1 !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .badge-card .preview {
+    --badge-size: 148px !important;
+    width: 148px !important;
+    height: 148px !important;
+    border-radius: 14px !important;
+    background: var(--ze-role-input) !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .badge-side {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    padding: 12px 14px !important;
+    border: 1px solid var(--ze-role-border) !important;
+    border-radius: 12px !important;
+    background: var(--ze-role-input) !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .badge-side .form-control {
+    min-height: 46px !important;
+    border-color: var(--ze-role-border) !important;
+    background: var(--ze-role-surface) !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-4 {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(170px, 230px) !important;
+    gap: 14px !important;
+    margin: 16px 0 0 !important;
+    padding: 0 !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-4 > .form-group.row.mb-6,
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-4 > .col-md-12,
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-4 > .card-body {
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 15px !important;
+    border: 1px solid var(--ze-role-border) !important;
+    border-radius: 13px !important;
+    background: var(--ze-role-surface) !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-4 > .form-group.row.mb-6 {
+    grid-column: 1 !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-4 > .col-md-12 {
+    grid-column: 2 !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-4 > .card-body {
+    grid-column: 1 / -1 !important;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot #avatarFramePicker .af-trigger,
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-4 > .col-md-12 .form-control {
+    width: 100% !important;
+    min-height: 48px !important;
+}
+
+@media (max-width: 899.98px) {
+    html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-1 {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-1 > :is(.live-bar,.col-12.mb-6,.mt-6.mb-6.col-12,.form-group.row.mb-6) {
+        grid-column: 1 !important;
+    }
+
+    html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-1 > .col-12.mb-6,
+    html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-1 > .mt-6.mb-6.col-12 {
+        min-height: 0 !important;
+    }
+}
+
+@media (max-width: 575.98px) {
+    html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-1 > .col-12.mb-6 .kt-style-switch,
+    html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-1 > .mt-6.mb-6.col-12 .kt-style-switch {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot :is(#pfxGrid,#solidGrid) {
+        grid-template-columns: repeat(5, 26px) !important;
+        grid-template-rows: repeat(4, 26px) !important;
+    }
+
+    html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .badge-row,
+    html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-4 {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .badge-card,
+    html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .badge-side,
+    html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot > .px-4 > :is(.form-group.row.mb-6,.col-md-12,.card-body) {
+        grid-column: 1 !important;
+    }
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot :is(#pfxGrid, #solidGrid) {
+    width: min(100%, 314px) !important;
+    grid-template-columns: repeat(auto-fit, 26px) !important;
+    grid-template-rows: none !important;
+    grid-auto-flow: row !important;
+    grid-auto-rows: 26px;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .clr-field:has(> .picker-anchor) {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot :is(#rowGradient, #rowHolo) .row {
+    --bs-gutter-x: .75rem;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .noUi-target {
+    height: 9px;
+    background: var(--za-well);
+    border: 0;
+    box-shadow: none;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .noUi-horizontal .noUi-handle {
+    width: 20px;
+    height: 20px;
+    right: -10px;
+    top: -6px;
+    background: var(--za-on-switch);
+    border: 0;
+    border-radius: 50%;
+    box-shadow: none;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .noUi-handle::before,
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .noUi-handle::after {
+    display: none;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .noUi-tooltip {
+    background: var(--za-top);
+    color: var(--za-text);
+    border-color: var(--za-border);
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot .noUi-pips {
+    padding-block-start: .5rem;
+    color: var(--za-muted);
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot #flowSlider {
+    margin-block-end: 1.7rem;
+}
+
+html[data-bootstrap-current-content] .ze-role-drawer #roleUIRoot #flowSlider .noUi-pips-horizontal {
+    height: 1.5rem;
+}
+
+/* ==========================================================================
+   ROLE ASSIGNMENTS AND CATALOG
+   Keep member assignments and role actions in separate cards. Use the
+   same controls for search, pagination, and sorting.
+   ========================================================================== */
+html[data-bootstrap-current-content] .ze-role-management {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr);
+    align-items: start;
+    gap: 16px;
+    margin: 0;
+}
+
+.ze-role-management > .col,
+.ze-role-management > #rolesPanel {
+    width: auto;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+}
+
+#zonely_content .ze-role-management .ze-role-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 0;
+    padding: 16px 18px 12px;
+}
+
+.ze-role-management .ze-role-panel-title {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    margin: 0;
+    color: var(--za-text);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+.ze-role-panel-icon { display: inline-flex; flex: none; color: var(--za-muted); }
+
+.ze-role-management :is(.ze-role-primary, .ze-role-bulk > .btn, .dropdown-item) {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+.ze-role-management :is(.ze-role-primary, .ze-role-bulk > .btn) { min-height: 36px; }
+.ze-role-management :is(.ze-role-panel-icon, .ze-role-primary, .ze-role-list-search, .ze-role-bulk, .ze-role-grip, .drop-hint, .ze-role-list-empty) svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+}
+#zonely_content .ze-role-management .ze-role-primary {
+    background: var(--za-text) !important;
+    color: var(--za-bg) !important;
+}
+#zonely_content .ze-role-management .ze-role-primary:hover {
+    background: color-mix(in srgb, var(--za-text) 80%, var(--za-muted)) !important;
+}
+
+#zonely_content .ze-role-management :is(.ze-role-users-body, .ze-role-catalog-body) { padding: 0 18px 15px; }
+.ze-role-management .ze-role-list-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 12px;
+}
+.ze-role-management .ze-role-list-search {
+    display: flex;
+    position: relative;
+    align-items: center;
+    flex: 1 1 180px;
+    min-width: 0;
+}
+.ze-role-management .ze-role-list-search > svg {
+    position: absolute;
+    inset-inline-start: 12px;
+    z-index: 1;
+    pointer-events: none;
+    color: var(--za-muted);
+}
+.ze-role-management #roleUsersSearch { padding-inline-start: 37px; }
+.ze-role-management .ze-role-bulk .dropdown-menu {
+    padding: 5px;
+    background: var(--za-top);
+}
+.ze-role-management .ze-role-bulk .dropdown-item {
+    padding: 8px 10px;
+    border-radius: 7px;
+    color: var(--za-text);
+}
+.ze-role-management .ze-role-bulk .dropdown-item:hover { background: var(--za-well); }
+.ze-role-management .ze-role-bulk .ze-role-danger {
+    color: color-mix(in srgb, var(--za-danger) 64%, var(--za-text));
+}
+
+.ze-role-management #roleUsersWrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    min-height: 58px;
+    margin: 0;
+}
+.ze-role-management #roleUsersWrap > * {
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+}
+.ze-role-management #roleUsersWrap .user-card {
+    display: grid;
+    grid-template-columns: minmax(125px, .9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    min-width: 0;
+    background: var(--za-soft);
+    border-radius: 11px;
+}
+#zonely_content .ze-role-management #roleUsersWrap .user-card > :is(.card-header, .card-body) {
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    background: transparent;
+}
+.ze-role-management .user-card .card-header > div { min-width: 0; }
+.ze-role-management .user-card .user-title { font-size: .9rem; font-weight: 600 !important; }
+.ze-role-management .user-roles {
+    display: flex;
+    align-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    min-height: 38px;
+    margin: 0;
+    padding: 5px 7px;
+    list-style: none;
+    border-radius: 8px;
+}
+.ze-role-management .user-role { min-width: 0; max-width: 100%; }
+.ze-role-management .user-roles:empty::before {
+    content: attr(data-empty-label);
+    color: var(--za-muted);
+    font-size: 12px;
+}
+body.dnd-active .ze-role-management .user-roles {
+    outline: 1px dashed var(--za-on-switch);
+    background: var(--za-well);
+}
+.ze-role-management :is(.role-chip, .chip-text) { min-width: 0; max-width: 100%; }
+.ze-role-management .chip-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ze-role-management .chip-dot { flex: none; }
+.ze-role-management .chip-close {
+    flex: none;
+    padding: 0 2px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+}
+
+#zonely_content #roleUsersFooter {
+    margin-top: 10px;
+    padding: 8px 0 0;
+}
+#roleUsersPagination {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+#roleUsersPagination .ze-dt-page:focus-visible {
+    outline: 2px solid var(--za-on-switch);
+    outline-offset: 2px;
+}
+
+.ze-role-management #rolesList {
+    display: grid;
+    gap: 7px;
+}
+.ze-role-management #rolesList:empty[aria-busy="false"]::before {
+    content: attr(data-empty-label);
+    padding: 12px;
+    color: var(--za-muted);
+}
+.ze-role-management #rolesList .role-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 7px;
+    border-radius: 9px;
+    background: var(--za-soft);
+}
+.ze-role-management .ze-role-grip {
+    display: inline-grid;
+    place-items: center;
+    width: 25px;
+    height: 31px;
+    color: var(--za-muted);
+    cursor: grab;
+    touch-action: none;
+}
+.ze-role-management .ze-role-grip:active { cursor: grabbing; }
+
+/* ==========================================================================
+   ROLE DRAG PREVIEW
+   The role badge identifies the dragged item. Action buttons belong to the
+   source row.
+   ========================================================================== */
+html[data-zonely-bootstrap-panel] body.dnd-active,
+.ze-role-management .ze-role-grip { user-select: none; }
+
+html[data-zonely-bootstrap-panel] body > .role-item:is(.sortable-fallback, .sortable-drag) {
+    pointer-events: none;
+    z-index: 1051;
+    overflow: visible;
+    padding: 0;
+    background: transparent;
+}
+html[data-zonely-bootstrap-panel] body > .role-item:is(.sortable-fallback, .sortable-drag)
+    :is(.role-actions, .ze-role-grip, .ze-role-catalog-name) { display: none !important; }
+
+html[data-zonely-bootstrap-panel] body > .role-item:is(.sortable-fallback, .sortable-drag)
+    .ze-role-catalog-identity {
+    position: absolute;
+    top: var(--role-drag-grab-y, 50%);
+    left: var(--role-drag-grab-x, 50%);
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+}
+.ze-role-management .ze-role-catalog-identity {
+    display: grid;
+    justify-items: start;
+    gap: 3px;
+    min-width: 0;
+}
+.ze-role-management .ze-role-catalog-name {
+    color: var(--za-muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+.ze-role-management .role-actions { display: flex; gap: 3px; }
+#zonely_content .ze-role-management .role-actions .btn {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 31px;
+    height: 31px;
+    padding: 0;
+    background: transparent;
+    color: var(--za-muted);
+}
+#zonely_content .ze-role-management .role-actions .btn svg { width: 15px; height: 15px; }
+#zonely_content .ze-role-management .role-actions .btn:hover {
+    background: var(--za-well);
+    color: var(--za-text);
+}
+#zonely_content .ze-role-management .role-actions .btn-delete-role:hover {
+    color: color-mix(in srgb, var(--za-danger) 74%, var(--za-text));
+}
+
+.ze-role-management :is(.drop-hint, .ze-role-list-empty) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0 0;
+    color: var(--za-muted);
+    font-size: 12px;
+}
+.ze-role-management #roleUsersWrap > .ze-role-list-empty {
+    justify-content: center;
+    min-height: 80px;
+    border-radius: 9px;
+    background: var(--za-soft);
+}
+.ze-role-management #rolesList:empty + .drop-hint { display: none; }
+
+@media (max-width: 1199.98px) {
+    html[data-bootstrap-current-content] .ze-role-management { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 520px) {
+    #zonely_content .ze-role-management .ze-role-list-header { padding-inline: 12px; }
+    #zonely_content .ze-role-management :is(.ze-role-users-body, .ze-role-catalog-body) { padding-inline: 12px; }
+    .ze-role-management #roleUsersWrap .user-card { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+    .ze-role-management #roleUsersWrap .user-card:has(.user-role) { grid-template-columns: minmax(0, 1fr); }
+    .ze-role-management .user-roles { padding-inline: 0; }
+}
+
+html[data-bootstrap-current-content] #drawer_perms_give .ze-role-user-field {
+    position: relative;
+    display: block;
+    min-width: 0;
+}
+
+html[data-bootstrap-current-content] #drawer_perms_give .ze-role-user-field > svg {
+    position: absolute;
+    top: 50%;
+    inset-inline-start: 13px;
+    width: 17px;
+    height: 17px;
+    z-index: 1;
+    color: var(--za-muted);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+html[data-bootstrap-current-content] #drawer_perms_give .ze-role-user-field .select2-container {
+    width: 100% !important;
+    z-index: 0;
+}
+
+html[data-bootstrap-current-content] #drawer_perms_give .ze-role-user-field .select2-selection--single {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding-inline: 35px 32px;
+    border: 1px solid var(--za-border);
+    border-radius: 9px;
+    background: var(--za-soft);
+}
+
+html[data-bootstrap-current-content] #drawer_perms_give .select2-selection--single .select2-selection__rendered {
+    min-width: 0;
+    padding: 0;
+    color: var(--za-text);
+    line-height: 1.25;
+}
+
+html[data-bootstrap-current-content] #drawer_perms_give .select2-selection__placeholder {
+    color: var(--za-muted);
+}
+
+html[data-bootstrap-current-content] #drawer_perms_give .select2-selection__arrow {
+    top: 50%;
+    inset-inline-end: 10px;
+    transform: translateY(-50%);
+}
+
+html[data-bootstrap-current-content] #drawer_perms_give .select2-dropdown .select2-search__field {
+    padding: 8px 10px;
+    background: var(--za-surface);
+    color: var(--za-text);
+    border: 1px solid var(--za-border);
+    border-radius: 6px;
+}
+
+html[data-bootstrap-current-content] #drawer_perms_give .ze-role-user-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+}
+
+html[data-bootstrap-current-content] #drawer_perms_give .ze-role-user-option img {
+    width: 24px;
+    height: 24px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+html[data-bootstrap-current-content] #drawer_perms_give #btnToggleAll {
+    background: var(--za-soft);
+    color: var(--za-text);
+}
+
+@media (max-width: 767.98px) {
+    html[data-bootstrap-current-content] .ze-role-management { grid-template-columns: minmax(0, 1fr); }
+    .ze-role-management .ze-role-list-actions { justify-content: flex-start; }
+    #zonely_content #drawer_perms_give .form-group.row { row-gap: 6px; }
+}
+
+html[data-bootstrap-current-content] #drawer_perms_give .card-body {
+    display: grid;
+    gap: 12px;
+}
+
+html[data-bootstrap-current-content] #drawer_perms_give .form-group {
+    display: grid;
+    grid-template-columns: minmax(100px, 140px) minmax(0, 1fr);
+    align-items: start;
+    gap: 8px 16px;
+    margin: 0;
+    padding: 12px;
+    border-radius: 11px;
+    background: var(--za-surface);
+}
+
+html[data-bootstrap-current-content] #drawer_perms_give .form-group > * {
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    padding-inline: 0;
+}
+
+html[data-bootstrap-current-content] #drawer_perms_give #rolesSelectOne + .select2-container {
+    min-width: min(180px, 100%);
+}
+
+@media (max-width: 575.98px) {
+    html[data-bootstrap-current-content] #drawer_perms_give .form-group {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+#roleUsersWrap .user-avatar {
+    flex: 0 0 auto;
+    background: var(--za-well);
+    border-radius: 10px;
+}
+
+#roleUsersWrap .user-avatar .avatar-frame-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+#roleUsersWrap .user-avatar .symbol-badge { z-index: 1; }
+
+#roleUsersWrap .user-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+[data-bootstrap-current-content] #zonely_content .ze-role-drawer #roleUIRoot .badge-row {
+    grid-template-columns: 136px minmax(0, 1fr) !important;
+    align-items: center !important;
+    max-width: 620px;
+}
+[data-bootstrap-current-content] #zonely_content .ze-role-drawer #roleUIRoot .badge-card { width: 136px !important; }
+[data-bootstrap-current-content] #zonely_content .ze-role-drawer #roleUIRoot .badge-card .preview {
+    width: 136px !important;
+    height: 112px !important;
+    background: var(--za-bg) !important;
+    border: 0 !important;
+}
+[data-bootstrap-current-content] #zonely_content .ze-role-drawer #roleUIRoot .badge-side {
+    border: 0 !important;
+    background: none !important;
+    padding: 0 !important;
+}
+[data-bootstrap-current-content] #zonely_content .ze-role-drawer #roleUIRoot .badge-side .form-control {
+    border: 0 !important;
+    background: var(--za-bg) !important;
+}
+#zonely_content .ze-role-drawer .badge-row .progress-text { grid-column: 1; order: 1; }
+#zonely_content .ze-role-drawer .badge-card { display: flex; flex-wrap: wrap; gap: 6px; }
+#zonely_content .ze-role-drawer #roleUIRoot .badge-card .preview {
+    position: relative;
+    display: grid !important;
+    place-items: center;
+    overflow: hidden;
+    padding: 12px;
+    text-align: center;
+    color: var(--za-muted);
+}
+#zonely_content .ze-role-drawer .badge-card .preview img { max-width: 100%; max-height: 86px; object-fit: contain; }
+#zonely_content .ze-role-drawer .badge-card .file-layer { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+#zonely_content .ze-role-drawer .badge-card .preview:focus-within { outline: 2px solid var(--za-muted); outline-offset: -2px; }
+#zonely_content .ze-role-drawer #roleUIRoot .badge-card .btn-fab {
+    position: static !important;
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: var(--za-well);
+    color: var(--za-text);
+}
+#zonely_content .ze-role-drawer .badge-card .btn-fab:hover { background: var(--za-soft); }
+#zonely_content .ze-role-drawer .badge-card .btn-fab svg { width: 16px; height: 16px; }
+#zonely_content .ze-role-drawer .ze-permissions-field { margin-inline: 0 !important; }
+#zonely_content .ze-role-drawer .ze-permission-search-wrap { margin: 0 0 12px !important; padding: 0 !important; }
+#zonely_content .ze-role-drawer .ze-permission-search-wrap :is(input, .ze-search-expand) {
+    width: 100% !important;
+    min-height: 42px;
+    margin: 0 !important;
+}
+#zonely_content .ze-role-drawer .ze-permission-manage {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border: 0 !important;
+    border-radius: 10px;
+    background: var(--za-bg);
+    color: var(--za-muted);
+}
+#zonely_content .ze-role-drawer .ze-permission-manage-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+#zonely_content .ze-role-drawer .ze-permission-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+#zonely_content .ze-role-drawer .ze-permission-grid > .col-12 { grid-column: 1 / -1; }
+#zonely_content .ze-role-drawer .ze-permission-grid > :is(.col-12, .col-sm-6) {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+#zonely_content .ze-role-drawer .ze-permission-grid .form-check {
+    display: flex !important;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 0 !important;
+    border-radius: 9px;
+    color: var(--za-text);
+    background: var(--za-bg);
+}
+#zonely_content .ze-role-drawer .ze-permission-grid .form-check:has(input:checked) { background: var(--za-well); }
+#zonely_content .ze-role-drawer .ze-permission-grid .form-check-input { flex: none; width: 18px !important; height: 18px !important; margin: 0 !important; }
+#zonely_content .ze-role-drawer .ze-permission-grid .form-check-label { min-width: 0; flex: 1; padding-block: 4px; font-weight: 600 !important; cursor: pointer; overflow-wrap: anywhere; }
+#zonely_content .ze-role-drawer .form-label.text-black { color: var(--za-text) !important; }
+#zonely_content .ze-role-drawer .CodeMirror { min-height: 260px; color: var(--za-text); background: var(--za-bg); border: 0; border-radius: 10px; }
+#zonely_content .ze-role-drawer .ze-code-workbench { overflow: hidden; min-width: 0; color: var(--za-text); background: var(--za-bg); border: 0; border-radius: 10px; }
+#zonely_content .ze-role-drawer .ze-code-toolbar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 8px 10px; background: var(--za-well); }
+#zonely_content .ze-role-drawer .ze-code-toolbar-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+#zonely_content .ze-role-drawer .ze-code-toolbar-actions button { border: 0; background: transparent; color: var(--za-text); }
+@media (max-width: 575.98px) {
+    #zonely_content .ze-role-drawer .ze-permission-grid { grid-template-columns: minmax(0, 1fr); }
+    [data-bootstrap-current-content] #zonely_content .ze-role-drawer #roleUIRoot .badge-row { grid-template-columns: minmax(0, 1fr) !important; align-items: start !important; }
+}
+
+[data-bootstrap-current-content] #zonely_content .ze-role-drawer #roleUIRoot :is(.live-bar, .kt-style-switch .btn, .box-lg),
+[data-bootstrap-current-content] #zonely_content .ze-role-drawer #roleUIRoot > .px-1 > :is(.col-12, .form-group),
+[data-bootstrap-current-content] #zonely_content .ze-role-drawer :is(.nav-tabs, .nav-tabs .nav-link, .ze-permissions-field, .ze-permission-grid .form-check, .ze-permission-search-wrap input, .ze-code-preview) {
+    border: 0 !important;
+    box-shadow: none !important;
+}
+[data-bootstrap-current-content] #zonely_content .ze-role-drawer :is(.kt-style-switch .btn, .box-lg, .nav-tabs .nav-link):focus-visible { outline: 2px solid var(--za-on-switch); outline-offset: -2px; }
+
+[data-bootstrap-current-content] #zonely_content :is(#drawer_perms_add, #drawer_perms_update)
+    :is(.ze-admin-tab-pane, .live-bar, .live-left img.border, #roleUIRoot > .px-1 > .ze-admin-field, .swatch, .card-footer, .card-footer .btn, #btnResetFromHtml) {
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* The sortable clone carries only the role chip inside the user's drop target. */
+html[data-zonely-bootstrap-panel] :is(body > .role-item.sortable-fallback, .user-roles > .role-item) {
+    display: inline-flex !important;
+    width: max-content !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    align-items: center;
+}
+html[data-zonely-bootstrap-panel] :is(body > .role-item.sortable-fallback, .user-roles > .role-item)
+    :is(.ze-role-catalog-name, .ze-role-grip, .role-actions) { display: none !important; }
+html[data-zonely-bootstrap-panel] .ze-role-management .ze-role-catalog-name { display: none !important; }
+
+:where(.ze-role-drawer, [id^="drawer_perms_"], #roleUIRoot) .live-left {
+    position: relative;
+    isolation: isolate;
+    overflow: visible;
+}
+:where(.ze-role-drawer, [id^="drawer_perms_"], #roleUIRoot) .live-left > img.rounded-circle {
+    width: 50px;
+    height: 50px;
+    flex: 0 0 50px;
+    object-fit: cover;
+}
+:where(.ze-role-drawer, [id^="drawer_perms_"], #roleUIRoot) .live-left > img.avatar-frame-overlay {
+    position: absolute !important;
+    pointer-events: none;
+    z-index: 2;
+    border-radius: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain;
+}

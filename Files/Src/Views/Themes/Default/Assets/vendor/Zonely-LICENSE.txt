@@ -1,0 +1,44 @@
+Zonely Software License
+Version 1.0
+
+Copyright (c) 2026 Zonely contributors. All rights reserved.
+
+1. Scope
+
+This license covers original Zonely code, templates, artwork and documentation
+in this repository and its releases. Each contributor retains ownership of
+their work. Third-party material remains under its own terms.
+
+2. Permission
+
+You may read and evaluate the covered work. You may install, run, back up and
+privately modify it for sites and servers you own or administer that run
+Zonely. This includes sites that sell their own products. You may let your
+team administer those installations under the same conditions. You may serve
+the client assets and rendered pages needed to operate those sites.
+
+3. Restrictions
+
+Unless the rights holder gives you prior written permission, you may not
+resell, sublicense, publish, redistribute or offer the covered work as a
+standalone service, incorporate it into another product, or use it to build
+a competing platform. Preserve copyright, license and attribution notices
+in the copies you keep. This license grants no trademark rights.
+
+4. Other rights
+
+These terms do not limit mandatory rights under applicable law, the license
+terms of third-party components, or permissions granted by the hosting
+platform's terms for viewing and forking public repositories on that platform.
+A platform fork does not grant permission to deploy the work outside the uses
+in section 2.
+
+5. Termination and warranty
+
+Your permission ends if you breach these terms. Stop using the covered work
+and remove unauthorized copies. The work is supplied as is, without warranty
+or a promise of support. The rights holders exclude liability to the extent
+permitted by law.
+
+For wider use, obtain written permission from the rights holder through the
+official Zonely project at https://github.com/zonely-gen-tr.

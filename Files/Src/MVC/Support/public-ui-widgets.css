@@ -1,0 +1,755 @@
+/* Shared storefront cookie controls and visitor support */
+:where(#zonely-cookie-notice,.zn-cookie-dialog,#support-menu,#support-btn,#support-hint) {
+    --public-ui-surface: var(--component-surface,var(--bs-body-bg,#fff));
+    --public-ui-raised: var(--component-raised,var(--bs-tertiary-bg,#f3f4f5));
+    --public-ui-ink: var(--component-ink,var(--bs-body-color,#202429));
+    --public-ui-muted: var(--component-muted,var(--bs-secondary-color,#575e66));
+    --public-ui-border: var(--component-border,var(--bs-border-color,#d7dbe0));
+    --public-ui-accent: var(--zonely-system-color,var(--bs-primary,#0d6efd));
+    --public-ui-action: color-mix(in srgb,var(--public-ui-accent) 58%,#202124);
+    --public-ui-corner: var(--component-radius,var(--bs-border-radius,.75rem));
+    color: var(--public-ui-ink);
+}
+#zonely-cookie-notice {
+    position: fixed;
+    z-index: 1065;
+    inset-inline-start: max(1rem,env(safe-area-inset-left));
+    bottom: max(1rem,env(safe-area-inset-bottom));
+    width: min(32rem,calc(100% - 2rem));
+    padding: clamp(.9rem,2vw,1.25rem);
+    border: 1px solid var(--public-ui-border);
+    border-radius: var(--public-ui-corner);
+    background: var(--public-ui-surface);
+    box-shadow: 0 .55rem 1.8rem #0003;
+}
+#zonely-cookie-notice[hidden] { display: none !important; }
+.zn-cookie-title { display:block; font-size:1.12rem; }
+.zn-cookie-text { margin:.38rem 0 .64rem; color:var(--public-ui-muted); line-height:1.5; }
+.zn-cookie-actions { display:flex; flex-wrap:wrap; gap:.42rem; margin-top:.75rem; }
+.zn-cookie-actions button {
+    border:1px solid var(--public-ui-border);
+    border-radius:var(--public-ui-corner);
+    padding:.52rem .72rem;
+    background:var(--public-ui-raised);
+    color:var(--public-ui-ink);
+    font:inherit;
+    font-size:.92rem;
+}
+.zn-cookie-actions .zn-cookie-accept { background:var(--public-ui-action); border-color:transparent; color:#fff; }
+.zn-cookie-info,.zn-cookie-settings { border:0; padding:.18rem 0; color:inherit; background:none; font:inherit; text-decoration:underline; text-underline-offset:.18em; }
+.zn-cookie-dialog .zn-cookie-dialog-content { display:grid; gap:.65rem; text-align:start; }
+.zn-cookie-dialog .zn-cookie-dialog-content p { margin:0; }
+.zn-cookie-dialog :is(.zn-cookie-choice,.zn-cookie-info-row) { display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding:.65rem .75rem; border-radius:.5rem; background:var(--public-ui-raised); }
+.zn-cookie-dialog .zn-cookie-info-row { display:grid; gap:.3rem; }
+.zn-cookie-dialog .zn-cookie-choice-copy { display:grid; gap:.24rem; }
+.zn-cookie-dialog input { flex:none; inline-size:1.15rem; block-size:1.15rem; accent-color:var(--public-ui-accent); }
+
+#support-btn,#support-hint,#supportsAddForm { position:fixed; inset-inline-end:max(1rem,env(safe-area-inset-right)); }
+#support-btn { z-index:1060; bottom:max(1rem,env(safe-area-inset-bottom)); display:grid; place-items:center; width:3.25rem; height:3.25rem; padding:0; border:0; border-radius:var(--public-ui-corner); background:var(--public-ui-action); color:#fff; box-shadow:0 .35rem 1rem #0003; cursor:pointer; }
+#support-btn span { display:grid; place-items:center; }
+#support-btn svg { width:1.35rem; height:1.35rem; }
+#support-hint { bottom:4.75rem; z-index:1059; display:none; align-items:center; gap:.6rem; padding:.55rem .7rem; border:1px solid var(--public-ui-border); border-radius:var(--public-ui-corner); background:var(--public-ui-surface); box-shadow:0 .4rem 1rem #0002; }
+#support-hint.zone-visible { display:flex; }
+#support-hint-close { cursor:pointer; }
+#support-hint-close svg { display:block; width:1.05rem; height:1.05rem; }
+#supportsAddForm { z-index:1061; bottom:4.75rem; margin:0; }
+#support-menu { display:flex; flex-direction:column; inline-size:min(25rem,calc(100vw - 2rem)); max-block-size:calc(100dvh - 6rem); overflow:hidden; border:1px solid var(--public-ui-border); border-radius:var(--public-ui-corner); background:var(--public-ui-surface); box-shadow:0 .65rem 2rem #0003; }
+#support-menu.zone-expanded { inline-size:min(38rem,calc(100vw - 2rem)); }
+#support-menu .zone-card-header { display:flex; align-items:center; gap:.45rem; padding:.65rem .75rem; border-bottom:1px solid var(--public-ui-border); }
+#support-menu .zone-card-title { flex:1; margin:0; }
+#support-menu .zone-logo { display:block; max-width:8.5rem; max-height:2.15rem; object-fit:contain; }
+#support-menu :is(.zone-header-expand,.zone-header-close,.zone-scroll-bottom-btn) { display:grid; place-items:center; width:2rem; height:2rem; border:0; border-radius:.45rem; background:var(--public-ui-raised); color:var(--public-ui-ink); cursor:pointer; }
+#support-menu :is(.zone-header-expand,.zone-header-close,.zone-scroll-bottom-btn) svg { width:1.05rem; height:1.05rem; }
+#support-menu .zone-card-body { min-height:8rem; height:clamp(9rem,34vh,21rem); overflow:auto; padding:.75rem; }
+#support-menu .zone-card-footer { position:relative; border-top:1px solid var(--public-ui-border); padding:.65rem .75rem; }
+#support-menu .zone-scroll-bottom-btn { display:none; position:absolute; inset-inline-end:.65rem; bottom:calc(100% + .55rem); }
+#support-menu .zone-scroll-bottom-btn.zone-visible { display:grid; }
+#support-menu .zone-flex { display:flex; }
+#support-menu .zone-flex-col { flex-direction:column; }
+#support-menu .zone-align-center { align-items:center; }
+#support-menu .zone-align-start { align-items:flex-start; }
+#support-menu .zone-justify-start { justify-content:flex-start; }
+#support-menu .zone-justify-end { justify-content:flex-end; }
+#support-menu .zone-symbol-label { display:block; width:1.85rem; height:1.85rem; border-radius:.4rem; object-fit:cover; margin-inline-end:.4rem; }
+#support-menu .zone-msg-bubble { margin:.35rem 0 .65rem; padding:.55rem .65rem; border-radius:var(--public-ui-corner); background:var(--public-ui-raised); overflow-wrap:anywhere; }
+#support-menu :is(.zone-msg-bubble p,.zone-time) { margin:0; color:inherit; }
+#support-menu .zone-time { margin-inline-start:.4rem; color:var(--public-ui-muted); font-size:.76rem; }
+#support-menu textarea { width:100%; min-height:3.3rem; padding:.45rem .55rem; border:1px solid var(--public-ui-border); border-radius:.5rem; background:var(--public-ui-raised); color:var(--public-ui-ink); resize:vertical; }
+:is(#support-hint,#support-btn).zone-footer-hidden,:is(#support-hint,#support-btn,#supportsAddForm).zone-route-hidden,#supportsAddForm.zone-hidden { display:none !important; }
+#zonely-cookie-notice:not([hidden]) ~ #support-btn { z-index:1059; }
+@media(max-width:35rem) {
+    .zn-cookie-actions button { flex:1 1 auto; }
+    body:has(#zonely-cookie-notice:not([hidden])) #support-btn { inset-block-end:11rem; }
+    body:has(#zonely-cookie-notice:not([hidden])) #support-hint { display:none; }
+}
+html[data-zonely-ui="bootstrap"] body .btn-zonely {
+    background-color: color-mix(in srgb,var(--bs-primary) 58%,#202124);
+    border-color: transparent;
+    color: #fff;
+}
+.fr-wrapper > a[href^="https://www.froala.com/wysiwyg-editor?"][href$="?k=u"],
+.fr-wrapper > div:not(.fr-element):has(> a[href^="https://www.froala.com/wysiwyg-editor?"][href$="?k=u"]) {
+    display:none !important;
+}
+
+/* Shared controls, badges, creator feed, and order notices */
+#zonely-cookie-notice { inset-inline-start:auto; inset-inline-end:max(1rem,env(safe-area-inset-right)); }
+#support-btn,#support-hint,#supportsAddForm { inset-inline-start:max(1rem,env(safe-area-inset-left)); inset-inline-end:auto; }
+#support-hint { max-width:min(23rem,calc(100% - 2rem)); line-height:1.35; }
+#support-hint > :first-child { min-width:0; overflow-wrap:anywhere; }
+#support-hint-close { display:inline-grid; place-items:center; flex:0 0 1.75rem; width:1.75rem; height:1.75rem; padding:0; border:0; border-radius:.4rem; background:var(--public-ui-raised); color:var(--public-ui-ink); }
+.zn-cookie-info { text-decoration:none; color:var(--public-ui-ink); }
+:is(footer,#footer) :is(.zn-cookie-settings-slot,#zonely-cookie-settings,.zn-cookie-settings) { display:none !important; }
+#support-menu .ck,
+body:has(#supportsAddForm:not(.zone-hidden)) .ck-body-wrapper .ck {
+    --ck-color-base-background:var(--component-surface,var(--bs-body-bg));
+    --ck-color-base-foreground:var(--component-raised,var(--bs-tertiary-bg));
+    --ck-color-base-border:var(--component-border,var(--bs-border-color));
+    --ck-color-text:var(--component-ink,var(--bs-body-color));
+    --ck-color-toolbar-background:var(--ck-color-base-foreground);
+    --ck-color-toolbar-border:var(--ck-color-base-border);
+    --ck-color-dropdown-panel-background:var(--ck-color-base-background);
+    --ck-color-dropdown-panel-border:var(--ck-color-base-border);
+    --ck-color-panel-background:var(--ck-color-base-background);
+    --ck-color-panel-border:var(--ck-color-base-border);
+    --ck-color-input-background:var(--ck-color-base-background);
+    --ck-color-input-border:var(--ck-color-base-border);
+    --ck-color-input-text:var(--ck-color-text);
+    --ck-color-button-default-hover-background:var(--ck-color-base-foreground);
+    --ck-color-button-on-background:color-mix(in srgb,var(--bs-primary) 20%,var(--ck-color-base-background));
+    --ck-color-button-on-color:var(--ck-color-text);
+    --ck-color-focus-border:var(--bs-primary);
+    --ck-color-engine-placeholder-text:var(--bs-secondary-color);
+}
+#support-menu .ck-editor__editable { max-height:8rem; overflow:auto; }
+html[data-zonely-ui="bootstrap"] body :is(.modal-content,.drawer,.offcanvas) .btn-close {
+    position:relative;
+    color:var(--component-ink,var(--bs-body-color));
+    background:none;
+    opacity:1;
+    filter:none;
+}
+html[data-zonely-ui="bootstrap"] body :is(.modal-content,.drawer,.offcanvas) .btn-close::before,
+html[data-zonely-ui="bootstrap"] body :is(.modal-content,.drawer,.offcanvas) .btn-close::after {
+    content:"";
+    position:absolute;
+    inset:50% auto auto 50%;
+    inline-size:.85rem;
+    block-size:2px;
+    border-radius:1px;
+    background:currentColor;
+    transform:translate(-50%,-50%) rotate(45deg);
+}
+html[data-zonely-ui="bootstrap"] body :is(.modal-content,.drawer,.offcanvas) .btn-close::after { transform:translate(-50%,-50%) rotate(-45deg); }
+/* Role artwork stays inside user rows and responsive tables. */
+body :is(.full-role-prefix,.user-span):has(> :is(.role-badge,.role-prefix)) {
+    min-inline-size:0;
+    max-inline-size:100%;
+    overflow-wrap:anywhere;
+    white-space:normal;
+}
+body .full-role-prefix { flex-wrap:wrap; }
+body :is(.role-badge,.role-prefix):has(> img) {
+    display:inline-flex !important;
+    align-items:center;
+    flex:0 1 auto;
+    min-inline-size:0;
+    inline-size:auto !important;
+    max-inline-size:min(100%,5rem) !important;
+    vertical-align:middle;
+}
+body :is(.role-badge,.role-prefix)>img {
+    display:block !important;
+    min-inline-size:0;
+    inline-size:auto !important;
+    block-size:auto !important;
+    max-inline-size:min(100%,4.8rem) !important;
+    max-block-size:1rem !important;
+    object-fit:contain;
+}
+html[data-zonely-ui="bootstrap"] body .developer-account-links a[href="/profile/linked-accounts"] .developer-account-link-label {
+    margin-inline:0 !important;
+    padding-inline:0 !important;
+    text-indent:0;
+}
+html[data-zonely-ui="bootstrap"] body [data-developer-view="main.creatorcenter"] :is(.cf-panel,.cf-login,.cf-content-card,.cf-reward-card) {
+    min-width:0;
+    padding:clamp(.8rem,2vw,1.3rem);
+    background:var(--component-surface,var(--bs-body-bg));
+    border:1px solid var(--component-border,var(--bs-border-color));
+    border-radius:var(--component-radius,var(--bs-border-radius));
+    color:var(--component-ink,var(--bs-body-color));
+}
+html[data-zonely-ui="bootstrap"] body [data-developer-view="main.creatorcenter"] :is(.cf-feed-grid,.cf-reward-grid) {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));
+    gap:1rem;
+}
+html[data-zonely-ui="bootstrap"] body [data-developer-view="main.creatorcenter"] :is(.cf-panel-head,.cf-reward-top) { margin-block-end:.85rem; }
+html[data-zonely-ui="bootstrap"] body [data-developer-view="main.creatorcenter"] .cf-tabs .nav-link { text-align:start; }
+html[data-zonely-ui="bootstrap"] body [data-developer-view="main.creatorcenter"] .cf-muted { color:var(--component-muted,var(--bs-secondary-color)); }
+/* PUBLIC ALERTS: SERVER-RENDERED NOTICES AND DRAWER FEEDBACK */
+html[data-zonely-ui="bootstrap"] body :is(.zn-credit-card,.zl-shop-product,.zl-shop-card-content,.zonely-shop-product-page,.developer-market-price) :is(del,s,.zl-shop-price__original,.zl-shop-price-old,.zl-digital-price-old,.text-decoration-line-through) {
+    text-decoration-line:line-through !important;
+    text-decoration-thickness:1px;
+}
+html[data-zonely-ui="bootstrap"] body :is(#zonely_content,.zn-auth-layout,#productInfo,.modal-body,.drawer-body,.drawer[data-zonely-drawer="true"],.offcanvas-body) :is(.alert,.notice) {
+    --public-alert-tone:var(--component-accent,var(--bs-primary));
+    --public-alert-bg:color-mix(in srgb,var(--public-alert-tone) 9%,var(--component-surface,var(--bs-body-bg)));
+    --public-alert-ink:var(--component-ink,var(--bs-body-color));
+    --public-alert-border:color-mix(in srgb,var(--public-alert-tone) 22%,var(--component-border,var(--bs-border-color)));
+    --public-alert-icon:color-mix(in srgb,var(--public-alert-tone) 58%,var(--public-alert-ink));
+    --bs-alert-bg:var(--public-alert-bg);
+    --bs-alert-color:var(--public-alert-ink);
+    --bs-alert-border-color:var(--public-alert-border);
+    background:var(--public-alert-bg) !important;
+    color:var(--public-alert-ink) !important;
+    border:1px solid var(--public-alert-border) !important;
+    border-radius:var(--component-radius,var(--bs-border-radius));
+    max-inline-size:100%;
+    overflow-wrap:anywhere;
+}
+html[data-zonely-ui="bootstrap"] body :is(.alert,.notice):is(.alert-danger,.alert-light-danger,.bg-danger,.bg-light-danger,.border-danger,.is-error,.is-danger) { --public-alert-tone:var(--bs-danger)!important; }
+html[data-zonely-ui="bootstrap"] body :is(.alert,.notice):is(.alert-warning,.alert-light-warning,.bg-warning,.bg-light-warning,.border-warning,.is-warning) { --public-alert-tone:var(--bs-warning)!important; }
+html[data-zonely-ui="bootstrap"] body :is(.alert,.notice):is(.alert-success,.alert-light-success,.bg-success,.bg-light-success,.border-success,.is-success) { --public-alert-tone:var(--bs-success)!important; }
+html[data-zonely-ui="bootstrap"] body :is(.alert,.notice):is(.alert-info,.alert-light-info,.bg-info,.bg-light-info,.border-info,.is-info) { --public-alert-tone:var(--bs-info)!important; }
+html[data-zonely-ui="bootstrap"] body :is(.alert,.notice):is(.alert-secondary,.alert-light-secondary,.bg-secondary,.bg-light-secondary,.is-neutral) { --public-alert-tone:var(--component-muted,var(--bs-secondary-color))!important; }
+html[data-zonely-ui="bootstrap"] body :is(.alert,.notice) > :is(.ki-duotone,.ki-outline,.svg-icon,[data-feather],svg.feather) {
+    flex:none;
+    color:var(--public-alert-icon,inherit) !important;
+}
+html[data-zonely-ui="bootstrap"] body :is(.alert,.notice) :is(.alert-heading,.alert-link,.text-white,.text-dark) {
+    color:var(--public-alert-ink,inherit) !important;
+}
+html[data-zonely-ui="bootstrap"] body #zonely_content br:has(+ .alert:is(.p-5,.p-6,.p-8,.p-10)) { display:none; }
+html[data-zonely-ui="bootstrap"] body :is(#zonely_content,.zn-auth-layout,#productInfo,.modal-body,.drawer-body,.offcanvas-body) :is(.alert,.notice):is(.p-5,.p-6,.p-8,.p-10) {
+    padding:.7rem 1rem !important;
+    margin-block:.7rem .9rem !important;
+}
+html[data-zonely-ui="bootstrap"] body #zonely_content .alert.alert-dismissible:is(.p-5,.p-6,.p-8,.p-10):not(:has(a,button,form)) {
+    inline-size:fit-content;
+}
+html[data-zonely-ui="bootstrap"] body #zonely_content .alert.alert-dismissible:is(.p-5,.p-6,.p-8,.p-10):not(:has(a,button,form)) > .pe-sm-10 {
+    padding-inline-end:0 !important;
+}
+html[data-zonely-ui="bootstrap"] body #zonely_content .alert.alert-dismissible:is(.p-5,.p-6,.p-8,.p-10):not(:has(a,button,form)) h5 {
+    margin:0 !important;
+    font-size:1rem;
+}
+html[data-zonely-ui="bootstrap"] body :is(.alert,.notice).alert-dismissible:has(:is(.btn-close,[data-bs-dismiss="alert"])) {
+    padding-inline-end:2.75rem !important;
+}
+html[data-zonely-ui="bootstrap"] body :is(.alert,.notice) :is(.btn-close,[data-bs-dismiss="alert"]) {
+    color:var(--public-alert-ink,var(--bs-body-color)) !important;
+    opacity:.85;
+}
+html[data-zonely-ui="bootstrap"] body :is(.alert,.notice) .btn-close {
+    --bs-btn-close-filter:none;
+    --bs-btn-close-bg:none;
+    display:grid;
+    place-items:center;
+    box-sizing:content-box;
+}
+html[data-zonely-ui="bootstrap"] body :is(.alert,.notice) .btn-close:empty::before {
+    content:"×";
+    font:600 1.25rem/1 system-ui,sans-serif;
+    position:static;
+    transform:none;
+    width:auto;
+    height:auto;
+    background:none;
+}
+html[data-zonely-ui="bootstrap"] body :is(.alert,.notice) .btn-close:empty::after { content:none; }
+
+html[data-zonely-ui="bootstrap"] [data-developer-view="main.creatorcenter"] .cf-cover-wrap { position:relative; overflow:hidden; aspect-ratio:16/9; border-radius:.55rem; background:var(--bs-tertiary-bg); }
+html[data-zonely-ui="bootstrap"] [data-developer-view="main.creatorcenter"] .cf-cover-wrap img { width:100%; height:100%; object-fit:cover; }
+html[data-zonely-ui="bootstrap"] [data-developer-view="main.creatorcenter"] .cf-avatar { width:2rem; height:2rem; object-fit:cover; border-radius:.4rem; }
+html[data-zonely-ui="bootstrap"] [data-developer-view="main.creatorcenter"] :is(.cf-user-line,.cf-card-actions) { display:flex; align-items:center; gap:.6rem; margin-top:.65rem; }
+
+/* STOREFRONT TYPOGRAPHY AND ANNOUNCEMENT BANDS */
+html[data-zonely-theme="Default"] { --storefront-font: system-ui; --announcement-radius:.25rem; --announcement-tint:12%; --announcement-rule:2px; }
+html[data-zonely-theme="Classic"] { --storefront-font: Arial; --announcement-radius:.4rem; --announcement-tint:9%; --announcement-rule:1px; }
+html[data-zonely-theme="Auvra"] { --storefront-font: "Trebuchet MS"; --announcement-radius:1.5rem; --announcement-tint:15%; }
+html[data-zonely-theme="Brivn"] { --storefront-font: Inter; --announcement-radius:.65rem; --announcement-tint:17%; --announcement-rule:3px; }
+html[data-zonely-theme="Dovra"] { --storefront-font: "Plus Jakarta Sans"; --announcement-radius:.55rem; --announcement-tint:20%; --announcement-pattern:repeating-linear-gradient(131deg,transparent 0 1.25rem,currentColor 1.25rem calc(1.25rem + 1px)); }
+html[data-zonely-theme="Elvyn"] { --storefront-font: Manrope; --announcement-radius:.9rem .25rem; --announcement-tint:8%; }
+html[data-zonely-theme="Kestrel"] { --storefront-font: Outfit; --announcement-radius:.15rem 1rem; --announcement-tint:18%; --announcement-rule:2px; }
+html[data-zonely-theme="Norix"] { --storefront-font: "Century Gothic", Outfit; --announcement-radius:0 0 1.85rem 1.85rem; --announcement-tint:22%; }
+html[data-zonely-theme="Ovrix"] { --storefront-font: Sora; --announcement-radius:.35rem .9rem; --announcement-tint:10%; }
+html[data-zonely-theme="Sarnel"] { --storefront-font: Verdana; --announcement-radius:.85rem; --announcement-tint:14%; --announcement-rule:3px; }
+html[data-zonely-theme="Velux"] { --storefront-font: Tahoma; --announcement-radius:0 0 1.15rem 1.15rem; --announcement-tint:23%; --announcement-pattern:radial-gradient(circle,currentColor 1px,transparent 1.4px); --announcement-pattern-size:1rem 1rem; }
+html[data-zonely-theme="Veyra"] { --storefront-font: Poppins; --announcement-radius:0; --announcement-tint:13%; --announcement-rule:1px; }
+
+html[data-zonely-theme][data-zonely-ui="bootstrap"] body {
+    --bs-body-font-family:var(--storefront-font,system-ui),system-ui,sans-serif !important;
+    font-family:var(--bs-body-font-family) !important;
+}
+html[data-zonely-theme][data-zonely-ui="bootstrap"] body #zonely_content :is(button,input,select,textarea) {
+    font-family:var(--bs-body-font-family);
+}
+html[data-zonely-ui="bootstrap"] body :is(.zonely-announcement-bar,.zn-global-discount) {
+    position:relative;
+    isolation:isolate;
+    padding:.65rem 1rem;
+    border:0 !important;
+    border-bottom:var(--announcement-rule,0) solid color-mix(in srgb,var(--bs-primary) 42%,transparent) !important;
+    border-radius:var(--announcement-radius,.45rem);
+    background:color-mix(in srgb,var(--bs-primary) var(--announcement-tint,12%),var(--component-surface,var(--bs-body-bg))) !important;
+    color:var(--bs-body-color) !important;
+    font:600 .875rem/1.45 var(--bs-body-font-family);
+    text-align:center;
+}
+html[data-zonely-ui="bootstrap"] body .zonely-announcement-content {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:.6rem;
+    min-width:0;
+    padding:0;
+}
+html[data-zonely-ui="bootstrap"] body .zonely-announcement-message { overflow-wrap:anywhere; }
+html[data-zonely-ui="bootstrap"] body .zonely-announcement-icon {
+    display:inline-grid;
+    place-items:center;
+    width:1.1rem;
+    height:1.1rem;
+    flex:0 0 1.1rem;
+    color:var(--bs-link-color);
+    background:none;
+    border:0;
+    animation:none;
+    box-shadow:none;
+}
+html[data-zonely-ui="bootstrap"] body .zonely-announcement-icon svg { width:100%; height:100%; fill:currentColor; }
+html[data-zonely-ui="bootstrap"] body .zonely-announcement-bar::after { content:none; }
+html[data-zonely-ui="bootstrap"] body :is(.zonely-announcement-bar,.zn-global-discount)::before {
+    content:"";
+    position:absolute;
+    z-index:-1;
+    inset:0;
+    pointer-events:none;
+    opacity:.07;
+    animation:none;
+    background:var(--announcement-pattern,none) center / var(--announcement-pattern-size,auto);
+}
+
+/* ACCOUNT MENU, FOOTER CREDITS, AND PRODUCT SHELL */
+html[data-zonely-ui="bootstrap"] body .nav-action:has(> #zonely_header_user_menu_toggle) { position:relative; }
+html[data-zonely-ui="bootstrap"] body .nav-action.open > #developer-account-menu {
+    display:block;
+    visibility:visible;
+    opacity:1;
+    pointer-events:auto;
+    z-index:1100;
+    max-width:calc(100vw - 1.5rem);
+}
+html[data-zonely-ui="bootstrap"] #footer .footer-verification {
+    display:inline-flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:flex-start;
+    gap:.55rem 1rem;
+    max-inline-size:100%;
+}
+html[data-zonely-ui="bootstrap"] #footer .footer-verification .software-badge {
+    display:inline-flex;
+    align-items:center;
+    width:auto;
+    margin:0;
+    padding:0 !important;
+    border:0 !important;
+    background:none !important;
+    border-radius:.3rem;
+    box-shadow:0 .2rem .7rem rgb(10 30 70 / .16) !important;
+}
+html[data-zonely-ui="bootstrap"] #footer .footer-copyright-group {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:.45rem .75rem;
+}
+html[data-zonely-ui="bootstrap"] #footer .footer-dmca a { display:inline-flex; }
+html[data-zonely-ui="bootstrap"] #footer .footer-dmca img {
+    display:block;
+    width:auto;
+    height:1.25rem;
+    aspect-ratio:5 / 1;
+    max-width:100%;
+    object-fit:contain;
+}
+/* Footer languages use a compact sprite. Other country selects retain all regions. */
+@supports (background-image: image-set(url("data:,") 1x)) {
+    .footer-language-menu .footer-country-flag .flag.br,
+    .footer-language-menu .footer-country-flag .flag.cn,
+    .footer-language-menu .footer-country-flag .flag.cz,
+    .footer-language-menu .footer-country-flag .flag.de,
+    .footer-language-menu .footer-country-flag .flag.es,
+    .footer-language-menu .footer-country-flag .flag.fr,
+    .footer-language-menu .footer-country-flag .flag.gb,
+    .footer-language-menu .footer-country-flag .flag.hu,
+    .footer-language-menu .footer-country-flag .flag.in,
+    .footer-language-menu .footer-country-flag .flag.it,
+    .footer-language-menu .footer-country-flag .flag.jp,
+    .footer-language-menu .footer-country-flag .flag.nl,
+    .footer-language-menu .footer-country-flag .flag.no,
+    .footer-language-menu .footer-country-flag .flag.pl,
+    .footer-language-menu .footer-country-flag .flag.ro,
+    .footer-language-menu .footer-country-flag .flag.ru,
+    .footer-language-menu .footer-country-flag .flag.se,
+    .footer-language-menu .footer-country-flag .flag.tr,
+    .footer-language-menu .footer-country-flag .flag.us,
+    .footer-language-menu .footer-country-flag .flag.vn {
+        background-image: image-set(url("/Files/Assets/css/lang/img/footer-flags-eaa98959c0e151c8.webp") 1x, url("/Files/Assets/css/lang/img/footer-flags-1e2da59e6a6773e6.webp") 2x);
+        background-size: 400px 15px;
+    }
+    .footer-language-menu .footer-country-flag .flag.br { background-position: 0px 0; }
+    .footer-language-menu .footer-country-flag .flag.cn { background-position: -20px 0; }
+    .footer-language-menu .footer-country-flag .flag.cz { background-position: -40px 0; }
+    .footer-language-menu .footer-country-flag .flag.de { background-position: -60px 0; }
+    .footer-language-menu .footer-country-flag .flag.es { background-position: -80px 0; }
+    .footer-language-menu .footer-country-flag .flag.fr { background-position: -100px 0; }
+    .footer-language-menu .footer-country-flag .flag.gb { background-position: -120px 0; }
+    .footer-language-menu .footer-country-flag .flag.hu { background-position: -140px 0; }
+    .footer-language-menu .footer-country-flag .flag.in { background-position: -160px 0; }
+    .footer-language-menu .footer-country-flag .flag.it { background-position: -180px 0; }
+    .footer-language-menu .footer-country-flag .flag.jp { background-position: -200px 0; }
+    .footer-language-menu .footer-country-flag .flag.nl { background-position: -220px 0; }
+    .footer-language-menu .footer-country-flag .flag.no { background-position: -240px 0; }
+    .footer-language-menu .footer-country-flag .flag.pl { background-position: -260px 0; }
+    .footer-language-menu .footer-country-flag .flag.ro { background-position: -280px 0; }
+    .footer-language-menu .footer-country-flag .flag.ru { background-position: -300px 0; }
+    .footer-language-menu .footer-country-flag .flag.se { background-position: -320px 0; }
+    .footer-language-menu .footer-country-flag .flag.tr { background-position: -340px 0; }
+    .footer-language-menu .footer-country-flag .flag.us { background-position: -360px 0; }
+    .footer-language-menu .footer-country-flag .flag.vn { background-position: -380px 0; }
+}
+html[data-zonely-ui="bootstrap"] #footer .software-badge img[src*="/zonely-footer-wordmark"] {
+    filter:none !important;
+}
+html[data-zonely-ui="bootstrap"] :is(#footer .software-badge, .zn-auth-logo,.header-logo-wrap,.velux-sticky-brand) :is(img,svg) {
+    background:transparent !important;
+    box-shadow:none !important;
+    border:0 !important;
+}
+html[data-zonely-ui="bootstrap"] #footer .community-user-details {
+    display:grid;
+    min-width:0;
+    text-align:start;
+    overflow-wrap:anywhere;
+}
+html[data-zonely-ui="bootstrap"] #footer time[data-developer-register-date]:not([hidden]) { display:block; }
+html[data-zonely-ui="bootstrap"] body #zonely_content .zonely-product-page {
+    box-sizing:border-box;
+    width:100%;
+    max-width:none;
+    min-width:0;
+}
+html[data-zonely-ui="bootstrap"] body #zonely_content .zonely-product-page :is(.zonely-shop-modal,.zonely-shop-swal-card,.zonely-shop-swal-scroll) {
+    width:100%;
+    max-width:none !important;
+    min-width:0;
+    margin-inline:0;
+}
+@media(max-width:767.98px) {
+    html[data-zonely-ui="bootstrap"] body #zonely_content .zonely-product-page .zonely-shop-swal-scroll {
+        grid-template-columns:minmax(0,1fr);
+    }
+}
+
+/* WEB CLIENT LOADING VIEW */
+html.zn-auth-route :is(#support-btn,#support-hint,#supportsAddForm,#support-menu,#support-container),
+body:has(#zonely_content :is(.zn-auth-layout,[data-zonely-auth])) :is(#support-btn,#support-hint,#supportsAddForm,#support-menu,#support-container) {
+    display:none !important;
+}
+
+body:has(#zeWebClientPage) :is(#zonely_header,#footer,.zn-header,.zonely-announcement-bar,.zn-global-discount,#support-btn,#support-hint,#support-container,#zonely-cookie-notice) {
+    display:none !important;
+}
+html:has(#zeWebClientPage),body:has(#zeWebClientPage) { overflow:hidden; }
+
+/* SHARED QUICK PROFILE */
+.user-span[aria-haspopup="dialog"] { cursor:pointer; }
+.zn-quick-profile-menu {
+    display:block;
+    position:fixed;
+    z-index:1080;
+    inset:12px auto auto 12px;
+    box-sizing:border-box;
+    width:min(20rem, calc(100vw - 24px));
+    max-height:calc(100vh - 24px);
+    max-height:calc(100dvh - 24px);
+    overflow:auto;
+    padding:0;
+    margin:0;
+    border:1px solid var(--component-border,var(--bs-border-color));
+    border-radius:.85rem;
+    background:var(--component-surface,var(--bs-body-bg));
+    color:var(--component-ink,var(--bs-body-color));
+    box-shadow:0 .65rem 1.8rem rgb(0 0 0 / .22);
+    font-size:.9rem;
+    font-weight:400;
+}
+body .zn-quick-profile-menu .zn-user-quick-profile {
+    min-width:0;
+    background:transparent;
+    border-radius:inherit;
+    color:inherit;
+}
+body .zn-quick-profile-menu .zn-user-quick-profile__hero {
+    position:relative;
+    isolation:isolate;
+    display:flex;
+    align-items:center;
+    gap:.75rem;
+    padding:.85rem;
+    background-color:var(--component-raised,var(--bs-tertiary-bg));
+    background-position:center;
+    background-size:cover;
+}
+.zn-quick-profile-menu .zn-user-quick-profile__hero.has-cover::before {
+    content:"";
+    position:absolute;
+    z-index:-1;
+    inset:0;
+    background:rgb(0 0 0 / .65);
+}
+.zn-quick-profile-menu .zn-user-quick-profile__hero.has-cover :is(.zn-user-quick-profile__name,.zn-user-quick-profile__presence) { color:#fff; }
+body .zn-quick-profile-menu .zn-user-quick-profile__avatar {
+    position:relative;
+    display:grid;
+    place-items:center;
+    flex:0 0 2.75rem;
+    width:2.75rem;
+    height:2.75rem;
+    min-width:0;
+    border-radius:.55rem;
+}
+body .zn-quick-profile-menu .zn-user-quick-profile__avatar,
+body .zn-quick-profile-menu .zn-user-quick-profile__avatar > :is(.avatar-stack,.symbol) {
+    overflow:visible !important;
+    margin:0 !important;
+}
+body .zn-quick-profile-menu .zn-user-quick-profile__avatar > :is(.avatar-stack,.symbol) {
+    display:block !important;
+    width:100% !important;
+    height:100% !important;
+    min-width:0 !important;
+    max-width:none !important;
+}
+body .zn-quick-profile-menu .zn-user-quick-profile__avatar img {
+    display:block;
+    width:100% !important;
+    height:100% !important;
+    max-width:none !important;
+    object-fit:contain !important;
+    object-position:center;
+}
+.zn-quick-profile-menu .zn-user-quick-profile__identity { min-width:0; overflow-wrap:anywhere; }
+.zn-quick-profile-menu .zn-user-quick-profile__name { font-size:1rem; font-weight:600; }
+.zn-quick-profile-menu .zn-user-quick-profile__meta:not(:empty) { display:flex; flex-wrap:wrap; gap:.22rem; margin-top:.3rem; }
+.zn-quick-profile-menu .zn-user-quick-profile__presence {
+    margin-top:.22rem;
+    color:var(--component-muted,var(--bs-secondary-color));
+    font-size:.78rem;
+}
+.zn-quick-profile-menu .zn-user-quick-profile__actions { display:grid; gap:.25rem; padding:.35rem; }
+body .zn-quick-profile-menu .zn-user-quick-profile__action {
+    display:flex;
+    align-items:center;
+    gap:.5rem;
+    padding:.55rem .6rem;
+    border-radius:.45rem;
+    color:inherit;
+    text-decoration:none;
+    font-weight:500;
+}
+.zn-quick-profile-menu .zn-user-quick-profile__action:is(:hover,:focus-visible) { background:var(--component-hover,var(--bs-tertiary-bg)); }
+.zn-quick-profile-menu .zn-user-quick-profile__action-icon svg { display:block; width:1rem; height:1rem; }
+.zn-quick-profile-menu :is(.zn-user-quick-profile--loading,.zn-user-quick-profile__retry) {
+    display:block;
+    width:100%;
+    padding:.85rem;
+    border:0;
+    background:transparent;
+    color:inherit;
+    text-align:start;
+}
+
+
+/* Storefront menu and support controls */
+html[data-zonely-ui="bootstrap"] body .zn-navbar .mega-menu {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: calc(100vw - 1.5rem);
+    max-block-size: var(--public-mega-height, min(70dvh, 32rem));
+    translate: var(--public-mega-shift, 0px) 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+html[data-zonely-ui="bootstrap"] body .zn-navbar .mega-link { white-space: normal; overflow-wrap: anywhere; }
+html[data-zonely-ui="bootstrap"] body .zn-navbar .mega-menu .col { min-inline-size: 0; }
+@media (max-width:1199.98px) {
+    html[data-zonely-ui="bootstrap"] body #mobileNavbarMenu .mega-menu {
+        box-sizing: border-box;
+        max-inline-size: 100%;
+        max-block-size: min(40dvh, 24rem) !important;
+        overflow: auto !important;
+    }
+    html[data-zonely-ui="bootstrap"] body #mobileNavbarMenu .mega-link {
+        min-inline-size: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+}
+
+
+/* Standalone maintenance screen */
+[data-zonely-page-shell="standalone"] #zonely_content:has(.zonely-maintenance-brand) {
+    display: flex !important;
+    flex-direction: column;
+    min-block-size: 100svh;
+}
+.zonely-maintenance-brand {
+    display: flex;
+    justify-content: center;
+    margin-block-start: auto;
+    padding: 1.25rem max(1rem, env(safe-area-inset-right)) max(1.25rem, env(safe-area-inset-bottom));
+}
+.zonely-maintenance-brand img { display: block; inline-size: 8rem; block-size: auto; }
+
+[data-zonely-page-shell="standalone"] #zonely_content > .row:has(> .zonely-maintenance-brand) {
+    flex: 1 1 auto;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    margin-inline: 0;
+}
+
+[data-zonely-page-shell="standalone"] #zonely_content .zonely-maintenance-brand {
+    margin-block-start: auto;
+}
+
+
+/* Role name gradients and movement use the colors and duration saved by the role editor. */
+@keyframes role-flow { to { background-position: 200% 50%; } }
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+    .role-name[data-name-style]:is([data-name-style="gradient"], [data-name-style="holo"]) {
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent !important;
+        -webkit-text-fill-color: transparent;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .role-name[data-name-style] { animation: none !important; }
+}
+
+@media (forced-colors: active) {
+    .role-name[data-name-style]:is([data-name-style="gradient"], [data-name-style="holo"]) {
+        background-image: none !important;
+        color: CanvasText !important;
+        -webkit-text-fill-color: currentColor;
+        text-shadow: none !important;
+        animation: none !important;
+    }
+}
+
+/* Compact season discovery and a readable help center. */
+html[data-zonely-ui="bootstrap"] .developer-page--event .season-experience .season-discovery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 19rem));
+    justify-content: start;
+    gap: .875rem;
+}
+html[data-zonely-ui="bootstrap"] .developer-page--event .season-experience .season-card-content {
+    min-height: 7.5rem;
+    padding: .9rem 1rem;
+    gap: .625rem;
+}
+html[data-zonely-ui="bootstrap"] .developer-page--event .season-experience .season-has-cover .season-card-content {
+    min-height: 10.5rem;
+}
+html[data-zonely-ui="bootstrap"] .developer-page--event .season-experience .season-card-content h3 {
+    font-size: 1.15rem;
+    overflow-wrap: anywhere;
+}
+html[data-zonely-ui="bootstrap"] .developer-docs[data-developer-help] {
+    width: min(100%, 76rem);
+    margin-inline: auto;
+    padding-block: clamp(.75rem, 2vw, 1.6rem);
+}
+html[data-zonely-ui="bootstrap"] .developer-docs[data-developer-help] .developer-docs-tools {
+    margin-block-end: 1rem;
+    gap: .75rem;
+}
+html[data-zonely-ui="bootstrap"] .developer-docs[data-developer-help] .developer-docs-grid {
+    gap: clamp(.8rem, 2vw, 1.65rem);
+    align-items: start;
+}
+html[data-zonely-ui="bootstrap"] .developer-docs[data-developer-help] .developer-docs-sidebar {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+html[data-zonely-ui="bootstrap"] .developer-docs[data-developer-help] .developer-docs-content {
+    width: 100%;
+}
+html[data-zonely-ui="bootstrap"] .developer-docs[data-developer-help] .zn-help-article-content {
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+html[data-zonely-ui="bootstrap"] .developer-docs[data-developer-help] .zn-help-article-content :is(img, video, iframe) {
+    max-width: 100%;
+}
+html[data-zonely-ui="bootstrap"] .developer-docs[data-developer-help] .zn-help-article-content pre {
+    overflow-x: auto;
+}
+html[data-zonely-ui="bootstrap"] .developer-docs[data-developer-help] .developer-docs-byline {
+    margin-block-end: .85rem;
+}
+
+/* Match the Bootstrap panel progress bar and keep it above sticky theme headers. */
+html[data-zonely-ui="bootstrap"] body #zonelyProgress {
+    position: fixed;
+    z-index: 13990;
+    inset: 0 0 auto;
+    height: 3px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .16s ease;
+}
+html[data-zonely-ui="bootstrap"] body #zonelyProgress.show { opacity: 1; }
+html[data-zonely-ui="bootstrap"] body #zonelyProgressBar {
+    width: 0;
+    height: 100%;
+    background: var(--bs-primary, #0d6efd);
+    transition: width 12s linear;
+}
+@media (prefers-reduced-motion: reduce) {
+    html[data-zonely-ui="bootstrap"] body :is(#zonelyProgress, #zonelyProgressBar) { transition: none !important; }
+}
+
+/* Classic uses the selected accent for navigation and active controls. */
+html[data-zonely-ui="bootstrap"][data-zonely-theme="Classic"] {
+    --classic-header-surface: color-mix(in srgb, var(--bs-primary) 20%, #212328);
+}
+html[data-zonely-ui="bootstrap"][data-zonely-theme="Classic"] body {
+    --classic-action: color-mix(in srgb, var(--bs-primary) 58%, #212328);
+    --classic-action-hover: color-mix(in srgb, var(--bs-primary) 68%, #212328);
+    --component-selected: color-mix(in srgb, var(--bs-primary) 17%, var(--bs-body-bg));
+    --component-selected-ink: var(--bs-body-color);
+    --component-hover: color-mix(in srgb, var(--bs-primary) 8%, var(--bs-body-bg));
+}
+
+/* Keep Classic's banner and navigation on the selected palette in both modes. */
+html[data-zonely-ui="bootstrap"][data-zonely-theme="Classic"] body {
+    --classic-header-surface: color-mix(in srgb, var(--bs-primary) 54%, #151921);
+    --classic-action: color-mix(in srgb, var(--bs-primary) 73%, #151921) !important;
+    --classic-action-hover: color-mix(in srgb, var(--bs-primary) 66%, #151921) !important;
+}
+html[data-zonely-ui="bootstrap"][data-zonely-theme="Classic"] body .zn-navbar {
+    background: var(--classic-action) !important;
+    color: #fff !important;
+}
+html[data-zonely-ui="bootstrap"][data-zonely-theme="Classic"] body .zn-navbar :is(.zn-nav-link, .nav-icon, .navbar-toggler) {
+    color: #fff !important;
+}

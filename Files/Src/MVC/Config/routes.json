@@ -1,0 +1,258 @@
+{
+  "main.appeals.list": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.appeals.list.php"
+  },
+  "main.auctions": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.auctions.php"
+  },
+  "main.banned": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.banned.php"
+  },
+  "main.bettings": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.bettings.php"
+  },
+  "main.broadcasts.list": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.broadcasts.list.php"
+  },
+  "main.broadcasts.view": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.broadcasts.view.php"
+  },
+  "main.campaigns": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.campaigns.php"
+  },
+  "main.consultations": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.consultations.php"
+  },
+  "main.crates": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.crates.php"
+  },
+  "main.creatorcenter": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.creatorcenter.php"
+  },
+  "main.credits": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.credits.php"
+  },
+  "main.dailychests": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.dailychests.php"
+  },
+  "main.esports": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.esports.php"
+  },
+  "main.faqs": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.faqs.php"
+  },
+  "main.forks": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.forks.php"
+  },
+  "main.games": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.games.php"
+  },
+  "main.giveaways": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.giveaways.php"
+  },
+  "main.home": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.home.php"
+  },
+  "main.license.check": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.license.check.php"
+  },
+  "main.maintenance": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.maintenance.php"
+  },
+  "main.minigames": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.minigames.php"
+  },
+  "main.mysteryboxes": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.mysteryboxes.php"
+  },
+  "main.page.error": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.page.error.php"
+  },
+  "main.page.terms": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.page.terms.php"
+  },
+  "main.punishments": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.punishments.php"
+  },
+  "main.scratchcards": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.scratchcards.php"
+  },
+  "main.seasons": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.seasons.php"
+  },
+  "main.setup": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.setup.php"
+  },
+  "main.shop": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.shop.php"
+  },
+  "main.special.pages": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.special.pages.php"
+  },
+  "main.staffs": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.staffs.php"
+  },
+  "main.status": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.status.php"
+  },
+  "main.suggestions": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.suggestions.php"
+  },
+  "main.user": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.user.php"
+  },
+  "main.verify": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.verify.php"
+  },
+  "main.videos": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.videos.php"
+  },
+  "main.votepage": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.votepage.php"
+  },
+  "main.web-join": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.web-join.php"
+  },
+  "entries.login": {
+    "namespace": "Entries",
+    "view": "Pages/Entries/entries.login.php"
+  },
+  "entries.logout": {
+    "namespace": "Entries",
+    "view": "Pages/Entries/entries.logout.php"
+  },
+  "entries.recover": {
+    "namespace": "Entries",
+    "view": "Pages/Entries/entries.recover.php"
+  },
+  "entries.register": {
+    "namespace": "Entries",
+    "view": "Pages/Entries/entries.register.php"
+  },
+  "profiles.advertising": {
+    "namespace": "Profiles",
+    "view": "Pages/Profiles/profiles.advertising.php"
+  },
+  "profiles.afkbot": {
+    "namespace": "Profiles",
+    "view": "Pages/Profiles/profiles.afkbot.php"
+  },
+  "profiles.appeals": {
+    "namespace": "Profiles",
+    "view": "Pages/Profiles/profiles.appeals.php"
+  },
+  "profiles.credit-give": {
+    "namespace": "Profiles",
+    "view": "Pages/Profiles/profiles.credit-give.php"
+  },
+  "profiles.credits": {
+    "namespace": "Profiles",
+    "view": "Pages/Profiles/profiles.credits.php"
+  },
+  "profiles.goldbanks": {
+    "namespace": "Profiles",
+    "view": "Pages/Profiles/profiles.goldbanks.php"
+  },
+  "profiles.home": {
+    "namespace": "Profiles",
+    "view": "Pages/Profiles/profiles.home.php"
+  },
+  "profiles.livesupports": {
+    "namespace": "Profiles",
+    "view": "Pages/Profiles/profiles.livesupports.php"
+  },
+  "profiles.logs": {
+    "namespace": "Profiles",
+    "view": "Pages/Profiles/profiles.logs.php"
+  },
+  "profiles.mycosmetics": {
+    "namespace": "Profiles",
+    "view": "Pages/Profiles/profiles.mycosmetics.php"
+  },
+  "profiles.myproducts": {
+    "namespace": "Profiles",
+    "view": "Pages/Profiles/profiles.myproducts.php"
+  },
+  "profiles.password-change": {
+    "namespace": "Profiles",
+    "view": "Pages/Profiles/profiles.password-change.php"
+  },
+  "profiles.redemptions": {
+    "namespace": "Profiles",
+    "view": "Pages/Profiles/profiles.redemptions.php"
+  },
+  "profiles.social": {
+    "namespace": "Profiles",
+    "view": "Pages/Profiles/profiles.social.php"
+  },
+  "profiles.update": {
+    "namespace": "Profiles",
+    "view": "Pages/Profiles/profiles.update.php"
+  },
+  "profiles.verify": {
+    "namespace": "Profiles",
+    "view": "Pages/Profiles/profiles.verify.php"
+  },
+  "main.rewardgames": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.rewardgames.php"
+  },
+  "profiles.choosetowin": {
+    "namespace": "Profiles",
+    "view": "Pages/Profiles/profiles.choosetowin.php"
+  },
+  "profiles.spintowin": {
+    "namespace": "Profiles",
+    "view": "Pages/Profiles/profiles.spintowin.php"
+  },
+  "main.polls": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.polls.php"
+  },
+  "main.season-pass": {
+    "namespace": "Main",
+    "view": "Pages/Main/main.season-pass.php"
+  },
+  "profiles.linked-accounts": {
+    "namespace": "Profiles",
+    "view": "Pages/Profiles/profiles.linked-accounts.php"
+  }
+}

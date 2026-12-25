@@ -1,0 +1,1567 @@
+{
+    "hats": [
+        {
+            "name": "Solucan",
+            "rarity": "SIRADAN",
+            "texture": "YTc5MWEzZjFlOWUwYTM5OTE1YTc2NTM5NGI0ZmE4NDlhY2IzZTZhOWMyY2ZhODhhNWE5Y2RjYTZhMzY4ZTdmZSJ9fX0="
+        },
+        {
+            "name": "Hayalet",
+            "rarity": "SIRADAN",
+            "texture": "ZmMyYjcxMTdkZGRlZTU3ZTMyNzU2MThmYjc0YTk0ZmYyMzg4ZGZjOTk5MjQzNjEwMTlkZmY5ODM0ZTI3NzEifX19"
+        },
+        {
+            "name": "Zombi Kralı",
+            "rarity": "DESTANSI",
+            "texture": "MTU1ODJlZDUxMmE4Y2VhOWIxN2ZmYzMxY2ExMmI4NmYyYWJjY2Y4M2E2MjJmYjdkMTViNWYxNzFmNTFiYjY0In19fQ=="
+        },
+        {
+            "name": "Batman",
+            "rarity": "ENDER",
+            "texture": "ZjI1NmY3MTczNWVmNDU4NTgxYzlkYWNmMzk0MTg1ZWVkOWIzM2NiNmVjNWNkNTk0YTU3MTUzYThiNTY2NTYwIn19fQ=="
+        },
+        {
+            "name": "Penguen",
+            "rarity": "DESTANSI",
+            "texture": "N2I2OTkzOGU1N2Y0ZWU2ZjFiNDRhZjE4ZWEyNDJhNDM1MjU3NmU5OTg4ZTcyODAxNGY5NWI0ODYyZGFhOCJ9fX0="
+        },
+        {
+            "name": "Hayalet",
+            "rarity": "SIRADAN",
+            "texture": "ZmMyYjcxMTdkZGRlZTU3ZTMyNzU2MThmYjc0YTk0ZmYyMzg4ZGZjOTk5MjQzNjEwMTlkZmY5ODM0ZTI3NzEifX19"
+        },
+        {
+            "name": "Wither",
+            "rarity": "ENDER",
+            "texture": "OTY0ZTFjM2UzMTVjOGQ4ZmZmYzM3OTg1YjY2ODFjNWJkMTZhNmY5N2ZmZDA3MTk5ZThhMDVlZmJlZjEwMzc5MyJ9fX0="
+        },
+        {
+            "name": "Gardiyan",
+            "rarity": "ENDER",
+            "texture": "YzI1YWY5NjZhMzI2ZjlkOTg0NjZhN2JmODU4MmNhNGRhNjQ1M2RlMjcxYjNiYzllNTlmNTdhOTliNjM1MTFjNiJ9fX0="
+        },
+        {
+            "name": "Şirinler",
+            "rarity": "ENDER",
+            "texture": "YzVlOGVlYTFkYzMyZTMzODQ1MmNlNmJlN2QzZDIzZWQxNjNhYWI0ZmUxZmQ5YjQwYjExNGEyYTJlMmE3OSJ9fX0="
+        },
+        {
+            "name": "Megaman",
+            "rarity": "ENDER",
+            "texture": "YjBjNTJlMTJmM2IwYTU4MzMyYzA3MDFjYTI1NWRkNGI0ZTE4Y2Y5OGU2MzAxZDc4MWY4YjVlMzYxOTk3ODFjOCJ9fX0="
+        },
+        {
+            "name": "Mario Luigi",
+            "rarity": "ENDER",
+            "texture": "ZmYxNTMzODcxZTQ5ZGRhYjhmMWNhODJlZGIxMTUzYTVlMmVkMzc2NGZkMWNlMDI5YmY4MjlmNGIzY2FhYzMifX19"
+        },
+        {
+            "name": "Mario",
+            "rarity": "ENDER",
+            "texture": "ZGJhOGQ4ZTUzZDhhNWE3NTc3MGI2MmNjZTczZGI2YmFiNzAxY2MzZGU0YTliNjU0ZDIxM2Q1NGFmOTYxNSJ9fX0="
+        },
+        {
+            "name": "Robocop",
+            "rarity": "SIRADAN",
+            "texture": "YjQyYmRkYjgzNjkzNTExMDg1OGM2YWQyMTE0NjZjNzZjYjFiNDQ3M2FlNGFhODViOWE1MjM4NzIzMjIyNmY5In19fQ=="
+        },
+        {
+            "name": "Ducky Donald",
+            "rarity": "ENDER",
+            "texture": "NGIxMjczMjViZmJkMmUxYTk5Y2MwZTZhMWY2OGExYWFmNzhiYTgyMTM5MGEwZjI4NzlkODAzZGIyZWFlNiJ9fX0="
+        },
+        {
+            "name": "Bağlantı",
+            "rarity": "ENDER",
+            "texture": "NmJiMmU2OWIzODcwZmUyZjRmMWJhMTRhOGY5Y2E4YWNjOWE3NTIwZTRlNGE5Nzg0YzE5YTNhMGM5NDQ2ZTRkIn19fQ=="
+        },
+        {
+            "name": "Astronot",
+            "rarity": "SIRADAN",
+            "texture": "M2U4YWFkNjczMTU3YzkyMzE3YTg4YjFmODZmNTI3MWYxY2Q3Mzk3ZDdmYzhlYzMyODFmNzMzZjc1MTYzNCJ9fX0="
+        },
+        {
+            "name": "Kutup Ayısı",
+            "rarity": "ENDER",
+            "texture": "YjExN2JiZTRiOWU4NmNiZmMyYTI4MTI2ZWM3OThjMzNmNWNmYjgxMjNmNTMzY2I5ZjYxZjQ4OGQ4NTE1NiJ9fX0="
+        },
+        {
+            "name": "Kabak",
+            "rarity": "SIRADAN",
+            "texture": "Y2NlZDRiY2ZkMjExNjQ2NGRlZGYxNTdiZmM2MmRiMjZjOTU3YTlhNmFjOGJiYzUyNTYzNDY3MDg1YmUyMyJ9fX0==="
+        },
+        {
+            "name": "Kaplan",
+            "rarity": "SIRADAN",
+            "texture": "ZmM0MjYzODc0NDkyMmI1ZmNmNjJjZDliZjI3ZWVhYjkxYjJlNzJkNmM3MGU4NmNjNWFhMzg4Mzk5M2U5ZDg0In19fQ=="
+        },
+        {
+            "name": "Konuşmacı",
+            "rarity": "SIRADAN",
+            "texture": "NTM1OTZmZDdiZTZiNzQ2M2U3ZDJjYzQ1ODQ0NWU2YTBhOWExODNkOGY0Y2ZjYzgwMTE4YmE3MTNhN2RkMTgifX19"
+        },
+        {
+            "name": "Pokemon Topu",
+            "rarity": "DESTANSI",
+            "texture": "ZDQzZDRiN2FjMjRhMWQ2NTBkZGY3M2JkMTQwZjQ5ZmMxMmQyNzM2ZmMxNGE4ZGMyNWMwZjNmMjlkODVmOGYifX19"
+        },
+        {
+            "name": "Sihirli Küp",
+            "rarity": "DESTANSI",
+            "texture": "OGY5MjMzYzEyNDdlMDNlOWZkMjc3NDI3MzdlNzllNGNjZWJkMjI1YTliMDU5ZDU5NmQ1Y2QzNGUyNmYyMTY1In19fQ=="
+        },
+        {
+            "name": "Futbol Topu",
+            "rarity": "EFSANEVI",
+            "texture": "NTNjNTgxMGI5NzU0ZDJlMjc3ZTU1MWY2YThlNmFjOWIxM2VjN2ZhNmRjMDAwYjNlYWRhNWM0ODZlMWNkOTlmNSJ9fX0="
+        },
+        {
+            "name": "Televizyon",
+            "rarity": "DESTANSI",
+            "texture": "ZmU4MWQ3ZmU4MWI0MTBjOGQ0MTJiMmZiMDc2YmUwMGFjY2IyNDcxM2NiYTkxYTc4NTI3OWY3OTBhOGVmYTk4MCJ9fX0="
+        },
+        {
+            "name": "Tavuk",
+            "rarity": "ENDER",
+            "texture": "MTYzODQ2OWE1OTljZWVmNzIwNzUzNzYwMzI0OGE5YWIxMWZmNTkxZmQzNzhiZWE0NzM1YjM0NmE3ZmFlODkzIn19fQ=="
+        },
+        {
+            "name": "Kardan Adam",
+            "rarity": "DESTANSI",
+            "texture": "OThlMzM0ZTRiZWUwNDI2NDc1OWE3NjZiYzE5NTVjZmFmM2Y1NjIwMTQyOGZhZmVjOGQ0YmYxYmIzNmFlNiJ9fX0="
+        },
+        {
+            "name": "Dünya",
+            "rarity": "EFSANEVI",
+            "texture": "MmUyY2M0MjAxNWU2Njc4ZjhmZDQ5Y2NjMDFmYmY3ODdmMWJhMmMzMmJjZjU1OWEwMTUzMzJmYzVkYjUwIn19fQ=="
+        },
+        {
+            "name": "Basketbol Topu",
+            "rarity": "DESTANSI",
+            "texture": "M2NlYmZmOTBiNWM5YzU5Y2EzNTQyZmQyNTUxZWUzOTk5ZjhlOGJmZmVmMTA4NWJjYzg3YmYyZGNkNjE3ZmU0MSJ9fX0="
+        },
+        {
+            "name": "Kamera",
+            "rarity": "DESTANSI",
+            "texture": "MTQ0MjJhODJjODk5YTljMTQ1NDM4NGQzMmNjNTRjNGFlN2ExYzRkNzI0MzBlNmU0NDZkNTNiOGIzODVlMzMwIn19fQ=="
+        },
+        {
+            "name": "Ejder Topu",
+            "rarity": "EFSANEVI",
+            "texture": "NDkyOTlkYzAyYzM1ZjFiYzFhNjg5NWQ3ZmMyOGRlNzdjYTg5MGQwNjYzY2VjNWRjZDZlYTg0NjBhZjExMjEifX19"
+        },
+        {
+            "name": "Koyun",
+            "rarity": "SIRADAN",
+            "texture": "ZjMxZjljY2M2YjNlMzJlY2YxM2I4YTExYWMyOWNkMzNkMThjOTVmYzczZGI4YTY2YzVkNjU3Y2NiOGJlNzAifX19"
+        },
+        {
+            "name": "Kardan Adam 2",
+            "rarity": "EFSANEVI",
+            "texture": "ZTI3Njk1YmVlMmJhYmY5YmFlZjExYWUxOWZlNWY4MTdmYTA4OGNkNTJjNGM0NzNjYzdiNDQxZDVjM2Y1MGZlIn19fQ=="
+        },
+        {
+            "name": "Noel",
+            "rarity": "EFSANEVI",
+            "texture": "MTRlNDI0YjE2NzZmZWVjM2EzZjhlYmFkZTllN2Q2YTZmNzFmNzc1NmE4NjlmMzZmN2RmMGZjMTgyZDQzNmUifX19"
+        },
+        {
+            "name": "Yaşlı",
+            "rarity": "EFSANEVI",
+            "texture": "NTI3NTE4NDE3ZjM4NGQ2YWU1YzU0ODg2Mjg0YjQ4NDM4ZGU3YmE5ZTdkYTYzZjExOTM1NTc4NThiZmVlZjg2YyJ9fX0="
+        },
+        {
+            "name": "Ren Geyiği",
+            "rarity": "EFSANEVI",
+            "texture": "NDQ5MjdjZTViYTIyYWQxZTc1N2Q2YTMzM2UyNzViMzZkYTFhODQzNmZjZWYwNzczNDBhYjUzZTNmYiJ9fX0="
+        },
+        {
+            "name": "Köylü",
+            "rarity": "EFSANEVI",
+            "texture": "YTg3YmRhNzkzMTY4MzNhYWFjMzQ2YWMxY2ZjYTgyNDI1NGMzMjJhMTA1YjZjODU4YTljNWE3OGU3NTQ2NmY4In19fQ=="
+        },
+        {
+            "name": "Noel Herobrine",
+            "rarity": "EFSANEVI",
+            "texture": "Mjc2ZDg2ZGVlMzI5M2UyODE1ZjM1Njk3YTZhMzA3MDE2OWQ4YzFhYzYyZmI0ZGNkNWU3YWNmYTgzZDY2ZmU0In19fQ=="
+        },
+        {
+            "name": "Kurabiye Adam",
+            "rarity": "EFSANEVI",
+            "texture": "MzAyM2IxZGQ5MWQyYjM2Y2FkZTU2NjVjM2Y3ODk3ZmNiOGRlMWFlNjE5YTRlOTYxODU2MzdiMTliZGNmZjQ3In19fQ=="
+        },
+        {
+            "name": "Tatlıdan Yapılma Ev",
+            "rarity": "EFSANEVI",
+            "texture": "NDBmNDg1NTkzNjc3YWFiMjhkYmNhNDViMTAyMmYyMWIxYmM3ODk2YmM5ZmU0NDA2YWJlNGQ2MDcwNTc4MjYifX19"
+        },
+        {
+            "name": "Kırmızı Hediye Kutusu",
+            "rarity": "DESTANSI",
+            "texture": "NmNlZjlhYTE0ZTg4NDc3M2VhYzEzNGE0ZWU4OTcyMDYzZjQ2NmRlNjc4MzYzY2Y3YjFhMjFhODViNyJ9fX0="
+        },
+        {
+            "name": "Turuncu Hediye Kutusu",
+            "rarity": "DESTANSI",
+            "texture": "OTI4ZTY5MmQ4NmUyMjQ0OTc5MTVhMzk1ODNkYmUzOGVkZmZkMzljYmJhNDU3Y2M5NWE3YWMzZWEyNWQ0NDUifX19"
+        },
+        {
+            "name": "Mor Hediye Kutusu",
+            "rarity": "DESTANSI",
+            "texture": "NGFjYjNjMWUxYjM0Zjg3MzRhZWRmYWJkMWUxZjVlMGIyODBiZWY5MjRmYjhiYmYzZTY5MmQyNTM4MjY2ZjQifX19"
+        },
+        {
+            "name": "Pembe Hediye Kutusu",
+            "rarity": "DESTANSI",
+            "texture": "MTBjNzVhMDViMzQ0ZWEwNDM4NjM5NzRjMTgwYmE4MTdhZWE2ODY3OGNiZWE1ZTRiYTM5NWY3NGQ0ODAzZDFkIn19fQ=="
+        },
+        {
+            "name": "Yeşil Hediye Kutusu",
+            "rarity": "DESTANSI",
+            "texture": "ZDA4Y2U3ZGViYTU2YjcyNmE4MzJiNjExMTVjYTE2MzM2MTM1OWMzMDQzNGY3ZDVlM2MzZmFhNmZlNDA1MiJ9fX0="
+        },
+        {
+            "name": "Mavi Hediye Kutusu",
+            "rarity": "DESTANSI",
+            "texture": "NDNlMTY1ODU3YzRjMmI3ZDZkOGQ3MGMxMDhjYzZkNDY0ZjdmMzBlMDRkOTE0NzMxYjU5ZTMxZDQyNWEyMSJ9fX0="
+        },
+        {
+            "name": "Sarı Hediye Kutusu",
+            "rarity": "DESTANSI",
+            "texture": "YTNlNThlYTdmMzExM2NhZWNkMmIzYTZmMjdhZjUzYjljYzljZmVkN2IwNDNiYTMzNGI1MTY4ZjEzOTFkOSJ9fX0="
+        },
+        {
+            "name": "Gri Hediye Kutusu",
+            "rarity": "DESTANSI",
+            "texture": "YWMzODIxZDRmNjFiMTdmODJmMGQ3YThlNTMxMjYwOGZmNTBlZGUyOWIxYjRkYzg5ODQ3YmU5NDI3ZDM2In19fQ=="
+        },
+        {
+            "name": "Cüce 1",
+            "rarity": "EFSANEVI",
+            "texture": "MmI2MDgxYWFjZmQzNDdjMTI2YWI0ZTkwOTA5ZmRkMzdhNGRlYjVjYTE5MTg0ZWI0Yzk1OTE3MzRmODU4NjgifX19"
+        },
+        {
+            "name": "Cüce 2",
+            "rarity": "EFSANEVI",
+            "texture": "ZmM2ZTc5ZDE3MTc5MDJmNzFkYzU1M2M1MzczZmYyZTE3YmFlNjE5YjM5ZjhkZGJkZDIzMzgzZGQ1NWIzOTYifX19"
+        },
+        {
+            "name": "Prenses Cüce",
+            "rarity": "EFSANEVI",
+            "texture": "NGRhMWJhYTlhMTEwMjU5YmIwYzgyMTZlYWFlZDgxZTZhYzQ1M2Y5YzUwZDg2ODVjNzJlODVkNjNiZDU4ZWNhIn19fQ=="
+        },
+        {
+            "name": "Dondurma",
+            "rarity": "DESTANSI",
+            "texture": "OTUzNjZjYTE3OTc0ODkyZTRmZDRjN2I5YjE4ZmViMTFmMDViYTJlYzQ3YWE1MDM1YzgxYTk1MzNiMjgifX19"
+        },
+        {
+            "name": "Örümcek Adam",
+            "rarity": "DESTANSI",
+            "texture": "ZTc0MGM5ZjkxYmM5YmFiYzYzM2JmYWQ0NWNhNWFkOWU5ZDYyZDk0YjdkNDM1OTM2OWYyNTBhOGI2NjA4In19fQ=="
+        },
+        {
+            "name": "Venom",
+            "rarity": "DESTANSI",
+            "texture": "MWJhNzQ0YTA2MTQ0MzFlMWU2OTUwZWZhYjY4ZDNjYzNmMjQ5ZmJiNWQ5N2ZkMDY3ZmZjNTg4NWQ4YjRmMWI4MSJ9fX0="
+        },
+        {
+            "name": "Maymun",
+            "rarity": "ENDER",
+            "texture": "MjFlOTkzMzdkZGMyYzhkMTRjZjlmNTI3ZTk3MjI4NTEzMzU1OGM5NTM3NjVkZTRkZDVkN2E5MTlhOTg4ODIifX19"
+        },
+        {
+            "name": "Kaplumbağa Michelangelo",
+            "rarity": "DESTANSI",
+            "texture": "ZjJlYjVlNTRiZTU2YzE0NGNkZjQzNGUyOWMxNTdiMTk4Zjk0YTkxNzZiYWU4OGRkNjVmMDgxODA1MzQyIn19fQ=="
+        },
+        {
+            "name": "Kaplumbağa Raphael",
+            "rarity": "DESTANSI",
+            "texture": "MzU5Yzc3NjQzN2U5OTRhYWNmYWI2MWNkYjVkZmQ2ZTdiOTNiZDkyZjUxMzUzMzk4ZjRhYmNmNzU2ZmEifX19"
+        },
+        {
+            "name": "Kaplumbağa Leonardo",
+            "rarity": "DESTANSI",
+            "texture": "ZWYszMjJjMzY3Y2JhZjI5OTYxNzlkZWQzOGM0Zjk2MmQ1NjljMmNmYzY3MTkwNjQ0N2NmMzRhMDNiNjQ5ZWM1In19fQ===="
+        },
+        {
+            "name": "Kaplumbağa Donatello",
+            "rarity": "DESTANSI",
+            "texture": "ODI5Y2NlYWEyNWJhZTdjMWU1YWIyOWM5ZjU4YjJlMTE1NWMxZTJkNTNmZWU5ODVlNzY0MTI5YzA1Njk4In19fQ=="
+        },
+        {
+            "name": "Ender Ejderhası",
+            "rarity": "EFSANEVI",
+            "texture": "NzRlY2MwNDA3ODVlNTQ2NjNlODU1ZWYwNDg2ZGE3MjE1NGQ2OWJiNGI3NDI0YjczODFjY2Y5NWIwOTVhIn19fQ=="
+        },
+        {
+            "name": "Herobrine",
+            "rarity": "EFSANEVI",
+            "texture": "OThiN2NhM2M3ZDMxNGE2MWFiZWQ4ZmMxOGQ3OTdmYzMwYjZlZmM4NDQ1NDI1YzRlMjUwOTk3ZTUyZTZjYiJ9fX0="
+        },
+        {
+            "name": "Pembe Gül",
+            "rarity": "SIRADAN",
+            "texture": "NzIxMDM1MjdmYWE0NWFkZWQ1YTNhMTY4MjkwMGRhNTQ2MDFkMzBlYjEyNTdhOGY0ODYxOTMyMmZlNTcyMWQ4MCJ9fX0=="
+        },
+        {
+            "name": "Alex",
+            "rarity": "EFSANEVI",
+            "texture": "ewogICJ0aW1lc3RhbXAiIDogMTYxMDc0NzE5NDE3OCwKICAicHJvZmlsZUlkIiA6ICJmMTA0NzMxZjljYTU0NmI0OTkzNjM4NTlkZWY5N2NjNiIsCiAgInByb2ZpbGVOYW1lIiA6ICJ6aWFkODciLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTNjODM5Mzk2NDhhMjA1N2I0MWM4NmU0MjcyN2YxYzE2ZDgwMzFlM2I4ODRhY2EwZjY3OTEwY2UwZjM4N2E4NyIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+        },
+        {
+            "name": "Profesör Alex",
+            "rarity": "DESTANSI",
+            "texture": "YWU1NTkwZWE2MTQzZTNiMjhmZmI0YmI3MWFhZWNmZDBhMjYzNjhmMTFmMGZlNDdkNjI1ZTYwZWUwZTBkY2JkZCJ9fX0="
+        },
+        {
+            "name": "Fırıncı Alex",
+            "rarity": "ENDER",
+            "texture": "Njg2NzAyMGE5OTA1MjNlZDkzOWJlODIyMDBlYzk2OTc2MDhlMTBiNzZkODljYWY0MjIwNzAyOTA2ZmI1ZDQzNSJ9fX0="
+        },
+        {
+            "name": "Noel Alex",
+            "rarity": "ENDER",
+            "texture": "MmM2ZTZiMWU3M2NiODJmZGUwYWY1N2E3NzU5NjJkN2I1YmJmYTU5ZTg4ZWI2ZDJlYzgzOWVjYzRmOThkZjFkZSJ9fX0="
+        },
+        {
+            "name": "Cadı Alex",
+            "rarity": "ENDER",
+            "texture": "YzQ2M2ZlYTM1ODNmMTI2M2RkZDNlZmRjODI1NjIxZWFmODRjODczZTczYTIyOWZmMjU4OTUyOGI0NWQxODQifX19"
+        }
+    ],
+    "balloons": [
+        {
+            "name": "Kırmızı Kafatası",
+            "rarity": "SIRADAN",
+            "texture": "eyJ0aW1lc3RhbXAiOjE1MTI1OTM3NDg3NzUsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2NiODUyYmExNTg0ZGE5ZTU3MTQ4NTk5OTU0NTFlNGI5NDc0OGM0ZGQ2M2FlNDU0M2MxNWY5ZjhhZWM2NWM4In19fQ=="
+        },
+        {
+            "name": "Plaj Topu",
+            "rarity": "SIRADAN",
+            "texture": "eyJ0aW1lc3RhbXAiOjE1MTMwNDQ2NzkwNTUsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2QzMTVmY2I1YjI4MGMzNDhjNjczYmE2YWVlMjZiMzRmOTFhZDQ4NDYxZjQ1MWM3MzU2YjI2NTNlOWY3Y2NjIn19fQ=="
+        },
+        {
+            "name": "Kalpler",
+            "rarity": "SIRADAN",
+            "texture": "eyJ0aW1lc3RhbXAiOjE1MTMwNDUxNTcxMDIsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzgyNTZmZDE2ZjJkZWZlNDNiOWQ0OTgyODVjZmRiNDFlMmJjZGQxMWQxYmQwNzg3OWNhODU5ZjM3NTIzZSJ9fX0="
+        },
+        {
+            "name": "Fosil",
+            "rarity": "SIRADAN",
+            "texture": "eyJ0aW1lc3RhbXAiOjE1MTMwNDU0OTg3MjksInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzZhZDZhODk0NWRiZjVjMjJlNzlmZjk0YTk1OTRhNThmYjEzNDkzYzJiNTdmZDQ1ZTU1ZTE4NGRkNjJjMSJ9fX0="
+        },
+        {
+            "name": "Tekerlek",
+            "rarity": "SIRADAN",
+            "texture": "eyJ0aW1lc3RhbXAiOjE1MTMwNDU3MDM2ODMsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzQ4NDcyOWE2MzgwZTE0YzI2NjBiNGYwN2U2MmQxMmM2Mzk5ZjM0YjQ4ODgyYWFlZDliZGU3MWI1M2FhZTdkNSJ9fX0="
+        },
+        {
+            "name": "Kitap",
+            "rarity": "ENDER",
+            "texture": "eyJ0aW1lc3RhbXAiOjE1MTMwNDQ3NDc0MTksInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzgxYWE1NDIyMWY3MGQ3ZmZhZjJjNGY2NjhmNDY2ZTE3Y2Q0N2IyNzM5Zjg0YmFiZWU5MmQ2ZGI5MWEyNmQ4ZSJ9fX0="
+        },
+        {
+            "name": "Nükleer Reaktör",
+            "rarity": "ENDER",
+            "texture": "eyJ0aW1lc3RhbXAiOjE1MTMwNDQ4MTU2ODcsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzc5MTFhOThhYjE2MjUwZjlkYWRkMGMyYjkwZGVjNDVhZmM2MGZiMTU2YWNkYmI0ZmQ2Nzc2MGU3NDcxMGE5In19fQ=="
+        },
+        {
+            "name": "Küp",
+            "rarity": "ENDER",
+            "texture": "eyJ0aW1lc3RhbXAiOjE1MTMwNDQ4ODQwMDAsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzRmNjI1NGI2NGY5M2E1OGE2MmE4ZjMyZGE4NGE1Y2IwZmE2OWJjMzZhYTQ0ZDI2ZDU1MzUxYjc3YWMzZTE0MzAifX19"
+        },
+        {
+            "name": "Füzyon",
+            "rarity": "ENDER",
+            "texture": "eyJ0aW1lc3RhbXAiOjE1MTMwNDQ5NTIyNjksInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzcwODdmYzM3MDNmNjU5YjI4NTk2N2FiODM0NjA3NzI4YjE0MDE2ZjcyZjliMjI1ZjVlYTJhODE4NjljNTMifX19"
+        },
+        {
+            "name": "Küre",
+            "rarity": "ENDER",
+            "texture": "eyJ0aW1lc3RhbXAiOjE1MTMwNDUwMjA1ODIsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzFhZTBmM2FlNjg4YjViODU4YmE0YzMyZTAzMGU1NzJkYTRkZjk2ODRkNWE1N2M3YjYzOWFlZDM2ZjdiOTNjYyJ9fX0="
+        },
+        {
+            "name": "Yeşil Fraktal",
+            "rarity": "ENDER",
+            "texture": "eyJ0aW1lc3RhbXAiOjE1MTMwNDUwODg4NTQsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzQ1NWUxMGRkYzRiYzE3MjM3YzQ3YjJkOTA1MTQ3NzRhMjk1Nzc3ZTc2NTc4ZDRhYzE2MjM5YmYyMTM4NyJ9fX0="
+        },
+        {
+            "name": "Balık",
+            "rarity": "ENDER",
+            "texture": "eyJ0aW1lc3RhbXAiOjE1MTMwNDUyOTM3ODQsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2E4ODNmZGQyMzI3YjZmZDI2ZGNiNjViZmIxYjI2ZmYwODcyNDU1YjNkZGYzYTBkMDE5ODhmOWU4NGE0MWFlIn19fQ=="
+        },
+        {
+            "name": "Hastane",
+            "rarity": "ENDER",
+            "texture": "eyJ0aW1lc3RhbXAiOjE1MTMwNDUzNjIwOTUsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzVjYTEzODQ3MmY5YThjYTRjYmZkOWNhNjIyMGZkMTc2NTYxZWIwMTJkYjUyYWE5YTRmZWI4MWRhNmM1NjFhIn19fQ=="
+        },
+        {
+            "name": "Gökkuşağı",
+            "rarity": "ENDER",
+            "texture": "eyJ0aW1lc3RhbXAiOjE1MTMwNDU0MzA0MzYsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzIxZjJlM2FjMDU4MjkyYjVkOTU3YTczZjZlMjU2NTQyNzc3YzNjZDcwNDM2Yzg0Nzg3N2RkNzhlMzc4ZSJ9fX0="
+        },
+        {
+            "name": "Sihirli Küp",
+            "rarity": "ENDER",
+            "texture": "eyJ0aW1lc3RhbXAiOjE1MTMwNDU1NjY5NzksInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzc4MjhjMjdiODBjYWQ5ZjM0NTZiZWJmNmMzZDhmZDUxZDFiNzE0NDgwZWRiZDFjYjVjYTJjOTNjODQ2NjcifX19"
+        },
+        {
+            "name": "Paskalya Sepeti",
+            "rarity": "ENDER",
+            "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODNjMjVhN2ExODgxOTZiMTg3MTcyNjRmZmU4MzdjYTM0OGNmNzE5ZTgyNzE3OWVkYzRiNzhjYmNiOGM3ZGQ4In19fQ=="
+        },
+        {
+            "name": "Tavuk",
+            "rarity": "DESTANSI",
+            "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2YzN2Q1MjRjM2VlZDE3MWNlMTQ5ODg3ZWExZGVlNGVkMzk5OTA0NzI3ZDUyMTg2NTY4OGVjZTNiYWM3NWUifX19"
+        },
+        {
+            "name": "Bulut",
+            "rarity": "DESTANSI",
+            "texture": [
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDQ3NzA0MTUsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzYzNDNlZGU4NTI0MDBmNWE3ZWNmMWRhNGE5NTZhZmZkNWE3YTE0MzE3NzAzY2MyZDM1MWFmYzkzMmRhNjYifX19",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDQ4Mzg3MjcsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2Q3ZGUyNjRjNDk0NDg2NzNmYzY5MWVmZTNlYTk0N2ZhYjYxMzExOGUxY2FkZDc1NWM2NDVlNGJiYmE1M2EifX19",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDQ2MzM3ODMsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2E0YmU3ZTI4NGMxZmM5OTYzYTBlMzVjOTU5YTE1NWRhZjAxYTZiMmI1MjMzNjRiYmU1YmFmYmQ3OWYxNjg4In19fQ==",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDQ3MDIxMzgsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2E4MjFiOWYyYTJkYzYxYTMzODFhZTRhMzQ1MzliZmNjZmM1MDhlMTcxYTE0NDc0MDVhODc2YzdjZDkyM2MzY2YifX19"
+            ]
+        },
+        {
+            "name": "Dalga",
+            "rarity": "DESTANSI",
+            "texture": [
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDQ5MDcwMTUsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2YxZmQ5MDY4MzhlMGRiNmIzOGVmYjM5MDcxZWE0N2MzMmU0ODk4Nzc0NDMzOWNmMjgzZGY1M2E3ZDYyNGIifX19",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDQ5NzUzMDgsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzZlMTFlZDkxMTI4YTZlNTA1ZDgxMTBmYWE1NmI2M2YwOGE2MDY0OGFlZDg4Zjc2YjllM2FmZTJlNDA1Y2RlNjUifX19",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDUwNDM2MDUsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzU2ZjFjZmQ4NTYwYTFjYjhiNGRmODJjZjI1MmRlZTA1ZTgyYmIxOGQ1ODMzNDlkNTQ2NTVkOTRlMDE5ZjE1MCJ9fX0=",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDUxMTE4NTIsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzlhZWQyZWJiZmIzYTQ4NWY2NDEzZjczMzU3MDI2N2FiZDFkNTE0NDFjYTNkMmU0NmVjN2Q3OWM4YTdhOTcifX19"
+            ]
+        },
+        {
+            "name": "Disko Topu",
+            "rarity": "DESTANSI",
+            "texture": [
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDUxODA1NjcsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzdhYjk3NTViNGFhNGFkNmQ0NDVhNzVhMDlmZWNjMThiNzZiNWQxMjdmZjE3M2Y0YWI0ZmUzYTA5MWM4NiJ9fX0=",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDUyNDg4NzYsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzUzOGE2YzhkODBjNDgzZjk5ODFjNjQ3N2JjOWVhNWYwMjNhNmNlOWIyYTM5NWU0YmExYjVkY2VhM2U4YzJiYWYifX19",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDUzMTcxODgsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2YyMjk5ODQwYTFiOTExMjM1NzU4NWEyYzEzMTQ2MGRkMmRkOTRhMjQ4ZDdkMzM2NDcwZmFmOTMwNmIxNDE4NzYifX19",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDUzODU0NjksInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2ZkZmNlZDYxM2M1N2NlY2ViMTRlNjg5OTdhZjM5YjYyNjdkMDU4MTIyZDg0NWE4MzNjM2U4MjViMWRhZTA1MSJ9fX0="
+            ]
+        },
+        {
+            "name": "Lav",
+            "rarity": "DESTANSI",
+            "texture": [
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDU3MjcxOTYsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzczNGQzZjQ2NjQ4YTZiZjVlMzdjNjFkMmNiNzVhNmI4ZTI0NTExODExMWI5YzYwMzE0NTg4ZWYwNzMzM2U4In19fQ",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDU3OTU0ODUsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzcyMzljODlhMWIwMjgxMzlmMTljMWRlZDEzY2I3MTAyYTNkMzRmMmY3MDE1NTc0ZGU4NzM0NjNhMGQ2ZjEifX19",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDU4NjM4MDAsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2FiNTI0ODZiMmMzZjZmYzk3Njg1NTRiMWNiYmFlYjk0ZWNhMjcyZDJmY2E1NTViMzY1MTVhZjE0OTY2N2IifX19",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDU5MzIxNjQsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2UxYjNlMWFkMjJkZmUzNWRjNGZlMWVkZTAyZmNmNWJmNDRjMjg3NDdlYmI2MWQ4NGU1ZGQ0MTNiNTk5ODdlIn19fQ=="
+            ]
+        },
+        {
+            "name": "Çoklu Gökkuşağı",
+            "rarity": "DESTANSI",
+            "texture": [
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDYyNzY2MTAsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzdjMjFmMDMxYmNjM2Q3ZDFmMTYyZDQzODFmOTZmNjU1MGU2ODRjZDFmNzQ3YzczOGY0OTYyNGE5MjQ3NmJjIn19fQ==",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDgxODA4MDYsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzM5OTBmODM4NmU1NzVjMzI2ZDhlYTEzYzFlMTRjNDM2NTMyZjU5NTIxOTFkZmQ2Y2I3NTk0YjE0MjQ2YWJiIn19fQ==",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDg3NjE3MzUsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2MzZjVmMGNhYTVhOWZlNzc2Zjg1YWNhZWJmYWY3YmNmMTg4YjkzNjFjZGUwOGY5YWU4OWQxYTM4MzBiOTJlIn19fQ==",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDY1MTIwNDUsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzk4ZTcxMmZjNWY0ODEyOWU1M2UzNzRjNWVhNjVlY2E1ZTRhNmQyNjk2NWE3NDIzNzdiNTU5M2FiZDZkZWYyIn19fQ=="
+            ]
+        },
+        {
+            "name": "Duygusal",
+            "rarity": "DESTANSI",
+            "texture": [
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDY1ODIxMjcsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2RiYTQ0YTU2YzI2NzVkNjQ3Nzg4NTEzZjlmOWFlN2E1OGJhY2RiM2ZjZmI5ZWY4YTU5Mzc2ODkxNzJiYTgifX19",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDY2NTA0ODMsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2U3NWM4N2JiMWM0NWM0ZmNiZGJkYmI5YWQ4MThmY2E5OWY1ODJiOThlMWMwNjgzOTQ5MWY3NmVmY2ZkMjRlYzgifX19",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDY3MTg4MTUsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2YzNmFkNTViNWU5NDQ5ZTk5NmM1ZDdmNzQ5ZDdmMzQ0Njc5ZDdkNWUyNGM3ZjA5NjI4ODg0MjM1YiJ9fX0=",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDY3ODcyNDgsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2E3NTRhZGEzNGFiY2Y2ZjJhMWJkZGFlYTExZmM3MjFlMjRkYjE1YmFjMzEzN2IxMmRjYTczMjQ2MTQyMDNiNmUifX19"
+            ]
+        },
+        {
+            "name": "Paskalya Tavşanı",
+            "rarity": "DESTANSI",
+            "texture": [
+                "eyJ0aW1lc3RhbXAiOjE1MjIyMDg2NTQ0NjEsInByb2ZpbGVJZCI6IjdkYTJhYjNhOTNjYTQ4ZWU4MzA0OGFmYzNiODBlNjhlIiwicHJvZmlsZU5hbWUiOiJHb2xkYXBmZWwiLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2M5YTI2Y2M4NWI4OWI5NmE3YTgxYjA4MjdjMTM5ZjVjYzY0OGU0MzhjYjNmZGFmZDk5YTkwMzNiZTM1YyJ9fX0=",
+                "eyJ0aW1lc3RhbXAiOjE1MjIyMDg2NzgxNzMsInByb2ZpbGVJZCI6IjdjZjc2MTFkYmY2YjQxOWRiNjlkMmQzY2Q4NzUxZjRjIiwicHJvZmlsZU5hbWUiOiJrYXJldGg5OTkiLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2QxZWNiZDM5MWIzNzMxOWI4YjgzNmU0NzQyYjZlZTFjNTcxZWM3NDc4NmU5MWU3YjI0Zjk5OWUzNGJhZmU2YWQifX19"
+            ]
+        },
+        {
+            "name": "Merhaba",
+            "rarity": "EFSANEVI",
+            "texture": [
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDU0NTM3MjEsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2U2Yjg1Y2YyNWUxNzNjNTdiODlhZTFkMjIzYjZmN2RmYzMyZGQ4YjkyMTFmNmRmMjdiNGVjZThlMDY3NDVhZSJ9fX0=",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDU1MjIwNzAsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2JmOTUyNGI1MTc5MzRhYmRiNzY5MDIwYmE1ZTNjZjVkMTFkZWJmZTMzMTU5OTFhMTY1Y2Q3M2Y4YzE3OGRhIn19fQ==",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDU1OTA1MjMsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzM2NDdiMjhkMzIzOTVmYWY0ZWQxMzUyM2JhODMzOGMyMjQ2ZjA3MDJkM2QzM2Q5ZTUxZmNmZTljMThkMzQifX19",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDU2NTg4NjcsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzI3N2EzOWNkZDBlZWIyYTQ5NWJiMTBjMjFjN2UyZGY4ZDNmMTVkZTM4MWExNWIyZDdkY2QyYzA5ZjZiMTdmZCJ9fX0="
+            ]
+        },
+        {
+            "name": "Top",
+            "rarity": "EFSANEVI",
+            "texture": [
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDYwNzA2NjcsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzUyYWYzNWY0Njk4MWJhMzE3ZTc2NjE3ODFiNzdiZGQ0NzEzMTNjN2QyNmM1ZjNmMTllM2IwM2UyNTc0ZTIifX19",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDYxMzg5NjYsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzc3Y2FhMjg4N2U5MWI5MjU5MDNkYjVhZjdlOWRmZmQ4YzdiNzRlZmE2YTBhYjU0OTJjYmVjM2M4ZGM2MGZhIn19fQ==",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDYyMDc2MTAsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2U3YjhiNDYwYjhhNTgyYWEyNDI5Zjg5MDdhYzY5ZjYzOGM5NzhmNzFlMjA4ZTYzN2UzYjJjOTliMDNjNjIifX19",
+                "eyJ0aW1lc3RhbXAiOjE1MTMzMDYwMDIyNjcsInByb2ZpbGVJZCI6IjQxZDNhYmMyZDc0OTQwMGM5MDkwZDU0MzRkMDM4MzFiIiwicHJvZmlsZU5hbWUiOiJNZWdha2xvb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzFiM2Q2NmFlNGQ0NDE5ZjI3YTBlNThjMzU4Yzg5YTM5MWFjZjZmMjgxZDA0NjVmMTkzMjRiZmU2NzFlZGRlOCJ9fX0="
+            ]
+        }
+    ],
+    "banners": [
+        {
+            "name": "Mojang",
+            "rarity": "SIRADAN",
+            "image_url": "/Files/Assets/img/banners/1.png"
+        },
+        {
+            "name": "Creeper",
+            "rarity": "SIRADAN",
+            "image_url": "/Files/Assets/img/banners/2.png"
+        },
+        {
+            "name": "Kafatası",
+            "rarity": "SIRADAN",
+            "image_url": "/Files/Assets/img/banners/3.png"
+        },
+        {
+            "name": "Geyik",
+            "rarity": "ENDER",
+            "image_url": "/Files/Assets/img/banners/4.png"
+        },
+        {
+            "name": "Noel",
+            "rarity": "ENDER",
+            "image_url": "/Files/Assets/img/banners/5.png"
+        },
+        {
+            "name": "Çelenk",
+            "rarity": "ENDER",
+            "image_url": "/Files/Assets/img/banners/6.png"
+        },
+        {
+            "name": "Kalp",
+            "rarity": "ENDER",
+            "image_url": "/Files/Assets/img/banners/7.png"
+        },
+        {
+            "name": "Gitar",
+            "rarity": "ENDER",
+            "image_url": "/Files/Assets/img/banners/8.png"
+        },
+        {
+            "name": "Deadpool",
+            "rarity": "ENDER",
+            "image_url": "/Files/Assets/img/banners/9.png"
+        },
+        {
+            "name": "Pokemon Topu",
+            "rarity": "DESTANSI",
+            "image_url": "/Files/Assets/img/banners/10.png"
+        },
+        {
+            "name": "Tavşan",
+            "rarity": "DESTANSI",
+            "image_url": "/Files/Assets/img/banners/11.png"
+        },
+        {
+            "name": "Ağaç",
+            "rarity": "DESTANSI",
+            "image_url": "/Files/Assets/img/banners/12.png"
+        },
+        {
+            "name": "Dinozor",
+            "rarity": "SIRADAN",
+            "image_url": "/Files/Assets/img/banners/13.png"
+        },
+        {
+            "name": "Penguen",
+            "rarity": "ENDER",
+            "image_url": "/Files/Assets/img/banners/14.png"
+        },
+        {
+            "name": "Buldok",
+            "rarity": "DESTANSI",
+            "image_url": "/Files/Assets/img/banners/15.png"
+        },
+        {
+            "name": "Kral İskelet",
+            "rarity": "ENDER",
+            "image_url": "/Files/Assets/img/banners/16.png"
+        },
+        {
+            "name": "Alex",
+            "rarity": "EFSANEVI",
+            "image_url": "/Files/Assets/img/banners/17.png"
+        },
+        {
+            "name": "SkyBlock",
+            "rarity": "SIRADAN",
+            "image_url": "/Files/Assets/img/banners/18.png"
+        },
+        {
+            "name": "Nether Portalı",
+            "rarity": "DESTANSI",
+            "image_url": "/Files/Assets/img/banners/19.png"
+        },
+        {
+            "name": "Ördek",
+            "rarity": "SIRADAN",
+            "image_url": "/Files/Assets/img/banners/20.png"
+        },
+        {
+            "name": "Tavuk",
+            "rarity": "DESTANSI",
+            "image_url": "/Files/Assets/img/banners/21.png"
+        },
+        {
+            "name": "Assassin Creed",
+            "rarity": "EFSANEVI",
+            "image_url": "/Files/Assets/img/banners/22.png"
+        },
+        {
+            "name": "Şarap",
+            "rarity": "DESTANSI",
+            "image_url": "/Files/Assets/img/banners/23.png"
+        },
+        {
+            "name": "Amerika Bayrağı",
+            "rarity": "DESTANSI",
+            "image_url": "/Files/Assets/img/banners/24.png"
+        },
+        {
+            "name": "Çin Bayrağı",
+            "rarity": "ENDER",
+            "image_url": "/Files/Assets/img/banners/25.png"
+        },
+        {
+            "name": "Derp",
+            "rarity": "DESTANSI",
+            "image_url": "/Files/Assets/img/banners/26.png"
+        }
+    ],
+    "morphes": [
+        {
+            "name": "Demir Golemi",
+            "rarity": "EFSANEVI",
+            "image_url": "/Files/Assets/img/mobs/IRON_GOLEM.png"
+        },
+        {
+            "name": "Köylü",
+            "rarity": "ENDER",
+            "typimage_urle": "/Files/Assets/img/mobs/VILLAGER.png"
+        },
+        {
+            "name": "Enderman",
+            "rarity": "EFSANEVI",
+            "image_url": "/Files/Assets/img/mobs/ENDERMAN.png"
+        },
+        {
+            "name": "Tavuk",
+            "rarity": "SIRADAN",
+            "image_url": "/Files/Assets/img/mobs/CHICKEN.png"
+        }
+    ],
+    "particles": [
+        {
+            "name": "Ateş Tozu",
+            "rarity": "SIRADAN",
+            "image_url": "/Files/Assets/img/particles/FLAME.png"
+        },
+        {
+            "name": "Mutlu",
+            "rarity": "ENDER",
+            "image_url": "/Files/Assets/img/particles/VILLAGER_HAPPY.png"
+        },
+        {
+            "name": "Kızgın",
+            "rarity": "DESTANSI",
+            "image_url": "/Files/Assets/img/particles/VILLAGER_ANGRY.png"
+        },
+        {
+            "name": "Kıvılcım",
+            "rarity": "DESTANSI",
+            "image_url": "/Files/Assets/img/particles/DRIP_LAVA.png"
+        },
+        {
+            "name": "Nota",
+            "rarity": "EFSANEVI",
+            "image_url": "/Files/Assets/img/particles/NOTE.png"
+        },
+        {
+            "name": "Utangaç",
+            "rarity": "EFSANEVI",
+            "image_url": "/Files/Assets/img/particles/ENCHANTMENT_TABLE.png"
+        },
+        {
+            "name": "Yağmur",
+            "rarity": "DESTANSI",
+            "image_url": "/Files/Assets/img/particles/DRIP_WATER.png"
+        },
+        {
+            "name": "Kalp",
+            "rarity": "EFSANEVI",
+            "image_url": "/Files/Assets/img/particles/HEART.png"
+        },
+        {
+            "name": "Toz",
+            "rarity": "ENDER",
+            "image_url": "/Files/Assets/img/particles/FIREWORKS_SPARK.png"
+        },
+        {
+            "name": "Portal",
+            "rarity": "DESTANSI",
+            "image_url": "/Files/Assets/img/particles/PORTAL.png"
+        },
+        {
+            "name": "Acı",
+            "rarity": "DESTANSI",
+            "image_url": "/Files/Assets/img/particles/CRIT.png"
+        },
+        {
+            "name": "Mor Acı",
+            "rarity": "EFSANEVI",
+            "image_url": "/Files/Assets/img/particles/CRIT_MAGIC"
+        }
+    ],
+    "pets": [
+        {
+            "name": "Enderman",
+            "rarity": "SIRADAN",
+            "image_url": "/Files/Assets/img/mobs/ENDERMAN.png"
+        },
+        {
+            "name": "Endermite",
+            "rarity": "SIRADAN",
+            "image_url": "/Files/Assets/img/mobs/ENDERMITE.png"
+        },
+        {
+            "name": "İnek",
+            "rarity": "SIRADAN",
+            "image_url": "/Files/Assets/img/mobs/COW.png"
+        },
+        {
+            "name": "Silverfish",
+            "rarity": "SIRADAN",
+            "image_url": "/Files/Assets/img/mobs/SILVERFISH.png"
+        },
+        {
+            "name": "Tavuk",
+            "rarity": "SIRADAN",
+            "image_url": "/Files/Assets/img/mobs/CHICKEN.png"
+        },
+        {
+            "name": "İskelet",
+            "rarity": "ENDER",
+            "image_url": "/Files/Assets/img/mobs/SKELETON.png"
+        },
+        {
+            "name": "Demir Golemi",
+            "rarity": "ENDER",
+            "image_url": "/Files/Assets/img/mobs/IRON_GOLEM.png"
+        },
+        {
+            "name": "Koyun",
+            "rarity": "ENDER",
+            "image_url": "/Files/Assets/img/mobs/SHEEP.png"
+        },
+        {
+            "name": "Kurt",
+            "rarity": "ENDER",
+            "image_url": "/Files/Assets/img/mobs/WOLF.png"
+        },
+        {
+            "name": "Domuz",
+            "rarity": "ENDER",
+            "image_url": "/Files/Assets/img/mobs/PIG.png"
+        },
+        {
+            "name": "Tavşan",
+            "rarity": "ENDER",
+            "image_url": "/Files/Assets/img/mobs/RABBIT.png"
+        },
+        {
+            "name": "Köylü",
+            "rarity": "DESTANSI",
+            "image_url": "/Files/Assets/img/mobs/VILLAGER.png"
+        },
+        {
+            "name": "Örümcek",
+            "rarity": "DESTANSI",
+            "image_url": "/Files/Assets/img/mobs/SPIDER.png"
+        },
+        {
+            "name": "Balçık",
+            "rarity": "DESTANSI",
+            "image_url": "/Files/Assets/img/mobs/SLIME.png"
+        },
+        {
+            "name": "Creeper",
+            "rarity": "DESTANSI",
+            "image_url": "/Files/Assets/img/mobs/CREEPER.png"
+        },
+        {
+            "name": "Zombi",
+            "rarity": "DESTANSI",
+            "image_url": "/Files/Assets/img/mobs/ZOMBIE.png"
+        },
+        {
+            "name": "Ahtapot",
+            "rarity": "DESTANSI",
+            "image_url": "/Files/Assets/img/mobs/SQUID.png"
+        },
+        {
+            "name": "At",
+            "rarity": "EFSANEVI",
+            "image_url": "/Files/Assets/img/mobs/HORSE.png"
+        },
+        {
+            "name": "Kedi",
+            "rarity": "EFSANEVI",
+            "image_url": "/Files/Assets/img/mobs/OCELOT.png"
+        },
+        {
+            "name": "Blaze",
+            "rarity": "EFSANEVI",
+            "image_url": "/Files/Assets/img/mobs/BLAZE.png"
+        },
+        {
+            "name": "Yarasa",
+            "rarity": "EFSANEVI",
+            "image_url": "/Files/Assets/img/mobs/BAT"
+        }
+    ],
+    "animatedhats": [
+        {
+            "name": "Aşık",
+            "rarity": "SIRADAN",
+            "textures": [
+                "a080c9bfc64aeb5aed2acaa885d6fcbbd5e5ddf468956d3f1b1e455774d48893",
+                "a4d678bb120fbd3beacaf36bdb117766a63d7c2d96a6e85a8ef5a2b13e166",
+                "42737e99e4c0596a3712e7711baecae8d1ddb774ac1cf531896862380753e16",
+                "a4d678bb120fbd3beacaf36bdb117766a63d7c2d96a6e85a8ef5a2b13e166",
+                "a080c9bfc64aeb5aed2acaa885d6fcbbd5e5ddf468956d3f1b1e455774d48893",
+                "a4d678bb120fbd3beacaf36bdb117766a63d7c2d96a6e85a8ef5a2b13e166",
+                "42737e99e4c0596a3712e7711baecae8d1ddb774ac1cf531896862380753e16",
+                "a4d678bb120fbd3beacaf36bdb117766a63d7c2d96a6e85a8ef5a2b13e166",
+                "a080c9bfc64aeb5aed2acaa885d6fcbbd5e5ddf468956d3f1b1e455774d48893"
+            ]
+        },
+        {
+            "name": "Mutlu",
+            "rarity": "ENDER",
+            "textures": [
+                "ef66c7485ccb853a6538122e45c8a4821fbe097f96a6060feb981f7a2bba890",
+                "a5d43eb0ec5f6de1d469b69680978a6dd7117772ee0d82ffdf08749e84df7ed",
+                "473e72cc371de25f3305665769dd7e9ff1161695252e799612580deeedd3",
+                "473e72cc371de25f3305665769dd7e9ff1161695252e799612580deeedd3",
+                "473e72cc371de25f3305665769dd7e9ff1161695252e799612580deeedd3",
+                "473e72cc371de25f3305665769dd7e9ff1161695252e799612580deeedd3",
+                "473e72cc371de25f3305665769dd7e9ff1161695252e799612580deeedd3",
+                "473e72cc371de25f3305665769dd7e9ff1161695252e799612580deeedd3",
+                "473e72cc371de25f3305665769dd7e9ff1161695252e799612580deeedd3",
+                "01b9def55876c41c17c815f88115f02c95f89620fbed6a6cb2d38d46fe05",
+                "01b9def55876c41c17c815f88115f02c95f89620fbed6a6cb2d38d46fe05",
+                "01b9def55876c41c17c815f88115f02c95f89620fbed6a6cb2d38d46fe05",
+                "01b9def55876c41c17c815f88115f02c95f89620fbed6a6cb2d38d46fe05",
+                "01b9def55876c41c17c815f88115f02c95f89620fbed6a6cb2d38d46fe05",
+                "01b9def55876c41c17c815f88115f02c95f89620fbed6a6cb2d38d46fe05",
+                "01b9def55876c41c17c815f88115f02c95f89620fbed6a6cb2d38d46fe05",
+                "01b9def55876c41c17c815f88115f02c95f89620fbed6a6cb2d38d46fe05",
+                "01b9def55876c41c17c815f88115f02c95f89620fbed6a6cb2d38d46fe05",
+                "01b9def55876c41c17c815f88115f02c95f89620fbed6a6cb2d38d46fe05",
+                "01b9def55876c41c17c815f88115f02c95f89620fbed6a6cb2d38d46fe05"
+            ]
+        },
+        {
+            "name": "Ağlıyor",
+            "rarity": "DESTANSI",
+            "textures": [
+                "d6a4b88a297c78f9dd53ee8c7164dda0ded7e988382555bc7d89c901922b32e",
+                "196b8e272c54a422d9df36d85caff26624c733e7b3f6040d3e4c9cd6e",
+                "dec9aa9b3f46195ae9c7fea7c61148764a41e0d68dae41e82868d792b3c",
+                "be29dadb60c9096fab92ffa7749e30462e14a8afaf6de938d9c0a4d78781",
+                "c8aba1f49fbf8829859ddd8f7e5918155e7ddc78919768b6e6c536e5278c31",
+                "1073ba3f1ca1d1e4f7e1ec742ddcff8fb0d962bc5662d127622a3726e3bb66",
+                "952dcdb13f732342ef37cbf0902960984992f5e67289373054b00c2a1f7",
+                "4b0f2f3d3499959e97d27e610bcfd90dbf8df5e1cf4b98f259284f2e355728",
+                "b3f2bbd15ea14faf22b0698ec032f64eb13db379c8ee1ef78a9b27f2ae6d8662",
+                "fe3e22761c76b4f8fad89dbc80f3af203e7b8211238011be7ffb80261d9c64",
+                "732fe121a63eaabd99ced6d1acc91798652d1ee8084d2f9127d8a315cad5ce4",
+                "b3f2bbd15ea14faf22b0698ec032f64eb13db379c8ee1ef78a9b27f2ae6d8662",
+                "3864b0925afc2d31af69ae124d05c9ca31ce25f9d2e97b569b90ca236a3e",
+                "4b0f2f3d3499959e97d27e610bcfd90dbf8df5e1cf4b98f259284f2e355728",
+                "b3f2bbd15ea14faf22b0698ec032f64eb13db379c8ee1ef78a9b27f2ae6d8662",
+                "fe3e22761c76b4f8fad89dbc80f3af203e7b8211238011be7ffb80261d9c64",
+                "732fe121a63eaabd99ced6d1acc91798652d1ee8084d2f9127d8a315cad5ce4",
+                "b3f2bbd15ea14faf22b0698ec032f64eb13db379c8ee1ef78a9b27f2ae6d8662",
+                "3864b0925afc2d31af69ae124d05c9ca31ce25f9d2e97b569b90ca236a3e",
+                "4b0f2f3d3499959e97d27e610bcfd90dbf8df5e1cf4b98f259284f2e355728",
+                "b3f2bbd15ea14faf22b0698ec032f64eb13db379c8ee1ef78a9b27f2ae6d8662",
+                "fe3e22761c76b4f8fad89dbc80f3af203e7b8211238011be7ffb80261d9c64",
+                "732fe121a63eaabd99ced6d1acc91798652d1ee8084d2f9127d8a315cad5ce4",
+                "b3f2bbd15ea14faf22b0698ec032f64eb13db379c8ee1ef78a9b27f2ae6d8662"
+            ]
+        },
+        {
+            "name": "Kızgın",
+            "rarity": "DESTANSI",
+            "textures": [
+                "7d41407363bcb46837538a63fdf7055278d42dc4aac639ed5794533bbd770",
+                "47bbf6d9f4c57556eef816c50eb75f9d158f53954957aabe6c2e14ffa6c90",
+                "a750127f1c3c71f6a5f5e9917a825e9235e1959b258ff29b6ff9771cb44",
+                "e95b20fb1fcfbef222062dd43eecbcb3871c528665f8ed675f42fc6e589a0b7",
+                "275c46184f9a85351d6ba618f8d1655cb5b71d6fc6ed3ccc462d916d376a8db",
+                "fa151ceb66b3412775e9d44879046a398dbdb7dfcb0af571b7a03e72d9fbf1",
+                "d82738fc82bedaf3029612f1ec92fe0cf848e541c8e30dcf41efc04bea30ba",
+                "fa151ceb66b3412775e9d44879046a398dbdb7dfcb0af571b7a03e72d9fbf1",
+                "7f8db8cf241f2565c5bd495a0695b7cac9370c8bfd732d6d874e62fb12f3da",
+                "fa151ceb66b3412775e9d44879046a398dbdb7dfcb0af571b7a03e72d9fbf1",
+                "d82738fc82bedaf3029612f1ec92fe0cf848e541c8e30dcf41efc04bea30ba",
+                "7d41407363bcb46837538a63fdf7055278d42dc4aac639ed5794533bbd770",
+                "47bbf6d9f4c57556eef816c50eb75f9d158f53954957aabe6c2e14ffa6c90",
+                "a750127f1c3c71f6a5f5e9917a825e9235e1959b258ff29b6ff9771cb44",
+                "e95b20fb1fcfbef222062dd43eecbcb3871c528665f8ed675f42fc6e589a0b7",
+                "275c46184f9a85351d6ba618f8d1655cb5b71d6fc6ed3ccc462d916d376a8db",
+                "fa151ceb66b3412775e9d44879046a398dbdb7dfcb0af571b7a03e72d9fbf1",
+                "d82738fc82bedaf3029612f1ec92fe0cf848e541c8e30dcf41efc04bea30ba",
+                "fa151ceb66b3412775e9d44879046a398dbdb7dfcb0af571b7a03e72d9fbf1",
+                "7f8db8cf241f2565c5bd495a0695b7cac9370c8bfd732d6d874e62fb12f3da"
+            ]
+        },
+        {
+            "name": "Havalı",
+            "rarity": "EFSANEVI",
+            "textures": [
+                "72bb8ba79648718fe80687ed4df2b9e284e732583e05658e227efd7fdf80f4",
+                "29b5b1f2c92a1283456f608b29ec3617191aba2bd31bd4b4b08e6cba6806227",
+                "7959ef5fabb3f83fb19bba6ca67bb97758eec60235cf46e71d834b237337c4",
+                "6313411e97963d104322218967a85a5d691330bad5f7192e3781d9565ebbdf",
+                "fa3f7f2f6970d32db284261520c8c441fe4b3268ac0c99aeb4a5248656bd"
+            ]
+        },
+        {
+            "name": "Şaşırmak",
+            "rarity": "EFSANEVI",
+            "textures": [
+                "6b7f24bb6a4585de8f42303161bded5c8398ce375631be149460d6835aec44e",
+                "33c760f660d447846ab6b3d5a914c4b01f10672b63d4311d468b6dc28ba0e3",
+                "382d15e94182206025973ff1928f4456bf7abaff737942d54b1c5699892c",
+                "9d641bd33180c53dcc77e3d4c665935e63011d87ae9796a2ae7bd334cd64",
+                "4c3b089e446f065dd9059519c85c45aebb53891be3c3a7ed5b5eb61a96747",
+                "4c3b089e446f065dd9059519c85c45aebb53891be3c3a7ed5b5eb61a96747",
+                "4c3b089e446f065dd9059519c85c45aebb53891be3c3a7ed5b5eb61a96747",
+                "4c3b089e446f065dd9059519c85c45aebb53891be3c3a7ed5b5eb61a96747",
+                "4c3b089e446f065dd9059519c85c45aebb53891be3c3a7ed5b5eb61a96747",
+                "4c3b089e446f065dd9059519c85c45aebb53891be3c3a7ed5b5eb61a96747",
+                "4c3b089e446f065dd9059519c85c45aebb53891be3c3a7ed5b5eb61a96747"
+            ]
+        },
+        {
+            "name": "Tutkulu",
+            "rarity": "EFSANEVI",
+            "textures": [
+                "ef66c7485ccb853a6538122e45c8a4821fbe097f96a6060feb981f7a2bba890",
+                "a5d43eb0ec5f6de1d469b69680978a6dd7117772ee0d82ffdf08749e84df7ed",
+                "473e72cc371de25f3305665769dd7e9ff1161695252e799612580deeedd3",
+                "473e72cc371de25f3305665769dd7e9ff1161695252e799612580deeedd3",
+                "f4ea2d6f939fefeff5d122e63dd26fa8a427df90b2928bc1fa89a8252a7e",
+                "f4ea2d6f939fefeff5d122e63dd26fa8a427df90b2928bc1fa89a8252a7e",
+                "f4ea2d6f939fefeff5d122e63dd26fa8a427df90b2928bc1fa89a8252a7e",
+                "f4ea2d6f939fefeff5d122e63dd26fa8a427df90b2928bc1fa89a8252a7e"
+            ]
+        },
+        {
+            "name": "Şirin",
+            "rarity": "EFSANEVI",
+            "textures": [
+                "a21e6dbfd74a1859ddbae3380fc1ab71f2389745945fc92329b164635bd14f",
+                "3733db9a94bfe15cdbb7ca5832c85cfada98ad2c839934766bdc41f977b5c163",
+                "766b3eef3c726ecb816c43839189eeb8e36382e3e5fe41128372785185a322",
+                "766b3eef3c726ecb816c43839189eeb8e36382e3e5fe41128372785185a322",
+                "766b3eef3c726ecb816c43839189eeb8e36382e3e5fe41128372785185a322",
+                "766b3eef3c726ecb816c43839189eeb8e36382e3e5fe41128372785185a322"
+            ]
+        },
+        {
+            "name": "Dil Veren",
+            "rarity": "EFSANEVI",
+            "textures": [
+                "319ec094258842725e41f985346a7f824af6fc6cf13fbe949c9c465a30bc99",
+                "319ec094258842725e41f985346a7f824af6fc6cf13fbe949c9c465a30bc99",
+                "319ec094258842725e41f985346a7f824af6fc6cf13fbe949c9c465a30bc99",
+                "319ec094258842725e41f985346a7f824af6fc6cf13fbe949c9c465a30bc99",
+                "b7d533e65f2cae97afe334c81ecc97e2fa5b3e5d3ecf8b91bc39a5adb2e79a",
+                "35a46f8334e49d273384eb72b2ac15e24a640d7648e4b28c348efce93dc97ab",
+                "1d977753c3db742865ccf14c5c3f482eaf5721414750e6d3be96e1ae7c8291c4",
+                "c4188e6d90f7769dae3a7277e2490d01b8017d74a725fd3aebbc82a911aa4e",
+                "1d977753c3db742865ccf14c5c3f482eaf5721414750e6d3be96e1ae7c8291c4",
+                "447dcf9dd283ad6d83942b6607a7ce45bee9cdfeefb849da29d661d03e7938",
+                "de355559f4cd56118b4bc8b4697b625e1845b635790c07bf4924c8c7673a2e4",
+                "207eef91a453a5151487c9d6b9d4c434db7f8a02a4caf18ef6f3358677f6",
+                "c4188e6d90f7769dae3a7277e2490d01b8017d74a725fd3aebbc82a911aa4e",
+                "1d977753c3db742865ccf14c5c3f482eaf5721414750e6d3be96e1ae7c8291c4",
+                "447dcf9dd283ad6d83942b6607a7ce45bee9cdfeefb849da29d661d03e7938",
+                "de355559f4cd56118b4bc8b4697b625e1845b635790c07bf4924c8c7673a2e4",
+                "207eef91a453a5151487c9d6b9d4c434db7f8a02a4caf18ef6f3358677f6"
+            ]
+        },
+        {
+            "name": "Ölü",
+            "rarity": "EFSANEVI",
+            "textures": [
+                "30e78285d5aee0b28787ad88a5d58fb05ccf22918daa516ead85a6bf4fe068",
+                "63611b5724e091854e79926fd11e486bfd0f99042721c3b34177f818639c19d",
+                "83e0621b45d3a326d236293cd8ea49ae74d52e56fc8d1d133e7fc8bcf2a5988",
+                "6e16a7ae186c3cfeac364eac0e83d3528741c3dd9ef8277080e03deabc714",
+                "20ec3a80ed35bd9beb7d20cb75f1ecd5b8ab0d576f1db699f7def13131fbc5",
+                "b03badcc9fb966c87e0dc1332d735b2b587c2602d35fecb44ba6ed94ceb4",
+                "439c3df7a628af8d751ecca197642cdc1a07c30e3289b2d3261f7a65cf395b"
+            ]
+        },
+        {
+            "name": "Rahatlamış",
+            "rarity": "EFSANEVI",
+            "textures": [
+                "927ebbf5c2535fe6b5cef8b8a7e1e7067a39ed21ba547f83fce4472184d80c7",
+                "fd2dc4db780294919517306964d65ea078b47b823fda5628be48b6ae61c",
+                "e744e61b46a5f749ccaa2bf8132981b8986234359f9a2924f547ec0111e4375",
+                "f673dd2ced78d89dac845d395443d6d39bcfe9c74c71a652029487b9281",
+                "720f158ea771adf0862e7c1a19f01409cddd6edfd64385682ed7bc653eda3",
+                "b6d6581ee0ec93ca9d5f4afbf6e28f5a9582a896ccccb9e7c17e6419e597e27",
+                "e08876a49b1abbad149724be3eae35aa6305c529e384c118ba381a81e2df59e",
+                "927ebbf5c2535fe6b5cef8b8a7e1e7067a39ed21ba547f83fce4472184d80c7",
+                "b6d6581ee0ec93ca9d5f4afbf6e28f5a9582a896ccccb9e7c17e6419e597e27",
+                "927ebbf5c2535fe6b5cef8b8a7e1e7067a39ed21ba547f83fce4472184d80c7",
+                "b6d6581ee0ec93ca9d5f4afbf6e28f5a9582a896ccccb9e7c17e6419e597e27",
+                "cc86703cc5839d413e393f173dde4fb71cfc965e1d254ae7d7bb38bf0a233d5",
+                "762c3a6265418977a564fa9376fb5b1a87f9f8b8052c63a2d51817691e4223a"
+            ]
+        }
+    ],
+    "clothes": [
+        {
+            "name": "Deri",
+            "rarity": "SIRADAN",
+            "items": [
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_HELMET.png"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_CHESTPLATE.png"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_LEGGINGS.png"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_BOOTS.png"
+                }
+            ]
+        },
+        {
+            "name": "Zincir",
+            "rarity": "SIRADAN",
+            "items": [
+                {
+                    "image_url": "/Files/Assets/img/armors/CHAINMAIL_HELMET.png"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/CHAINMAIL_CHESTPLATE.png"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/CHAINMAIL_LEGGINGS.png"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/CHAINMAIL_BOOTS.png"
+                }
+            ]
+        },
+        {
+            "name": "Demir",
+            "rarity": "SIRADAN",
+            "items": [
+                {
+                    "image_url": "/Files/Assets/img/armors/IRON_HELMET.png"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/IRON_CHESTPLATE.png"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/IRON_LEGGINGS.png"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/IRON_BOOTS.png"
+                }
+            ]
+        },
+        {
+            "name": "Altın",
+            "rarity": "SIRADAN",
+            "items": [
+                {
+                    "image_url": "/Files/Assets/img/armors/GOLD_HELMET.png"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/GOLD_CHESTPLATE.png"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/GOLD_LEGGINGS.png"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/GOLD_BOOTS.png"
+                }
+            ]
+        },
+        {
+            "name": "Elmas",
+            "rarity": "ENDER",
+            "items": [
+                {
+                    "image_url": "/Files/Assets/img/armors/DIAMOND_HELMET.png"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/DIAMOND_CHESTPLATE.png"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/DIAMOND_LEGGINGS.png"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/DIAMOND_BOOTS.png"
+                }
+            ]
+        },
+        {
+            "name": "Mario Luigi",
+            "rarity": "ENDER",
+            "items": [
+                {
+                    "image_url": "SKULL_ITEM",
+                    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZmYxNTMzODcxZTQ5ZGRhYjhmMWNhODJlZGIxMTUzYTVlMmVkMzc2NGZkMWNlMDI5YmY4MjlmNGIzY2FhYzMifX19"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_CHESTPLATE.png",
+                    "color": "GREEN"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_LEGGINGS.png",
+                    "color": "GREEN"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_BOOTS.png",
+                    "color": "GREEN"
+                }
+            ]
+        },
+        {
+            "name": "Mario",
+            "rarity": "ENDER",
+            "items": [
+                {
+                    "image_url": "SKULL_ITEM",
+                    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZGJhOGQ4ZTUzZDhhNWE3NTc3MGI2MmNjZTczZGI2YmFiNzAxY2MzZGU0YTliNjU0ZDIxM2Q1NGFmOTYxNSJ9fX0="
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_CHESTPLATE.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_LEGGINGS.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_BOOTS.png",
+                    "color": "BLACK"
+                }
+            ]
+        },
+        {
+            "name": "Örümcek Adam",
+            "rarity": "DESTANSI",
+            "items": [
+                {
+                    "image_url": "SKULL_ITEM",
+                    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTc0MGM5ZjkxYmM5YmFiYzYzM2JmYWQ0NWNhNWFkOWU5ZDYyZDk0YjdkNDM1OTM2OWYyNTBhOGI2NjA4In19fQ=="
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_CHESTPLATE.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_LEGGINGS.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_BOOTS.png",
+                    "color": "BLACK"
+                }
+            ]
+        },
+        {
+            "name": "Venom",
+            "rarity": "DESTANSI",
+            "items": [
+                {
+                    "image_url": "SKULL_ITEM",
+                    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMWJhNzQ0YTA2MTQ0MzFlMWU2OTUwZWZhYjY4ZDNjYzNmMjQ5ZmJiNWQ5N2ZkMDY3ZmZjNTg4NWQ4YjRmMWI4MSJ9fX0="
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_CHESTPLATE.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_LEGGINGS.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_BOOTS.png",
+                    "color": "BLACK"
+                }
+            ]
+        },
+        {
+            "name": "Maymun",
+            "rarity": "ENDER",
+            "items": [
+                {
+                    "image_url": "SKULL_ITEM",
+                    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjFlOTkzMzdkZGMyYzhkMTRjZjlmNTI3ZTk3MjI4NTEzMzU1OGM5NTM3NjVkZTRkZDVkN2E5MTlhOTg4ODIifX19"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_CHESTPLATE.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_LEGGINGS.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_BOOTS.png",
+                    "color": "BLACK"
+                }
+            ]
+        },
+        {
+            "name": "Kaplumbağa Michelangelo",
+            "rarity": "DESTANSI",
+            "items": [
+                {
+                    "image_url": "SKULL_ITEM",
+                    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjJlYjVlNTRiZTU2YzE0NGNkZjQzNGUyOWMxNTdiMTk4Zjk0YTkxNzZiYWU4OGRkNjVmMDgxODA1MzQyIn19fQ=="
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_CHESTPLATE.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_LEGGINGS.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_BOOTS.png",
+                    "color": "BLACK"
+                }
+            ]
+        },
+        {
+            "name": "Kaplumbağa Raphael",
+            "rarity": "DESTANSI",
+            "items": [
+                {
+                    "image_url": "SKULL_ITEM",
+                    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzU5Yzc3NjQzN2U5OTRhYWNmYWI2MWNkYjVkZmQ2ZTdiOTNiZDkyZjUxMzUzMzk4ZjRhYmNmNzU2ZmEifX19"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_CHESTPLATE.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_LEGGINGS.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_BOOTS.png",
+                    "color": "BLACK"
+                }
+            ]
+        },
+        {
+            "name": "Kaplumbağa Leonardo",
+            "rarity": "DESTANSI",
+            "items": [
+                {
+                    "image_url": "SKULL_ITEM",
+                    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWYszMjJjMzY3Y2JhZjI5OTYxNzlkZWQzOGM0Zjk2MmQ1NjljMmNmYzY3MTkwNjQ0N2NmMzRhMDNiNjQ5ZWM1In19fQ===="
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_CHESTPLATE.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_LEGGINGS.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_BOOTS.png",
+                    "color": "BLACK"
+                }
+            ]
+        },
+        {
+            "name": "Kaplumbağa Donatello",
+            "rarity": "DESTANSI",
+            "items": [
+                {
+                    "image_url": "SKULL_ITEM",
+                    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODI5Y2NlYWEyNWJhZTdjMWU1YWIyOWM5ZjU4YjJlMTE1NWMxZTJkNTNmZWU5ODVlNzY0MTI5YzA1Njk4In19fQ=="
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_CHESTPLATE.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_LEGGINGS.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_BOOTS.png",
+                    "color": "BLACK"
+                }
+            ]
+        },
+        {
+            "name": "Domuz",
+            "rarity": "ENDER",
+            "items": [
+                {
+                    "image_url": "SKULL_ITEM",
+                    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzBiY2I4Mzg2OTM1MTEwODU4YzY2ODFjNWJkMTZhNmY5N2ZmZDA3MTk5ZThhMDVlZmJlZjEwMzc5MyJ9fX0="
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_CHESTPLATE.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_LEGGINGS.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_BOOTS.png",
+                    "color": "BLACK"
+                }
+            ]
+        },
+        {
+            "name": "Enderman",
+            "rarity": "EFSANEVI",
+            "items": [
+                {
+                    "image_url": "SKULL_ITEM",
+                    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2U1OWJiMGE3YTMyOTY1YjNkOTBkOGVhZmE4OTlkMTgzNWY0MjQ1MDllYWRkNGU2YjcwOWFkYTUwYjljZiJ9fX0="
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_CHESTPLATE.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_LEGGINGS.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_BOOTS.png",
+                    "color": "BLACK"
+                }
+            ]
+        },
+        {
+            "name": "Ender Ejderhası",
+            "rarity": "EFSANEVI",
+            "items": [
+                {
+                    "image_url": "SKULL_ITEM",
+                    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzRlY2MwNDA3ODVlNTQ2NjNlODU1ZWYwNDg2ZGE3MjE1NGQ2OWJiNGI3NDI0YjczODFjY2Y5NWIwOTVhIn19fQ=="
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_CHESTPLATE.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_LEGGINGS.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_BOOTS.png",
+                    "color": "BLACK"
+                }
+            ]
+        },
+        {
+            "name": "Herobrine",
+            "rarity": "EFSANEVI",
+            "items": [
+                {
+                    "image_url": "SKULL_ITEM",
+                    "texture": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOThiN2NhM2M3ZDMxNGE2MWFiZWQ4ZmMxOGQ3OTdmYzMwYjZlZmM4NDQ1NDI1YzRlMjUwOTk3ZTUyZTZjYiJ9fX0="
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_CHESTPLATE.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_LEGGINGS.png",
+                    "color": "BLACK"
+                },
+                {
+                    "image_url": "/Files/Assets/img/armors/LEATHER_BOOTS.png",
+                    "color": "BLACK"
+                }
+            ]
+        }
+    ],
+    "gadgets": [
+        {
+            "name": "Tereyağsız Kumpir",
+            "rarity": "ENDER",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/GADGETS.png"
+        },
+        {
+            "name": "Tanrı Torbası",
+            "rarity": "ENDER",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/GADGETS.png"
+        },
+        {
+            "name": "Kurabiyeler",
+            "rarity": "SIRADAN",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/GADGETS.png"
+        },
+        {
+            "name": "Işınlayıcı",
+            "rarity": "ENDER",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/GADGETS.png"
+        },
+        {
+            "name": "Kovboy",
+            "rarity": "SIRADAN",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/GADGETS.png"
+        },
+        {
+            "name": "Hayalet",
+            "rarity": "ENDER",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/GADGETS.png"
+        },
+        {
+            "name": "Altın Mahzeni",
+            "rarity": "DESTANSI",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/GADGETS.png"
+        },
+        {
+            "name": "Yanardağı",
+            "rarity": "DESTANSI",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/GADGETS.png"
+        },
+        {
+            "name": "Roket",
+            "rarity": "SIRADAN",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/GADGETS.png"
+        },
+        {
+            "name": "Trambolin",
+            "rarity": "SIRADAN",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/GADGETS.png"
+        }
+    ],
+    "companions": [
+        {
+            "name": "HP-8",
+            "rarity": "EFSANEVI",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/COMPANIONS.png"
+        },
+        {
+            "name": "Ördek",
+            "rarity": "EFSANEVI",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/COMPANIONS.png"
+        },
+        {
+            "name": "Panda",
+            "rarity": "EFSANEVI",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/COMPANIONS.png"
+        },
+        {
+            "name": "Goril",
+            "rarity": "EFSANEVI",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/COMPANIONS.png"
+        },
+        {
+            "name": "Zürafa",
+            "rarity": "EFSANEVI",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/COMPANIONS.png"
+        },
+        {
+            "name": "Buldok",
+            "rarity": "EFSANEVI",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/COMPANIONS.png"
+        },
+        {
+            "name": "Penguen",
+            "rarity": "EFSANEVI",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/COMPANIONS.png"
+        },
+        {
+            "name": "Alev Ejderhası",
+            "rarity": "EFSANEVI",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/COMPANIONS.png"
+        },
+        {
+            "name": "Buzul Ejderhası",
+            "rarity": "EFSANEVI",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/COMPANIONS.png"
+        },
+        {
+            "name": "Efsanevi Ejderha",
+            "rarity": "EFSANEVI",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/COMPANIONS.png"
+        },
+        {
+            "name": "Büyülü Ejderha",
+            "rarity": "EFSANEVI",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/COMPANIONS.png"
+        },
+        {
+            "name": "Kutup Ayısı",
+            "rarity": "EFSANEVI",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/COMPANIONS.png"
+        },
+        {
+            "name": "Diglet",
+            "rarity": "EFSANEVI",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/COMPANIONS.png"
+        },
+        {
+            "name": "Koala",
+            "rarity": "EFSANEVI",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/COMPANIONS.png"
+        },
+        {
+            "name": "Aslan",
+            "rarity": "EFSANEVI",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/COMPANIONS.png"
+        },
+        {
+            "name": "Kendi Skininin Minik Minyatürü",
+            "rarity": "EFSANEVI",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/COMPANIONS.png"
+        },
+        {
+            "name": "Ornitorenk Perry",
+            "rarity": "EFSANEVI",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/COMPANIONS.png"
+        },
+        {
+            "name": "Kaplumbağa",
+            "rarity": "EFSANEVI",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/COMPANIONS.png"
+        },
+        {
+            "name": "Şempanze",
+            "rarity": "EFSANEVI",
+            "img_url": "/Files/Assets/img/zonely_icon_pack/cosmetics/COMPANIONS.png"
+        }
+    ]
+}

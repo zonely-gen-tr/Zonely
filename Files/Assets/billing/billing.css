@@ -1,0 +1,105 @@
+.zonely-billing-page {
+    box-sizing: border-box;
+    inline-size: min(100%, 62rem);
+    margin-inline: auto;
+    padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+.zonely-billing-title h1 {
+    margin: 0 0 .4rem;
+    font-size: clamp(1.65rem, 3vw, 2.35rem);
+    letter-spacing: -.035em;
+}
+
+.zonely-billing-title p, .zonely-billing-note {
+    margin: 0;
+    font-size: .9rem;
+    color: color-mix(in srgb, currentColor 76%, transparent);
+}
+
+.zonely-billing-card, .zonely-billing-fields {
+    min-inline-size: 0;
+    margin: 0;
+    border: 1px solid color-mix(in srgb, currentColor 17%, transparent);
+    border-radius: .95rem;
+    background: color-mix(in srgb, currentColor 3%, transparent);
+}
+
+.zonely-billing-card {
+    margin-block-start: 1.5rem;
+    padding: clamp(1rem, 3vw, 2rem);
+}
+
+.zonely-billing-fields {
+    padding: .85rem 1rem 1rem;
+}
+
+.zonely-billing-card .zonely-billing-fields {
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.zonely-billing-fields legend {
+    float: none;
+    inline-size: auto;
+    margin: 0;
+    padding-inline: .35rem;
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.45;
+}
+
+.zonely-billing-card legend { padding-inline: 0; }
+.zonely-billing-note { margin-block: 0 .65rem; }
+
+.zonely-billing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .8rem 1rem;
+    margin-block-start: .65rem;
+}
+
+.zonely-billing-field {
+    min-inline-size: 0;
+    display: grid;
+    align-content: start;
+    gap: .3rem;
+}
+
+.zonely-billing-field:last-child { grid-column: 1 / -1; }
+.zonely-billing-field label { font-size: .85rem; font-weight: 600; }
+.zonely-billing-field small { margin-inline-start: .2rem; opacity: .72; font-weight: 400; }
+
+.zonely-billing-field :is(input, textarea, select) {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: 2.55rem;
+    padding: .48rem .65rem;
+    border: 1px solid color-mix(in srgb, currentColor 23%, transparent);
+    border-radius: .58rem;
+    background: color-mix(in srgb, currentColor 3%, transparent);
+    color: inherit;
+    font: inherit;
+}
+
+.zonely-billing-field textarea { resize: vertical; }
+.zonely-billing-field :is(input, textarea, select):focus-visible {
+    outline: 2px solid var(--bs-primary, currentColor);
+    outline-offset: 1px;
+}
+
+.zonely-billing-actions { display: flex; justify-content: flex-end; margin-block-start: 1.2rem; }
+.zonely-billing-feedback { margin-block: 0 1rem; padding: .55rem .85rem; border-inline-start: 3px solid currentColor; }
+
+@media (max-width: 540px) {
+    .zonely-billing-grid { grid-template-columns: minmax(0, 1fr); }
+    .zonely-billing-field :is(input, textarea) { font-size: max(1rem, 16px); }
+}
+
+.zonely-billing-field[hidden], .zonely-billing-fields[hidden] { display: none; }
+.zonely-billing-email { margin-block-start: .7rem; }
+.zonely-billing-type { margin-block-start: .65rem; }
+.zonely-billing-type option { background: var(--bs-body-bg, Canvas); color: var(--bs-body-color, CanvasText); }
+.zonely-billing-company { margin-block-start: 1rem; padding-block-start: .6rem; }
+.zonely-billing-company[hidden] { display: none; }

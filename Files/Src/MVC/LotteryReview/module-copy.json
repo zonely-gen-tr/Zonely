@@ -1,0 +1,211 @@
+{
+  "tr_TR": {
+    "title": "Piyango",
+    "summary": "Yılbaşı, sezon açılışı ve özel etkinlikler için Minecraft piyangoları düzenleyin.",
+    "details": "Sunucuları seçin, çekiliş tarihini ve kazanan sayısını belirleyin. Ücretsiz veya site kredisiyle alınan biletler sunup kredi, ürün ve oyun içi ödüller tanımlayabilirsiniz.",
+    "core": "Minecraft menüsü ve Discord bildirimleri ZonelyCore 5.1.0 ile çalışır.",
+    "docsLabel": "Piyango kılavuzunu aç",
+    "openLabel": "Modül sayfasını aç",
+    "view": "Görüntüle",
+    "status": "Kurulum hazırlanıyor",
+    "doc": "https://docs.zonely.gen.tr/guides/lottery"
+  },
+  "en_US": {
+    "title": "Lottery",
+    "summary": "Run Minecraft lotteries for New Year celebrations, season launches, and community events.",
+    "details": "Choose the servers, draw date, and number of winners. Set up free or site-credit tickets and configure credit, product, and in-game prizes.",
+    "core": "The Minecraft menu and Discord notifications work with ZonelyCore 5.1.0.",
+    "docsLabel": "Open the Lottery guide",
+    "openLabel": "Open module page",
+    "view": "View",
+    "status": "Installation in preparation",
+    "doc": "https://docs.zonely.gen.tr/en/guides/lottery"
+  },
+  "cs_CZ": {
+    "title": "Loterie",
+    "summary": "Pořádejte loterie v Minecraftu na Nový rok, při zahájení sezóny nebo během komunitních akcí.",
+    "details": "Vyberte servery, datum losování a počet výherců. Nabídněte losy zdarma nebo za kredit webu a nastavte kreditní, produktové i herní výhry.",
+    "core": "Herní nabídku a upozornění na Discordu zajišťuje ZonelyCore 5.1.0.",
+    "docsLabel": "Otevřít návod k loterii",
+    "openLabel": "Otevřít stránku modulu",
+    "view": "Zobrazit",
+    "status": "Instalace se připravuje",
+    "doc": "https://docs.zonely.gen.tr/cs/guides/lottery"
+  },
+  "de_DE": {
+    "title": "Lotterie",
+    "summary": "Veranstalten Sie Minecraft-Lotterien zum Jahreswechsel, zum Saisonstart und für Community-Events.",
+    "details": "Wählen Sie Server, Ziehungsdatum und Gewinnerzahl. Bieten Sie kostenlose Lose oder Lose gegen Website-Guthaben an und legen Sie Guthaben, Produkte oder Spielprämien fest.",
+    "core": "Das Spielmenü und Discord-Benachrichtigungen funktionieren mit ZonelyCore 5.1.0.",
+    "docsLabel": "Lotterie-Anleitung öffnen",
+    "openLabel": "Modulseite öffnen",
+    "view": "Ansehen",
+    "status": "Installation in Vorbereitung",
+    "doc": "https://docs.zonely.gen.tr/de/guides/lottery"
+  },
+  "es_ES": {
+    "title": "Sorteos",
+    "summary": "Organiza sorteos de Minecraft para Año Nuevo, el inicio de temporada y eventos de la comunidad.",
+    "details": "Elige los servidores, la fecha y el número de ganadores. Configura boletos gratuitos o adquiridos con saldo del sitio y define premios en saldo, productos o recompensas del juego.",
+    "core": "El menú de Minecraft y los avisos de Discord funcionan con ZonelyCore 5.1.0.",
+    "docsLabel": "Abrir la guía de sorteos",
+    "openLabel": "Abrir página del módulo",
+    "view": "Ver",
+    "status": "Instalación en preparación",
+    "doc": "https://docs.zonely.gen.tr/es/guides/lottery"
+  },
+  "fr_FR": {
+    "title": "Loterie",
+    "summary": "Organisez des loteries Minecraft pour le Nouvel An, les lancements de saison et les événements communautaires.",
+    "details": "Choisissez les serveurs, la date du tirage et le nombre de gagnants. Proposez des billets gratuits ou accessibles avec le crédit du site, et définissez des récompenses en crédit, en produits ou en jeu.",
+    "core": "Le menu Minecraft et les notifications Discord fonctionnent avec ZonelyCore 5.1.0.",
+    "docsLabel": "Ouvrir le guide de la loterie",
+    "openLabel": "Ouvrir la page du module",
+    "view": "Afficher",
+    "status": "Installation en préparation",
+    "doc": "https://docs.zonely.gen.tr/fr/guides/lottery"
+  },
+  "hi_IN": {
+    "title": "लॉटरी",
+    "summary": "नए साल, सीज़न की शुरुआत और सामुदायिक आयोजनों के लिए Minecraft लॉटरी आयोजित करें।",
+    "details": "सर्वर, ड्रॉ की तारीख और विजेताओं की संख्या तय करें। मुफ़्त टिकट या साइट क्रेडिट से मिलने वाले टिकट रखें और क्रेडिट, उत्पाद या गेम के पुरस्कार चुनें।",
+    "core": "Minecraft मेनू और Discord सूचनाएँ ZonelyCore 5.1.0 के साथ काम करती हैं। वेबसाइट ऐड-ऑन की इंस्टॉलेशन प्रक्रिया तैयार की जा रही है।",
+    "docsLabel": "लॉटरी गाइड खोलें",
+    "openLabel": "मॉड्यूल का पेज खोलें",
+    "view": "देखें",
+    "status": "इंस्टॉलेशन की तैयारी जारी है",
+    "doc": "https://docs.zonely.gen.tr/hi/guides/lottery"
+  },
+  "hu_HU": {
+    "title": "Sorsolás",
+    "summary": "Szervezzen Minecraft-sorsolást újévre, szezonnyitóra vagy közösségi eseményre.",
+    "details": "Válassza ki a szervereket, a sorsolás időpontját és a nyertesek számát. Kínáljon ingyenes vagy webhelyi kreditért váltható jegyeket, és állítson be kredit-, termék- vagy játékon belüli nyereményt.",
+    "core": "A Minecraft-menü és a Discord-értesítések a ZonelyCore 5.1.0-val működnek.",
+    "docsLabel": "Sorsolási útmutató megnyitása",
+    "openLabel": "Moduloldal megnyitása",
+    "view": "Megtekintés",
+    "status": "Telepítés előkészítés alatt",
+    "doc": "https://docs.zonely.gen.tr/hu/guides/lottery"
+  },
+  "it_IT": {
+    "title": "Lotteria",
+    "summary": "Organizza lotterie Minecraft per Capodanno, l’inizio di una stagione e gli eventi della community.",
+    "details": "Scegli i server, la data dell’estrazione e il numero di vincitori. Offri biglietti gratuiti o acquistabili con crediti del sito e configura premi in crediti, prodotti o ricompense di gioco.",
+    "core": "Il menu Minecraft e le notifiche Discord funzionano con ZonelyCore 5.1.0.",
+    "docsLabel": "Apri la guida alla lotteria",
+    "openLabel": "Apri la pagina del modulo",
+    "view": "Visualizza",
+    "status": "Installazione in preparazione",
+    "doc": "https://docs.zonely.gen.tr/it/guides/lottery"
+  },
+  "ja_JP": {
+    "title": "抽選",
+    "summary": "新年、シーズン開始、コミュニティイベントに合わせて Minecraft の抽選を企画できます。",
+    "details": "対象サーバー、抽選日、当選者数を設定します。無料またはサイトクレジットで入手できるチケットを用意し、クレジット、商品、ゲーム内報酬を賞品に設定できます。",
+    "core": "Minecraft のメニューと Discord 通知は ZonelyCore 5.1.0 で動作します。Web アドオンのインストール機能は準備中です。",
+    "docsLabel": "抽選ガイドを開く",
+    "openLabel": "モジュールページを開く",
+    "view": "表示",
+    "status": "インストール準備中",
+    "doc": "https://docs.zonely.gen.tr/ja/guides/lottery"
+  },
+  "nb_NO": {
+    "title": "Lotteri",
+    "summary": "Arranger Minecraft-lotterier til nyttår, sesongstart og fellesskapsarrangementer.",
+    "details": "Velg servere, trekningsdato og antall vinnere. Tilby gratis lodd eller lodd kjøpt med saldo på nettstedet, og sett opp kreditt-, produkt- eller spillpremier.",
+    "core": "Minecraft-menyen og Discord-varslene fungerer med ZonelyCore 5.1.0.",
+    "docsLabel": "Åpne lotteriveiledningen",
+    "openLabel": "Åpne modulsiden",
+    "view": "Vis",
+    "status": "Installasjon under forberedelse",
+    "doc": "https://docs.zonely.gen.tr/nb/guides/lottery"
+  },
+  "nl_NL": {
+    "title": "Loterij",
+    "summary": "Organiseer Minecraft-loterijen voor nieuwjaar, de seizoensstart en community-evenementen.",
+    "details": "Kies de servers, trekkingsdatum en het aantal winnaars. Bied gratis loten of loten voor websitetegoed aan en stel tegoed, producten of in-gamebeloningen in als prijs.",
+    "core": "Het Minecraft-menu en de Discord-meldingen werken met ZonelyCore 5.1.0.",
+    "docsLabel": "Open de loterijgids",
+    "openLabel": "Open de modulepagina",
+    "view": "Bekijken",
+    "status": "Installatie in voorbereiding",
+    "doc": "https://docs.zonely.gen.tr/nl/guides/lottery"
+  },
+  "pl_PL": {
+    "title": "Loteria",
+    "summary": "Organizuj loterie w Minecraft na Nowy Rok, rozpoczęcie sezonu i wydarzenia społeczności.",
+    "details": "Wybierz serwery, datę losowania i liczbę zwycięzców. Dodaj darmowe losy lub losy za środki na stronie oraz nagrody w postaci środków, produktów lub przedmiotów w grze.",
+    "core": "Menu Minecraft i powiadomienia Discord działają z ZonelyCore 5.1.0.",
+    "docsLabel": "Otwórz poradnik loterii",
+    "openLabel": "Otwórz stronę modułu",
+    "view": "Wyświetl",
+    "status": "Instalacja w przygotowaniu",
+    "doc": "https://docs.zonely.gen.tr/pl/guides/lottery"
+  },
+  "pt_BR": {
+    "title": "Loteria",
+    "summary": "Organize sorteios no Minecraft para o Ano-Novo, a abertura de temporadas e eventos da comunidade.",
+    "details": "Escolha os servidores, a data do sorteio e o número de ganhadores. Ofereça bilhetes gratuitos ou adquiridos com saldo do site e configure prêmios em saldo, produtos ou recompensas no jogo.",
+    "core": "O menu do Minecraft e as notificações do Discord funcionam com o ZonelyCore 5.1.0.",
+    "docsLabel": "Abrir o guia da loteria",
+    "openLabel": "Abrir página do módulo",
+    "view": "Ver",
+    "status": "Instalação em preparação",
+    "doc": "https://docs.zonely.gen.tr/pt-BR/guides/lottery"
+  },
+  "ro_RO": {
+    "title": "Loterie",
+    "summary": "Organizează loterii în Minecraft de Anul Nou, la început de sezon și la evenimentele comunității.",
+    "details": "Alege serverele, data extragerii și numărul de câștigători. Oferă bilete gratuite sau bilete cumpărate cu creditul site-ului și configurează premii în credit, produse sau recompense în joc.",
+    "core": "Meniul Minecraft și notificările Discord funcționează cu ZonelyCore 5.1.0.",
+    "docsLabel": "Deschide ghidul loteriei",
+    "openLabel": "Deschide pagina modulului",
+    "view": "Vezi",
+    "status": "Instalare în pregătire",
+    "doc": "https://docs.zonely.gen.tr/ro/guides/lottery"
+  },
+  "ru_RU": {
+    "title": "Лотерея",
+    "summary": "Проводите лотереи в Minecraft на Новый год, к началу сезона и для событий сообщества.",
+    "details": "Выберите серверы, дату розыгрыша и число победителей. Добавьте бесплатные билеты или билеты за баланс сайта и настройте призы в виде баланса, товаров или игровых наград.",
+    "core": "Меню Minecraft и уведомления Discord работают с ZonelyCore 5.1.0.",
+    "docsLabel": "Открыть руководство по лотерее",
+    "openLabel": "Открыть страницу модуля",
+    "view": "Посмотреть",
+    "status": "Установка готовится",
+    "doc": "https://docs.zonely.gen.tr/ru/guides/lottery"
+  },
+  "sv_SE": {
+    "title": "Lotteri",
+    "summary": "Ordna Minecraft-lotterier vid nyår, säsongsstart och communityevenemang.",
+    "details": "Välj servrar, dragningsdatum och antal vinnare. Erbjud gratis lotter eller lotter som köps med webbplatsens saldo och välj saldo, produkter eller spelbelöningar som priser.",
+    "core": "Minecraft-menyn och Discord-aviseringarna fungerar med ZonelyCore 5.1.0.",
+    "docsLabel": "Öppna lotteriguiden",
+    "openLabel": "Öppna modulsidan",
+    "view": "Visa",
+    "status": "Installation förbereds",
+    "doc": "https://docs.zonely.gen.tr/sv/guides/lottery"
+  },
+  "vi_VN": {
+    "title": "Xổ số",
+    "summary": "Tổ chức xổ số Minecraft cho dịp năm mới, mở mùa và các sự kiện cộng đồng.",
+    "details": "Chọn máy chủ, ngày quay và số người thắng. Cung cấp vé miễn phí hoặc vé mua bằng số dư trang web, rồi thiết lập phần thưởng là số dư, sản phẩm hoặc vật phẩm trong trò chơi.",
+    "core": "Menu Minecraft và thông báo Discord hoạt động cùng ZonelyCore 5.1.0.",
+    "docsLabel": "Mở hướng dẫn xổ số",
+    "openLabel": "Mở trang mô-đun",
+    "view": "Xem",
+    "status": "Đang chuẩn bị cài đặt",
+    "doc": "https://docs.zonely.gen.tr/vi/guides/lottery"
+  },
+  "zh_CN": {
+    "title": "抽奖",
+    "summary": "在新年、赛季开启和社区活动期间举办 Minecraft 抽奖。",
+    "details": "选择服务器、开奖日期和中奖人数。可设置免费抽奖券或使用站内余额购买的抽奖券，并配置余额、商品或游戏内奖励。",
+    "core": "Minecraft 菜单和 Discord 通知通过 ZonelyCore 5.1.0 运行。网站扩展的安装功能正在准备中。",
+    "docsLabel": "打开抽奖指南",
+    "openLabel": "打开模块页面",
+    "view": "查看",
+    "status": "安装功能准备中",
+    "doc": "https://docs.zonely.gen.tr/zh-CN/guides/lottery"
+  }
+}

@@ -1,0 +1,432 @@
+Options +SymLinksIfOwnerMatch -Indexes
+RewriteEngine On
+RewriteBase /
+
+<FilesMatch "(?i)^(?:README|LICENSE|TERMS)\.md$">
+    Require all denied
+</FilesMatch>
+
+RewriteRule (?:^|/)\.premium2(?:/|$) - [F,NC,L]
+<FilesMatch "(?i)^(?:(?:local|license|start-status)\.json(?:\..*)?|.*\.(?:ini|log|sh|sql|sql\.gz|htaccess|htpasswd|po|mo|env|bak|old|tmp|swp|swo|conf|cfg))$">
+    Require all denied
+</FilesMatch>
+
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+RewriteRule ^Files/Local/ - [F,NC,L]
+RewriteRule ^Files/(Src/Install|Private)(/|$) - [F,NC,L]
+RewriteRule \.(?:sql|sql\.gz|env|log|bak)$ - [F,NC,L]
+RewriteRule ^Files/Assets/(uploads|img/uploads)/.*\.(php[0-9]?|phtml|pht|phar|phps|pl|py|cgi|sh|exe|dll|so|jsp|asp|aspx)$ - [F,NC,L]
+RewriteRule ^Files/Templates(/|$) - [F,NC,L]
+RewriteRule (^|/)Files/Src/api/includes(/|$) - [F]
+
+RewriteRule ^Files/Api/cosmetics\.json$ Files/Assets/data/cosmetics.json [END,NC]
+RewriteRule ^Files/Assets/img/cosmetics/companions/[A-Za-z0-9_-]+\.gif$ Files/Assets/img/zonely_icon_pack/cosmetics/COMPANIONS.png [END,NC]
+RewriteRule ^Files/Assets/img/cosmetics/[A-Za-z0-9_-]+\.gif$ Files/Assets/img/zonely_icon_pack/cosmetics/GADGETS.png [END,NC]
+RewriteCond %{QUERY_STRING} (^|&)action=preview(&|$)
+RewriteCond %{QUERY_STRING} (^|&)theme=Default(&|$)
+RewriteRule ^Files/Api/public-themes\.php$ Files/Src/MVC/Http/Endpoints/theme-showcase.php [END,NC]
+RewriteRule ^Files/Api/([a-z0-9_.-]+)\.php$ - [E=ZONELY_API:$1,NC]
+RewriteRule ^Files/Api/[a-z0-9_.-]+\.php$ Files/Controllers/ControllersAll.php [END,NC]
+RewriteRule ^api/license/check/?$ Files/Api/license-check.php [L,NC,QSD]
+RewriteRule ^Files/AdminRuntime/_admin/(css|js)/([A-Za-z0-9._-]+\.(?:css|js))$ Files/Assets/runtime/admin/$1/$2 [L]
+RewriteRule ^(?:demo(?:/.*)?|template-demo(?:/.*)?|get-demo-reset\.php|Files/(?:Api/router|Src/main\.demo-selector|Src/MVC/Http/Endpoints/(?:router|demo|demo-reset|sandbox-demo))\.php)$ - [R=404,L,NC]
+
+Redirect /google-router /Files/Api/google-login.php
+Redirect /cfx-router /Files/Api/cfx-login.php
+Redirect /roblox-router /Files/Api/roblox-login.php
+Redirect /steam-router /Files/Api/steam-login.php
+RewriteRule ^robots.txt(/?)$ /Files/Api/robots.php [L]
+RewriteRule ^sitemap.xml(/?)$ /Files/Api/sitemap.php [L]
+RewriteRule ^Api/Avatar/?$ /Files/Controllers/ControllersAll.php?main=Avatars&container=User&identifier=1 [L,QSA]
+
+RewriteRule ^Api/Avatar/([0-9A-Za-z\-_]+)/?$ /Files/Controllers/ControllersAll.php?main=Avatars&container=User&identifier=$1 [L,QSA]
+RewriteRule ^Api/Avatar/%7Busername%7D/?$ /Files/Controllers/ControllersAll.php?main=Avatars&container=User&identifier=1 [L,QSA]
+
+ErrorDocument 404 /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.page.error
+ErrorDocument 403 /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.page.error
+
+RewriteRule ^admin/minigames/forms/drawer_minigames_edit/?$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.minigames [L]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^admin/shop/forms/(?:category-create|category-(?:edit|copy)/[1-9][0-9]{0,17})/?$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.shop&target=product&action=getAll [END]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^admin/shop/coupons/forms/drawer_coupons_list/?$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.shop [END]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^admin/users/forms/(?:drawer_(?:credit_give|licenses_add|banneds_add)|users-view/[1-9][0-9]{0,17})/?$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.users&target=account&action=getAll [END]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^admin/banneds/forms/drawer_banneds_add/?$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.banneds [END]
+RewriteRule ^admin(?:/[A-Za-z0-9_-]+)*/forms/[A-Za-z0-9_-]{1,100}(?:/[1-9][0-9]{0,17})?/?$ Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.page.error [END]
+
+RewriteRule ^Files/Api/license/([0-9a-zA-Z-_]+)/([0-9a-zA-Z-_]+)/([0-9a-zA-Z-_^/\.]+)(/?)$ /Files/Api/license.php?passwordOBF=$1&productid=$2&wlicenseIP=$3 [L]
+RewriteRule ^Files/Api/builtbybit/([0-9a-zA-Z-_]+)/([0-9a-zA-Z-_]+)/([0-9a-zA-Z-_^/\.]+)(/?)$ /Files/Api/builtbybit.php?passwordOBF=$1&productid=$2&wlicenseIP=$3 [L]
+RewriteRule ^Files/Api/upgrades/hook/([0-9a-zA-Z-_]+)/([0-9a-zA-Z-_^/\.]+)(/?)$ /Files/Api/license.php?productids=$1&productUpdate=$2 [L]
+RewriteRule ^Files/Api/upgrades/version/([0-9a-zA-Z-_]+)(/?)$ /Files/Api/license.php?productidListener=$1 [L]
+RewriteRule ^Files/Api/activecode/([0-9a-zA-Z-_]+)(/?)$ /Files/Api/license.php?productidListeners=$1 [L]
+RewriteRule ^Files/Api/upgrades/listener/([0-9a-zA-Z-_]+)/([0-9a-zA-Z-_^/\.]+)(/?)$ /Files/Api/license.php?heidiaListenerproductids=$1&heidiaListenerProductUpdate=$2 [L]
+RewriteRule ^Files/Api/builtbybit/license/([0-9a-zA-Z-_]+)/([0-9a-zA-Z-_]+)/([0-9a-zA-Z-_^/\.]+)(/?)$ /Files/Api/license.php?passwordOBF=$1&productid=$2&wlicenseIP=$3 [L]
+RewriteRule ^Files/Api/user/token/([0-9a-zA-Z-_]+)/lang/([0-9a-zA-Z-_]+)/discord/([0-9a-zA-Z-_^/\.]+)(/?)$ /Files/Api/controller.php?token=$1&lang=$2&discord=$3 [L]
+RewriteRule ^Files/Api/user/token/([0-9a-zA-Z-_]+)/lang/([0-9a-zA-Z-_]+)/subname/([0-9a-zA-Z-_^/\.]+)/lastname/([0-9a-zA-Z-_^/\.]+)(/?)$ /Files/Api/controller.php?token=$1&lang=$2&subname=$3&lastname=$4 [L]
+RewriteRule ^Files/Api/broadcasts(/?)$ /Files/Api/broadcast.php [L]
+RewriteRule ^Files/Api/giveaway(/?)$ /Files/Api/giveaway.php [L]
+RewriteRule ^discord-router(/?)$ /Files/Api/discord-login.php [L]
+RewriteRule ^discord-regen(/?)$ /Files/Api/discord-regen.php [L]
+RewriteRule ^google-router(/?)$ /Files/Api/google-login.php [L]
+RewriteRule ^twitter(/?)$ / [L]
+RewriteRule ^facebook(/?)$ / [L]
+RewriteRule ^discord-verify-router(/?)$ /Files/Api/discord-verify.php [L]
+RewriteRule ^discord-verify-round-router(/?)$ /Files/Api/discord-server-verify.php [L]
+RewriteRule ^discord-server-listener(/?)$ /Files/Api/discord-servers.php [L]
+RewriteRule ^discord/?$ /Files/Src/MVC/Http/Endpoints/discord-mirror.php [END]
+
+RewriteRule ^(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.home [L]
+RewriteRule ^fork(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.forks [L]
+RewriteRule ^gold(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.goldbanks [L]
+RewriteRule ^premium(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.page.premium [L]
+RewriteRule ^games(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.games [L]
+RewriteRule ^rewardgames(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.rewardgames [L]
+RewriteRule ^seasons/([0-9]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.seasons&season=$1 [L]
+RewriteRule ^seasons(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.seasons [QSA,L]
+RewriteRule ^view/profile/([0-9]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.user&id=$1&action=anasayfa [L]
+RewriteRule ^view/profile/([0-9]+)/chat/open(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.user&id=$1&action=konusma [L]
+RewriteRule ^view/profile/([0-9]+)/chat/([0-9]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.user&id=$1&action=konusmada&messageID=$2 [L]
+RewriteRule ^suggestions(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.suggestions&action=getAll [L]
+RewriteRule ^suggestions/categories/([0-9a-zA-Z-_]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.suggestions&categories=$1 [L]
+RewriteRule ^suggestions/([0-9a-zA-Z-_]+)/([0-9]+)/([0-9a-zA-Z-_]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.suggestions&categoryslug=$1&id=$2&slug=$3 [L]
+RewriteRule ^consultations(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.consultations&action=getAll [L]
+RewriteRule ^consultations/categories/([0-9a-zA-Z-_]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.consultations&categories=$1 [L]
+RewriteRule ^consultations/([0-9a-zA-Z-_]+)/([0-9]+)/([0-9a-zA-Z-_]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.consultations&categoryslug=$1&id=$2&slug=$3 [L]
+RewriteRule ^auctions/?$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.auctions [L,QSA]
+RewriteRule ^auctions/([0-9]+)/?$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.auctions&id=$1 [L,QSA]
+RewriteRule ^auctions/([0-9]+)/page/([0-9]+)/?$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.auctions&id=$1&page=$2 [L,QSA]
+RewriteRule ^profile(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.home&target=profile&action=get [QSA,L]
+RewriteRule ^profile/notifications(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.home&target=profile&action=get&action=bildirimler [QSA,L]
+RewriteRule ^profile/mail(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.home&target=profile&action=get&action=konusmalar [QSA,L]
+
+RewriteRule ^profile/afkbot(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.afkbot [L]
+RewriteRule ^profile/choose-to-win(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.choosetowin [L]
+RewriteRule ^profile/advertising(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.advertising [L]
+RewriteRule ^profile/credit-give(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.credit-give [L]
+RewriteRule ^profile/password-change(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.password-change [L]
+RewriteRule ^profile/linked-accounts(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.linked-accounts [L]
+RewriteRule ^profile/social(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.social [L]
+RewriteRule ^profile/spin-to-win(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.spintowin [L]
+RewriteRule ^profile/update(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.update [L]
+RewriteRule ^profile/billing(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.billing [L]
+
+RewriteRule ^pages/([0-9]+)/([0-9a-zA-Z-_]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.special.pages&id=$1 [L]
+RewriteRule ^login(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=entries.login [L]
+RewriteRule ^login/([0-9a-zA-Z-_]+)/([0-9a-zA-Z-_]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=entries.login&id=$1&token=$2 [L]
+RewriteRule ^admin/kvkk/?$ Files/Controllers/ControllersAll.php?main=ZonelyPrivacy&container=Manage [L,NC]
+RewriteRule ^register(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=entries.register [L]
+RewriteRule ^recovery(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=entries.recover [L]
+RewriteRule ^recovery/([0-9a-zA-Z-_]+)/([0-9a-zA-Z-_]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=entries.recover&id=$1&token=$2 [L]
+RewriteRule ^logout(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=entries.logout [L]
+RewriteRule ^broadcasts(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.broadcasts.list [L]
+RewriteRule ^videos(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.videos [L]
+RewriteRule ^skins(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.skins [L]
+RewriteRule ^campaigns(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.campaigns [L]
+RewriteRule ^punishments(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.punishments&action=getAll [L]
+RewriteRule ^staffs(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.staffs [L]
+RewriteRule ^punishments/bans(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.punishments&action=bans [L]
+RewriteRule ^punishments/mutes(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.punishments&action=mutes [L]
+RewriteRule ^punishments/kicks(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.punishments&action=kicks [L]
+RewriteRule ^punishments/warnings(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.punishments&action=warnings [L]
+RewriteRule ^status(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.status [L]
+RewriteRule ^banned(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.banned [L]
+RewriteRule ^minigames(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.minigames [L]
+RewriteRule ^blocked(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=blocked [L]
+RewriteRule ^list/appeals$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.appeals.list [L]
+RewriteRule ^appeals$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.appeals [L]
+RewriteRule ^redemptions(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.redemptions [L]
+RewriteRule ^appeals/([0-9]+)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.appeals&id=$1 [L]
+RewriteRule ^vote(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.votepage [L]
+RewriteRule ^web-join(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.web-join [L]
+RewriteRule ^crates(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.crates [L]
+
+RewriteRule ^scratch(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.scratchcards [L]
+RewriteRule ^admin/traffic(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.traffic [L]
+RewriteRule ^admin/polls(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.polls [L]
+RewriteRule ^anketler(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.polls [L]
+RewriteRule ^sezon-bileti(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.season-pass [L]
+RewriteRule ^admin/scratch(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.scratchcards [L]
+RewriteRule ^credit/go(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.credits [L]
+RewriteRule ^credit/load(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.credits&target=credit&action=charge [QSA,L]
+RewriteRule ^credit/load/success(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.credits&target=credit&action=alert&result=success [L]
+RewriteRule ^credit/load/unsuccess(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.credits&target=credit&action=alert&result=unsuccess [L]
+RewriteRule ^giveaway(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.giveaways&target=aways&action=getAll [L]
+RewriteRule ^giveaway/([0-9a-zA-Z-_]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.giveaways&target=aways&action=listener&id=$1 [L]
+RewriteRule ^admin/help(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.faqs&target=article&action=getAll [L]
+RewriteRule ^help(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.faqs&action=getAll [L]
+RewriteRule ^help/issue/([0-9]+)/([0-9a-zA-Z-_]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.faqs&action=checkArticle&id=$1 [L]
+RewriteRule ^help/category/([0-9a-zA-Z-_]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.faqs&action=getTopic&category=$1 [L]
+RewriteRule ^paymentin/([0-9a-zA-Z-_]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.credits&target=credit&action=pay&api=$1 [L]
+RewriteRule ^credit/payment/([^/]+)/?$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.credits&target=credit&action=pay&api=$1 [L,QSA]
+RewriteRule ^process/([^/]+)/?$ /Files/Api/process.php?api=$1 [L,QSA]
+RewriteRule ^shop(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.shop&action=getAll [L]
+RewriteRule ^verify/mail/?$ Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.verify [L,NC,QSA]
+RewriteRule ^admin/tracker(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.sourcetracker [L]
+RewriteRule ^esports/?$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.esports&target=esports&action=getAll [L,QSA,NC]
+RewriteRule ^esports/([0-9A-Za-z_-]+)/?$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.esports&target=esports&tournament=$1 [L,QSA,NC]
+RewriteRule ^mail/verify/([A-Za-z0-9_-]+)/?$ Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.verify&token=$1 [L,NC,QSA]
+
+RewriteRule ^mail/verify/?$ Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.verify [L,NC,QSA]
+RewriteRule ^shop/filters(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.shop&action=filters [L]
+RewriteRule ^shop/([0-9a-zA-Z-_]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.shop&server=$1 [L]
+RewriteRule ^shop/([0-9a-zA-Z-_]+)/([0-9a-zA-Z-_]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.shop&server=$1&category=$2 [L]
+RewriteRule ^shop/([0-9a-zA-Z-_]+)/([0-9]+)/([0-9a-zA-Z-_]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.shop&category=$1&productid=$2&slug=$3 [L]
+RewriteRule ^shop/gold/([0-9a-zA-Z-_]+)/([0-9]+)/([0-9a-zA-Z-_]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.shop&action=gold&category=$1&productid=$2&slug=$3 [L]
+RewriteRule ^support(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.livesupports&target=support&action=getAll [L]
+RewriteRule ^support/([1-9][0-9]*)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.livesupports&target=support&action=getAll&ticket=$1 [L]
+RewriteRule ^broadcasts/([0-9]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.home&page=$1 [L]
+RewriteRule ^category/([0-9a-zA-Z-_]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.home&category=$1 [L]
+RewriteRule ^category/([0-9a-zA-Z-_]+)/([0-9]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.home&category=$1&page=$2 [L]
+RewriteRule ^tag/([0-9a-zA-Z-_]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.home&tag=$1 [L]
+RewriteRule ^tag/([0-9a-zA-Z-_]+)/([0-9]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.home&tag=$1&page=$2 [L]
+RewriteRule ^broadcast/([0-9]+)/([0-9a-zA-Z-_]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.broadcasts.view&id=$1 [L]
+RewriteRule ^maintenance(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.maintenance [L]
+RewriteRule ^terms/register(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.page.terms&target=sozlesmeler&action=kayit [L]
+RewriteRule ^terms/privacy(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.page.terms&target=sozlesmeler&action=gizlilik [L]
+RewriteRule ^terms/sale(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.page.terms&target=sozlesmeler&action=satis [L]
+RewriteRule ^domain(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.domains&action=main [L]
+RewriteRule ^domain/manage/([0-9]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.domains&action=domain&id=$1 [L]
+RewriteRule ^server(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.hosting&action=main [L]
+RewriteRule ^server/settings/([0-9]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.hosting&action=ayarlar&id=$1 [L]
+RewriteRule ^server/process/([0-9a-zA-Z-_]+)([0-9]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.hosting&slug=$1&id=$2 [L]
+RewriteRule ^server/gold/([0-9]+)/process/([0-9a-zA-Z-_]+)([0-9]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.hosting&gold=$1&slug=$2&id=$3 [L]
+RewriteRule ^license(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.license.check [L]
+RewriteRule ^logs(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.logs [L]
+RewriteRule ^introductions(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.votes&target=mainAll&action=serversMain&category=main&status=always [L]
+RewriteRule ^introductions/category/([0-9a-zA-Z-_]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.votes&target=mainAll&action=serversMain&category=$1&status=always [L]
+RewriteRule ^introductions/category/([0-9a-zA-Z-_]+)/([0-9a-zA-Z-_]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.votes&target=mainAll&action=serversMain&category=$1&status=$2 [L]
+RewriteRule ^introductions/category/([0-9a-zA-Z-_]+)/([0-9a-zA-Z-_]+)/page/([0-9]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.votes&target=mainAll&action=serversMain&category=$1&status=$2&page=$3 [L]
+RewriteRule ^introductions/add(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.votes&action=serverCreate [L]
+RewriteRule ^introductions/view/([0-9]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.votes&action=serverPlan&id=$1 [L]
+RewriteRule ^introductions/view/([0-9]+)/options/shop(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.votes&action=serverPlan&id=$1&triple=options&quadriple=shop [L]
+RewriteRule ^introductions/view/([0-9]+)/options/pay(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.votes&action=serverPlan&id=$1&triple=options&quadriple=pay&targets=payment&actions=getAll [L]
+RewriteRule ^introductions/view/([0-9]+)/options/pay/add(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.votes&action=serverPlan&id=$1&triple=options&quadriple=pay&targets=payment&actions=insert [L]
+RewriteRule ^introductions/view/([0-9]+)/options/pay/edit/([0-9]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.votes&action=serverPlan&id=$1&triple=options&quadriple=pay&targets=payment&actions=update&id=$2 [L]
+RewriteRule ^introductions/view/([0-9]+)/options/pay/delete/([0-9]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.votes&action=serverPlan&id=$1&triple=options&quadriple=pay&targets=payment&actions=delete&id=$2 [L]
+RewriteRule ^introductions/view/([0-9]+)/options/pay/settings(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.votes&action=serverPlan&id=$1&triple=options&quadriple=pay&targets=settings&actions=getAll [L]
+RewriteRule ^introductions/view/([0-9]+)/options/pay/settings/edit/([0-9a-zA-Z-_]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.votes&action=serverPlan&id=$1&triple=options&quadriple=pay&targets=settings&actions=update&id=$2 [L]
+RewriteRule ^products(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.myproducts&target=chest [L]
+RewriteRule ^cosmetics(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.mycosmetics&target=chest [L]
+RewriteRule ^products/comment/delete/([0-9]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.myproducts&action=delete&id=$1 [L]
+RewriteRule ^404(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.page.error [L]
+
+RewriteRule ^admin(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.graphics [L]
+RewriteRule ^admin/rewardgames(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.rewardgames [L]
+RewriteRule ^admin/choosetowin(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.choosetowin [L]
+RewriteRule ^admin/spintowin(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.spintowin [L]
+RewriteRule ^admin/treas(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.treas [L]
+RewriteRule ^admin/hata/([0-9]+)(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.home&alert=$1 [L]
+RewriteRule ^admin/addons(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.addons&target=addons [L]
+RewriteRule ^admin/crates(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.crates [L]
+RewriteRule ^admin/addons/giveaways(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.addons&target=giveaways [L]
+RewriteRule ^admin/addons/gold(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.addons&target=gold [L]
+RewriteRule ^admin/launcher(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.launcher [L]
+RewriteRule ^admin/meeting(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.meeting [L]
+RewriteRule ^admin/discord-bot(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.discordbot [L]
+RewriteRule ^launcher/windows/download/?$ /Files/Api/launchercontrollers.php?endpoint=LauncherBinaryAPI&zone=DownloadController [L,QSA]
+RewriteRule ^admin/addons/domain(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.addons&target=domain [L]
+RewriteRule ^admin/addons/files(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.addons&target=files [L]
+RewriteRule ^admin/addons/videos(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.addons&target=videos [L]
+RewriteRule ^admin/addons/google-analytics(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.addons&target=google-analytics [L]
+RewriteRule ^admin/addons/afkbot(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.addons&target=afkbot [L]
+RewriteRule ^admin/addons/cloudflare-turnstile(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.addons&target=cloudflare-turnstile [L]
+RewriteRule ^admin/addons/tebex-store(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.addons&target=tebex-store [L]
+RewriteRule ^admin/addons/shopier(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.addons&target=shopier [L]
+RewriteRule ^admin/addons/discord-webhook(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.addons&target=discord-webhook [L]
+RewriteRule ^admin/addons/discord-widget(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.addons&target=discord-widget [L]
+RewriteRule ^admin/addons/discord-mirror/?$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.discord-mirror [L]
+RewriteRule ^admin/addons/roblox-login(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.addons&target=roblox-login [L]
+RewriteRule ^admin/addons/account-linking(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.addons&target=account-linking [L]
+RewriteRule ^admin/addons/google-verify(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.addons&target=google-verify [L]
+RewriteRule ^admin/addons/discord-role(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.addons&target=discord-role [L]
+RewriteRule ^admin/addons/license(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.addons&target=license [L]
+RewriteRule ^admin/addons/hosting(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.addons&target=hosting [L]
+RewriteRule ^admin/addons/birfatura(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.addons&target=birfatura [L]
+RewriteRule ^admin/addons/parasut(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.addons&target=parasut [L]
+RewriteRule ^admin/dns(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.dns&target=dns [L]
+RewriteRule ^admin/auctions(?:/servers/create)?/?$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.auctions [L]
+RewriteRule ^admin/page-builder(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.themes&target=theme-settings [L]
+
+RewriteCond %{REQUEST_METHOD} =GET
+RewriteCond %{QUERY_STRING} ^editor=create$
+RewriteRule ^admin/(shop|broadcasts)/?$ /admin/$1/create [R=302,L,QSD]
+RewriteCond %{REQUEST_METHOD} =GET
+RewriteCond %{QUERY_STRING} ^editor=(edit|copy)&id=([1-9][0-9]{0,17})$
+RewriteRule ^admin/(shop|broadcasts)/?$ /admin/$1/%1/%2 [R=302,L,QSD]
+RewriteCond %{REQUEST_METHOD} =GET
+RewriteCond %{QUERY_STRING} ^editor=comments&id=([1-9][0-9]{0,17})$
+RewriteRule ^admin/broadcasts/?$ /admin/broadcasts/comments/%1 [R=302,L,QSD]
+RewriteCond %{REQUEST_METHOD} =GET
+RewriteCond %{QUERY_STRING} ^editor=ticket&id=([1-9][0-9]{0,17})$
+RewriteRule ^admin/supports/?$ /admin/supports/ticket/%1 [R=302,L,QSD]
+RewriteRule ^admin/broadcasts(?:/(?:create|(?:edit|copy|comments)/[1-9][0-9]{0,17}))?/?$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.news&target=broadcasts&action=getAll [L]
+RewriteRule ^admin/broadcast/comment(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.news&target=comment&action=getAll [L]
+RewriteRule ^admin/shop(?:/(?:coupons|discounts|create|(?:edit|copy)/[1-9][0-9]{0,17}))?/?$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.shop&target=product&action=getAll [L]
+RewriteRule ^admin/updates(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.updates&target=guncelleme&action=getAll [L]
+RewriteRule ^admin/licenses(?:/create)?/?$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.orders&target=license&action=getAll [L]
+RewriteRule ^admin/permissions(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.permissions&target=permissions&action=getAll [L]
+RewriteRule ^admin/users(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.users&target=account&action=getAll [L]
+RewriteRule ^admin/supports(?:/ticket/[1-9][0-9]{0,17}|/quick-answers)?/?$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.livesupports&target=support&action=getAll [L]
+RewriteRule ^admin/banneds(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.banneds [L]
+RewriteRule ^admin/route-filters(?:/(?:new|(?:edit|remove)/(?:theme|admin)(?:/[^/]+)*))?/?$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.routefilters [L]
+RewriteRule ^admin/logs(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.logs [L]
+RewriteRule ^admin/backups(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.backups [L]
+RewriteRule ^admin/currencies(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.currency [L]
+RewriteRule ^admin/roadmaps(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.roadmaps [L]
+RewriteRule ^admin/menus(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.menus [L]
+RewriteRule ^admin/status(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.status [L]
+RewriteRule ^admin/footer(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.editor.footer [L]
+RewriteRule ^admin/css(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.css [L]
+RewriteRule ^admin/tasks(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.tasks [L]
+
+RewriteRule ^admin/apikeys(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.apikeys [L]
+RewriteRule ^admin/upgrade(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.upgrades [L]
+RewriteRule ^admin/seo(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.seo [L]
+RewriteRule ^admin/ai-insights(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.ai.insights [L]
+RewriteRule ^admin/suggestions(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.suggestions [L]
+RewriteRule ^admin/campaigns(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.campaigns [L]
+RewriteRule ^admin/creditdisplay(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.creditdisplay [L]
+RewriteRule ^admin/packets(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.packets [L]
+RewriteRule ^admin/gold(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.golds&target=gold&action=getAll [L]
+RewriteRule ^admin/templates(?:/(?:browse|edit)/(?:theme|themes|admin|drawers|languages|modules)/[^/]+(?:/[^/]+)*)?/?$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.templates
+RewriteRule ^admin/modules(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.module
+RewriteRule ^admin/theme-editor(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.theme-editor.php
+RewriteRule ^admin/template-changes(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.templatechanges.php
+RewriteRule ^admin/introductions(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.introductions&target=introductions&action=getAll [L]
+RewriteRule ^admin/notifications(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.notifications&target=bildirim&action=getAll [L]
+RewriteRule ^admin/consultation(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.consultations&target=consultation&action=getAll [L]
+RewriteRule ^admin/consultations/messages(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.consultation.messages&target=consultation&action=getAll [L]
+RewriteRule ^admin/reports(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.reports&target=reports&action=getAll [L]
+RewriteRule ^admin/messages(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.messages&target=messages&action=getAll [L]
+RewriteRule ^admin/graphics(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.graphics [L]
+RewriteRule ^admin/references(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.references&target=references&action=getAll [L]
+RewriteRule ^admin/reviews(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.reviews&target=reviews&action=getAll [L]
+RewriteRule ^admin/hosting(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.hosting&target=hosting&action=getAll [L]
+RewriteRule ^admin/giveaway(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.giveaways&target=giveaway&action=getAll [L]
+RewriteRule ^admin/payment(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.payments&target=payment&action=getAll [L]
+RewriteRule ^admin/page(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.pages
+RewriteRule ^admin/settings(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.settings [L]
+RewriteRule ^admin/settings/general(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.general.settings [L]
+RewriteRule ^admin/settings/view(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.settings.view [L]
+RewriteRule ^admin/specialpages(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.special.pages [L]
+RewriteRule ^admin/oyuncu-hata-bildirimleri(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.oyuncu-hata-bildirimleri [L]
+RewriteRule ^zonely/setup/?$ /Files/Src/main.setup.php [L,QSA]
+RewriteRule ^admin/histories(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.histories [L]
+RewriteRule ^admin/statistics(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.statistics [L]
+RewriteRule ^admin/redemptions(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.redemptions [L]
+RewriteRule ^admin/areas(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.areas [L]
+RewriteRule ^admin/appeals(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.appeals [L]
+RewriteRule ^admin/servers(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.servers [L]
+RewriteRule ^admin/games(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.games [L]
+RewriteRule ^admin/seasons(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.seasons [L]
+RewriteRule ^admin/goals(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.goals [L]
+RewriteRule ^admin/votes(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.votes [L]
+RewriteRule ^admin/variants(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.variants [L]
+RewriteRule ^admin/sliders(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.sliders [L]
+RewriteRule ^admin/popups(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.popup [L]
+RewriteRule ^admin/languages(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.languages [L]
+RewriteRule ^admin/zonely-ai(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.enjector [L]
+RewriteRule ^admin/shopsettings(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.shopsettings [L]
+RewriteRule ^admin/webhooks(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.webhooks&target=all [L]
+RewriteRule ^admin/webhooks/update/([0-9]+)(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.webhooks&target=update&id=$1 [L]
+RewriteRule ^admin/webhooks/copy/([0-9]+)(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.webhooks&target=copy&id=$1 [L]
+RewriteRule ^admin/supportsettings(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.supportsettings [L]
+RewriteRule ^admin/mail(?:/(?:bulk|settings))?/?$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.mail [L]
+RewriteRule ^admin/convert(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.convert [L]
+RewriteRule ^admin/waf(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.waf [L]
+RewriteRule ^admin/schedules(/?)$ Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.schedules [L]
+RewriteRule ^admin/theme-selector(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.selector-theme [L]
+RewriteRule ^admin/widgets(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.widgets [L]
+RewriteRule ^admin/outdated-templates(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.outdateds [L]
+RewriteRule ^admin/health-check(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.healths [L]
+RewriteRule ^admin/smm(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.smm [L]
+
+RewriteCond %{REQUEST_URI} !^/(google-router|cfx-router|roblox-router|steam-router)/?$ [NC]
+RewriteCond %{REQUEST_URI} !^/admin(/|$) [NC]
+RewriteRule ^([a-zA-Z0-9_-]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.$1 [L,QSA]
+RewriteRule ^admin/servisler/?$ - [R=404,L,NC]
+RewriteRule ^admin/([a-zA-Z0-9_-]+)(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=AdminHandlers&route=main.$1 [L,QSA]
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html?)$">
+    Header always unset Cache-Control
+    Header always unset Pragma
+    Header always unset Expires
+
+    Header always set Cache-Control "no-cache, no-store, must-revalidate"
+    Header always set Pragma "no-cache"
+    Header always set Expires "0"
+  </FilesMatch>
+
+  <FilesMatch "\.php$">
+    Header always unset Cache-Control "expr=-z resp('X-Skull-Cache')"
+    Header always unset Pragma "expr=-z resp('X-Skull-Cache')"
+    Header always unset Expires "expr=-z resp('X-Skull-Cache')"
+
+    Header always set Cache-Control "no-cache, no-store, must-revalidate" "expr=-z resp('X-Skull-Cache')"
+    Header always set Pragma "no-cache" "expr=-z resp('X-Skull-Cache')"
+    Header always set Expires "0" "expr=-z resp('X-Skull-Cache')"
+  </FilesMatch>
+
+<FilesMatch "\.(css|js|png|jpg|jpeg|gif|svg|webp|avif|ico|woff|woff2|ttf|otf|eot|mp3)$">
+    Header always unset Cache-Control
+    Header always unset Pragma
+    Header always unset Expires
+
+    Header always set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+<IfModule !mod_headers.c>
+    <IfModule mod_expires.c>
+      ExpiresActive On
+
+      ExpiresByType text/css "access plus 30 days"
+      ExpiresByType application/javascript "access plus 30 days"
+      ExpiresByType text/javascript "access plus 30 days"
+
+      ExpiresByType image/png "access plus 30 days"
+      ExpiresByType image/jpeg "access plus 30 days"
+      ExpiresByType image/gif "access plus 30 days"
+      ExpiresByType image/svg+xml "access plus 30 days"
+      ExpiresByType image/webp "access plus 30 days"
+      ExpiresByType image/avif "access plus 30 days"
+      ExpiresByType image/x-icon "access plus 30 days"
+
+      ExpiresByType font/woff "access plus 30 days"
+      ExpiresByType font/woff2 "access plus 30 days"
+      ExpiresByType application/font-woff2 "access plus 30 days"
+      ExpiresByType application/vnd.ms-fontobject "access plus 30 days"
+      ExpiresByType font/ttf "access plus 30 days"
+      ExpiresByType font/otf "access plus 30 days"
+
+      ExpiresByType audio/mpeg "access plus 30 days"
+    </IfModule>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/plain text/html text/css application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+<IfModule !mod_deflate.c>
+    <IfModule mod_gzip.c>
+      mod_gzip_on Yes
+      mod_gzip_dechunk Yes
+      mod_gzip_item_include file \.(html?|txt|css|js|php|pl)$
+      mod_gzip_item_include mime ^application/x-javascript.*
+      mod_gzip_item_include mime ^text/.*
+      mod_gzip_item_exclude rspheader ^Content-Encoding:.*gzip.*
+      mod_gzip_item_exclude mime ^image/.*
+      mod_gzip_item_include handler ^cgi-script$
+    </IfModule>
+</IfModule>
+
+AddType application/javascript .js
+AddType text/css .css
+AddType image/avif .avif
+AddType font/woff2 .woff2
+AddType font/woff .woff

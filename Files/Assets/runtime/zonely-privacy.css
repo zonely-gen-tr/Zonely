@@ -1,0 +1,24 @@
+.zn-privacy{margin:0;background:#f2f5f9;color:#1b2942;font:16px/1.55 system-ui,sans-serif}
+.zn-privacy *{box-sizing:border-box}
+.zn-privacy main{max-width:800px;padding:26px 20px 72px;margin:auto}
+.zn-privacy header,.zn-privacy .pair{display:flex;gap:16px;justify-content:space-between}
+.zn-privacy h1{font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:-.04em;line-height:1.2;margin:36px 0 24px}
+.zn-privacy h2,.zn-privacy h3{font-size:1.17rem;letter-spacing:-.02em;margin:0 0 8px}
+.zn-privacy article h3:not(:first-child){margin-top:28px}
+.zn-privacy p{margin:6px 0 14px;color:#455570;overflow-wrap:anywhere}
+.zn-privacy a,.zn-privacy summary{color:#174d9e;font-weight:600;cursor:pointer}
+.zn-privacy article,.zn-privacy section,.zn-privacy .warn,.zn-privacy .success{padding:clamp(16px,4vw,30px);background:white;border:1px solid #d6deeb;border-radius:16px;margin:0 0 18px}
+.zn-privacy .warn{background:#fff5db;color:#714708;border-color:#ebd08a}
+.zn-privacy .success{background:#deffed;color:#105a34}
+.zn-privacy label{font-size:15px;display:block;flex:1;min-width:0;font-weight:600;margin:16px 0}
+.zn-privacy input:not([type=checkbox]),.zn-privacy textarea{display:block;font:inherit;font-weight:400;width:100%;background:#fcfdff;border:1px solid #98a8c0;border-radius:8px;padding:11px;margin-top:6px;color:inherit}
+.zn-privacy textarea{resize:vertical;min-height:92px}
+.zn-privacy .toggle{display:flex;gap:12px;align-items:center;cursor:pointer}
+.zn-privacy .toggle input{flex-shrink:0;width:19px;height:19px;margin:0;accent-color:#1756b2}
+.zn-privacy button{background:#174d9e;color:white;border:0;font:inherit;font-weight:600;border-radius:9px;cursor:pointer;min-height:44px;padding:10px 18px}
+.zn-privacy details{margin-bottom:22px}
+.zn-privacy select{display:block;width:100%;font:inherit;font-weight:400;border:1px solid #98a8c0;border-radius:8px;padding:11px;color:inherit;background:white;margin-top:6px}
+.zn-privacy .request{border-top:1px solid #d6deeb;padding-top:16px;margin-top:20px;overflow-wrap:anywhere}
+.zn-privacy .request p{font-size:14px;font-variant-numeric:tabular-nums}
+.zn-privacy :focus-visible{outline:3px solid #0f70db;outline-offset:3px}
+@media(max-width:640px){.zn-privacy .pair{display:block}.zn-privacy button{width:100%}.zn-privacy header{font-size:14px}}

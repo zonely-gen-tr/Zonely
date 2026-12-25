@@ -1,0 +1,7 @@
+<script data-zonely-spa-replay="1" data-zonely-source="DiscordHeaderStatus">
+(()=>{if(window.ZonelyDiscordHeader){window.ZonelyDiscordHeader.init();return;}const jobs=new Map();
+ function load(id,showcase){const key=showcase?id+":showcase":id;const cached=jobs.get(key);if(cached&&cached.time>Date.now()-60000)return cached.promise;const promise=fetch('/Files/Src/MVC/Http/Endpoints/discord-widget.php?guild='+encodeURIComponent(id)+(showcase?'&showcase=1':''),{credentials:'same-origin',headers:{Accept:'application/json'}}).then(async r=>{const d=await r.json();if(!r.ok||d.status!=='success')throw Error('unavailable');return Math.max(0,Number(d.guild?.online)||0);});jobs.set(key,{time:Date.now(),promise});return promise;}
+ function init(){document.querySelectorAll('[data-discord-id]').forEach(el=>{const id=(el.dataset.discordId||'').trim();if(!/^[0-9]{15,22}$/.test(id)||el.dataset.discordHeaderGuild===id)return;el.dataset.discordHeaderGuild=id;load(id,el.hasAttribute('data-discord-showcase')).then(count=>{if(!el.isConnected||el.dataset.discordId!==id)return;el.textContent=String(count);el.dataset.znxDiscordLoaded='1';}).catch(()=>{if(el.isConnected&&el.dataset.discordId===id)el.textContent=el.dataset.discordUnavailable??'0';});});}
+ window.ZonelyDiscordHeader={init};document.addEventListener('spa:loaded',init);document.addEventListener('zonely:spa:loaded',init);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>

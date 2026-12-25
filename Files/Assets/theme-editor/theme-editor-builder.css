@@ -1,0 +1,146 @@
+.te-template-sidebar {
+  max-height: 640px;
+  overflow-y: auto;
+}
+
+.te-template-group + .te-template-group {
+  margin-top: 1.25rem;
+}
+
+.te-template-group .card-header {
+  cursor: pointer;
+}
+
+.te-template-list .te-template-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  border: 0;
+  background: transparent;
+  transition: background-color 0.18s ease, color 0.18s ease;
+  text-align: left;
+}
+
+.te-template-item:hover {
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.te-template-item.active {
+  background: rgba(37, 99, 235, 0.18);
+  border-left: 3px solid #2563eb;
+  padding-left: calc(1rem - 3px);
+}
+
+.te-template-item span {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.te-template-item small {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.dark-mode .te-template-item span {
+  color: #e2e8f0;
+}
+
+.te-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.te-editor-shell {
+  position: relative;
+  min-height: 580px;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  border: 1px dashed rgba(148, 163, 184, 0.35);
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.92));
+}
+
+.te-editor-shell.loading::after {
+  content: attr(data-loading-text);
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.86);
+  backdrop-filter: blur(4px);
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+#teEditor {
+  width: 100%;
+  min-height: 580px;
+}
+
+.te-preview-frame {
+  width: 100%;
+  min-height: 420px;
+  border: 0;
+  background: #0f172a;
+  border-radius: 0 0 0.9rem 0.9rem;
+}
+
+.te-preview-placeholder {
+  padding: 48px;
+  text-align: center;
+  color: rgba(148, 163, 184, 0.85);
+  font-weight: 500;
+}
+
+.te-preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.te-status-text {
+  font-size: 0.85rem;
+  color: #475569;
+}
+
+.te-status-text strong {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.dark-mode .te-status-text {
+  color: #cbd5f5;
+}
+
+.loading .indicator-progress {
+  display: inline-flex !important;
+}
+
+.loading .indicator-label {
+  display: none !important;
+}
+
+.te-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.dark-mode .te-pill {
+  background: rgba(96, 165, 250, 0.18);
+  color: #93c5fd;
+}

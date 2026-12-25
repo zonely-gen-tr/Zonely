@@ -1,0 +1,191 @@
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) {
+    --tr-card: var(--sq-bg-soft, var(--bs-card-bg, #fff));
+    --tr-input: var(--sq-input-bg, var(--bs-tertiary-bg, #f4f4f5));
+    --tr-text: var(--sq-text-main, var(--bs-body-color, #18181b));
+    --tr-muted: var(--sq-text-muted, var(--bs-secondary-color, #71717a));
+    --tr-border: var(--sq-border, var(--bs-border-color, #e4e4e7));
+    --tr-accent: var(--sq-primary, #a3a3a3);
+    --tr-contrast: var(--sq-primary-contrast, #111827);
+    color: var(--tr-text);
+    max-width: 1600px;
+    margin: 0 auto;
+}
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) [hidden] { display: none !important; }
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) a,:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) a:hover,:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) a:focus,:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) a:visited,:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) a strong { text-decoration: none !important; }
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) :is(h1,h2,h3,strong,dt,dd) { color: var(--tr-text); }
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) :is(h1,h2,h3) { -webkit-text-fill-color: currentColor; background: none; }
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) :is(.card,.ztr-hero,.ztr-brand-mark,.ztr-product) {
+    background: var(--tr-card) !important;
+    background-image: none !important;
+    color: var(--tr-text);
+    border-color: var(--tr-border) !important;
+    box-shadow: none !important;
+}
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) .btn { background-image: none !important; box-shadow: none !important; }
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) .btn-primary {
+    background: var(--tr-accent) !important;
+    border-color: var(--tr-accent) !important;
+    color: var(--tr-contrast) !important;
+}
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) .btn-primary:hover { background: var(--sq-primary-hover, var(--tr-accent)) !important; }
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) :is(.btn-light,.btn-light-primary) {
+    background: var(--tr-input) !important;
+    border-color: var(--tr-border) !important;
+    color: var(--tr-text) !important;
+}
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) :is(.btn-light,.btn-light-primary):hover { border-color: var(--tr-accent) !important; }
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) :is(.form-control,.form-select) {
+    color: var(--tr-text) !important;
+    background: var(--tr-input) !important;
+    border-color: var(--tr-border) !important;
+}
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) input::placeholder { color: var(--tr-muted) !important; opacity: 1; }
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) :is(button,a,input):focus-visible { outline: 2px solid var(--tr-accent); outline-offset: 3px; }
+.ztr-header,.ztr-brand,.ztr-actions,.ztr-section-heading,.ztr-product-top,.ztr-service-toolbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.ztr-header { margin-bottom: 25px; }
+.ztr-brand,.ztr-actions { justify-content: flex-start; }
+.ztr-actions { flex-wrap: wrap; }
+.ztr-brand-mark {
+    display: grid; place-items: center; width: 56px; height: 56px;
+    border: 1px solid var(--tr-border); border-radius: 14px; flex: none;
+}
+.ztr-brand img { object-fit: contain; }
+.ztr-brand h1 { font-size: 23px; letter-spacing: -.5px; margin: 0; font-weight: 750; }
+.ztr-status { font-size: 12px; display: inline-flex; gap: 8px; align-items: center; white-space: nowrap; color: var(--tr-muted); }
+.ztr-status>span { width: 7px; height: 7px; border-radius: 50%; background: var(--tr-muted); }
+.ztr-status.is-connected { color: var(--tr-text); }
+.ztr-status.is-connected>span { background: var(--tr-accent); }
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) .ztr-tabs { display: flex; flex-wrap: wrap; gap: 8px; border: 0; margin-bottom: 24px !important; }
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) .ztr-tabs .nav-link {
+    border: 1px solid transparent !important; border-radius: 8px; background: transparent !important;
+    color: var(--tr-muted) !important; padding: 11px 18px; font: inherit; font-weight: 650; cursor: pointer;
+}
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) .ztr-tabs .nav-link:hover { color: var(--tr-text) !important; background: var(--tr-input) !important; }
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) .ztr-tabs .nav-link.active {
+    background: var(--tr-accent) !important; border-color: var(--tr-accent) !important;
+    color: var(--tr-contrast) !important;
+}
+.ztr-tabs button span { font-size: 11px; background: var(--tr-input); color: var(--tr-text); padding: 2px 7px; border-radius: 6px; margin-left: 5px; }
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) .ztr-tabs .nav-link.active span { background: transparent; color: inherit; }
+.ztr-demo-badge { padding: 4px 8px; border: 1px solid var(--tr-border); border-radius: 6px; color: var(--tr-muted); font-size: 11px; }
+.ztr-hero {
+    border: 1px solid var(--tr-border); border-radius: 14px;
+    display: grid; grid-template-columns: 1.6fr 1fr; overflow: hidden; margin-bottom: 28px;
+}
+.ztr-hero-copy { padding: 34px; }
+.ztr-hero h2 { font-size: clamp(25px,2.7vw,34px); line-height: 1.3; letter-spacing: -.8px; margin: 0 0 13px; font-weight: 750; }
+.ztr-hero p { color: var(--tr-muted); font-size: 14px; line-height: 1.8; margin: 0 0 23px; }
+.ztr-hero-visual { display: flex; align-items: center; justify-content: center; padding: 25px; }
+.ztr-server-stack { width: 175px; }
+.ztr-server-stack>div { height: 43px; border: 1px solid var(--tr-border); border-radius: 8px; margin: 9px 0; padding: 0 16px; display: flex; align-items: center; gap: 6px; background: var(--tr-input); }
+.ztr-server-stack span { width: 4px; height: 4px; background: var(--tr-accent); border-radius: 50%; }
+.ztr-server-stack b { width: 52px; height: 4px; border-radius: 4px; background: var(--tr-muted); margin-left: auto; }
+.ztr-section-heading { margin: 0 0 18px; }
+.ztr-section-heading h2,.ztr-service-toolbar h2 { font-size: 17px; font-weight: 700; margin: 0; }
+.ztr-section-heading>a { font-size: 12px; white-space: nowrap; color: var(--tr-muted); }
+.ztr-section-heading>a:hover { color: var(--tr-text); }
+.ztr-catalog { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+.ztr-product { display: flex; flex-direction: column; padding: 24px; border: 1px solid var(--tr-border); border-radius: 12px; min-width: 0; }
+.ztr-product-top { gap: 8px; margin-bottom: 21px; }
+.ztr-product-icon { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--tr-input); color: var(--tr-text); flex: none; }
+.ztr-product-icon svg { width: 20px; height: 20px; }
+.ztr-product-tag { font-size: 10px; color: var(--tr-muted); text-align: right; }
+.ztr-product h3 { font-size: 17px; letter-spacing: -.2px; font-weight: 700; margin: 0 0 11px; }
+.ztr-product p { font-size: 13px; line-height: 1.8; color: var(--tr-muted); margin: 0 0 24px; }
+.ztr-product .btn { font-size: 12px; display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: auto; }
+.ztr-empty { display: flex; align-items: center; text-align: center; padding: 55px 24px; border: 1px solid var(--tr-border); border-radius: 14px; }
+.ztr-empty-icon { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 18px; background: var(--tr-input); margin-bottom: 22px; }
+.ztr-empty h2 { font-size: 21px; }
+.ztr-empty p { max-width: 420px; color: var(--tr-muted); line-height: 1.8; margin: 8px 0 24px; }
+.ztr-services { padding: 24px; border: 1px solid var(--tr-border); border-radius: 14px; }
+.ztr-service-toolbar { flex-wrap: wrap; margin-bottom: 25px; }
+.ztr-service-toolbar p { margin: 6px 0 0; font-size: 12px; color: var(--tr-muted); }
+.ztr-service-toolbar input { width: 200px; }
+.ztr-services table { font-size: 13px; min-width: 750px; color: var(--tr-text); }
+.ztr-services th { font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--tr-muted); white-space: nowrap; }
+.ztr-services td { padding-top: 18px; padding-bottom: 18px; color: var(--tr-text); }
+.ztr-service-name { font-weight: 700; color: var(--tr-text); }
+.ztr-service-product { display: block; color: var(--tr-muted); font-size: 11px; margin-top: 4px; }
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) .badge-light-success { background: var(--tr-input) !important; color: var(--tr-text) !important; }
+.ztr-table-note { font-size: 11px; color: var(--tr-muted); line-height: 1.8; margin: 18px 0 0; }
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) .drawer { color: var(--tr-text); background: var(--tr-card) !important; }
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) .drawer .card { height: 100%; min-height: 0; }
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) .drawer .card-header { flex: none; background: var(--tr-card); }
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) .drawer .card-body { min-height: 0; }
+.ztr-drawer-body { overflow-y: auto; overscroll-behavior: contain; }
+.ztr-steps { counter-reset: tr-step; list-style: none; padding: 0; margin: 0 0 25px; }
+.ztr-steps li { position: relative; padding-left: 39px; margin-bottom: 22px; }
+.ztr-steps li:before { counter-increment: tr-step; content: counter(tr-step); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; background: var(--tr-input); color: var(--tr-text); font-size: 12px; font-weight: 700; }
+.ztr-steps strong { font-size: 13px; }
+.ztr-steps p { font-size: 12px; line-height: 1.8; color: var(--tr-muted); margin: 6px 0 0; }
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) code { background: var(--tr-input); color: var(--tr-text); padding: 2px 5px; border-radius: 4px; }
+.ztr-ip-help { font-size: 12px; margin-top: 10px; }
+.ztr-ip-help summary { color: var(--tr-muted); cursor: pointer; }
+.ztr-ip-help code { display: inline-block; margin-top: 10px; }
+.ztr-key-help { font-size: 11px; line-height: 1.8; color: var(--tr-muted); margin: 10px 0 18px; }
+.ztr-webhook-connection { border-top: 1px solid var(--tr-border); margin-top: 24px; padding-top: 24px; }
+.ztr-webhook-connection>div { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+.ztr-webhook-connection p { margin: 12px 0 0; color: var(--tr-muted); font-size: 12px; }
+#drawer_treas_connect[data-treas-demo="1"] .ztr-saved-connection { border: 0; margin: 0; padding: 0; }
+#drawer_treas_connect[data-treas-demo="1"] .ztr-saved-connection small { display: none; }
+.ztr-saved-connection { border-top: 1px solid var(--tr-border); padding-top: 24px; margin-top: 24px; }
+.ztr-saved-connection p { color: var(--tr-muted); margin: 9px 0 16px; }
+.ztr-saved-connection small { display: block; color: var(--tr-muted); font-size: 11px; margin-top: 12px; }
+.ztr-notice { padding: 14px 18px; border: 1px solid var(--tr-border); border-left: 3px solid #e46b78; border-radius: 8px; margin-bottom: 20px; font-size: 13px; line-height: 1.7; background: var(--tr-input); color: var(--tr-text); overflow-wrap: anywhere; }
+.ztr-notice.is-success { border-left-color: var(--tr-accent); }
+.ztr-detail-list { margin: 0; }
+.ztr-detail-list>div { padding: 17px 0; border-bottom: 1px solid var(--tr-border); }
+:is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) .ztr-detail-list dt { font-size: 11px; color: var(--tr-muted); font-weight: 500; margin-bottom: 7px; }
+.ztr-detail-list dd { margin: 0; overflow-wrap: anywhere; font-size: 14px; }
+.ztr-server-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:24px; }
+.ztr-server-heading h3 { margin:0; font-size:19px; overflow-wrap:anywhere; }
+.ztr-power-state { padding:6px 10px; border:1px solid var(--tr-border); border-radius:7px; color:var(--tr-muted); font-size:12px; }
+.ztr-power-state[data-state="POWERED_ON"] { background:var(--tr-input); color:var(--tr-text); border-color:var(--tr-accent); }
+.ztr-power-actions { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:24px; }
+.ztr-server-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-bottom:24px; }
+.ztr-server-metrics>div { padding:18px; border:1px solid var(--tr-border); border-radius:10px; background:var(--tr-input); }
+.ztr-server-metrics span { display:block; color:var(--tr-muted); font-size:11px; margin-bottom:9px; }
+.ztr-server-metrics strong { font-size:19px; font-weight:700; }
+.ztr-server-info { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px; }
+.ztr-setting-form { padding:0 0 24px; margin-bottom:24px; border-bottom:1px solid var(--tr-border); }
+.ztr-setting-form:last-child { margin-bottom:0; border:0; }
+.ztr-setting-form>div { display:flex; align-items:center; gap:12px; }
+.ztr-setting-form input { min-width:0; flex:1; }
+.ztr-setting-form button { flex:none; }
+.ztr-operation { padding:15px; margin-bottom:20px; border:1px solid var(--tr-border); border-radius:8px; font-size:12px; color:var(--tr-text); }
+.ztr-loading { color:var(--tr-muted); font-size:13px; padding:18px 0; }
+@media(max-width:1100px) {
+    .ztr-product { padding: 20px; }
+}
+@media(max-width:767px) {
+    .ztr-header { align-items: flex-start; flex-direction: column; gap: 18px; }
+    .ztr-header>.ztr-actions { width: 100%; justify-content: space-between; }
+    .ztr-brand-mark { width: 48px; height: 48px; border-radius: 12px; }
+    .ztr-brand h1 { font-size: 21px; }
+    .ztr-hero { grid-template-columns: 1fr; }
+    .ztr-hero-copy { padding: 25px; }
+    .ztr-hero-visual { display: none; }
+    .ztr-hero h2 { font-size: 27px; }
+    .ztr-hero p { font-size: 13px; }
+    .ztr-section-heading { gap: 10px; }
+    .ztr-section-heading h2 { font-size: 16px; }
+    .ztr-catalog { grid-template-columns: 1fr; gap: 12px; }
+    .ztr-product-top { margin-bottom: 16px; }
+    .ztr-product p { margin-bottom: 19px; }
+    :is(#zonelyTreasApp,#drawer_treas_connect,#drawer_treas_detail) .ztr-tabs { gap: 6px; }
+    .ztr-services { padding: 18px; }
+    .ztr-service-toolbar>.ztr-actions,.ztr-service-toolbar input { width: 100%; }
+    .ztr-empty { padding: 40px 20px; }
+    .ztr-server-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .ztr-server-info { grid-template-columns:1fr; }
+    .ztr-setting-form>div { flex-wrap:wrap; }
+    .ztr-setting-form input { flex-basis:100%; }
+}
+
+/* Native drawer portals inherit the same theme tokens as the page. */
+#drawer_treas_connect,#drawer_treas_detail{background:var(--tr-card)!important;color:var(--tr-text)}
+#drawer_treas_connect>.card,#drawer_treas_detail>.card{height:100%;min-height:0;display:flex;flex-direction:column}
+#drawer_treas_connect .ztr-drawer-body,#drawer_treas_detail .ztr-drawer-body{flex:1;min-height:0;overflow-y:auto}
+.ztr-connection-states{display:flex;align-items:center;flex-wrap:wrap;gap:18px;padding-bottom:22px;margin-bottom:24px;border-bottom:1px solid var(--tr-border)}

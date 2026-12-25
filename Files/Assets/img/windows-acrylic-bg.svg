@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="softA" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="72"/>
+    </filter>
+    <filter id="softB" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="42"/>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="#0a1425" fill-opacity="0.42"/>
+  <path d="M-120 236C208 66 492 54 716 182c176 101 261 266 482 296 226 31 383-92 842-254v466c-396 71-626 170-896 137-295-36-390-205-650-226C260 582 72 680-120 786Z" fill="#3f6fb4" fill-opacity="0.45" filter="url(#softA)"/>
+  <path d="M1310-120c138 138 174 324 89 472-98 171-318 210-425 375-77 119-83 258-52 473h612c-9-225 13-392 116-516 105-127 280-197 390-337V-120Z" fill="#7a69c7" fill-opacity="0.42" filter="url(#softA)"/>
+  <path d="M525 1034c104-222 236-355 412-399 181-45 326 49 493-20 129-53 219-176 330-365" fill="none" stroke="#9cc3e8" stroke-opacity="0.22" stroke-width="154" stroke-linecap="round" filter="url(#softB)"/>
+  <path d="M82 971c198-107 367-123 505-45 116 65 167 165 290 208" fill="none" stroke="#5d88c8" stroke-opacity="0.18" stroke-width="118" stroke-linecap="round" filter="url(#softB)"/>
+</svg>

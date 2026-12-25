@@ -1,0 +1,3 @@
+<?php
+
+$lastTalked = $db->lastInsertId();

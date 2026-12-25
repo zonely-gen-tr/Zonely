@@ -1,0 +1,115 @@
+.content {
+    padding: 0 !important;
+  }
+
+  #zonely_info,
+  #mainheader2,
+  #mainheader,
+  #zonely_header,
+  #productInfo,
+  .dmca,
+  #footer,
+  #pre-menu,
+  #support-btn,
+  #supportsAddForm,
+  #themeForm,
+  #breadcrumbsLoad,
+  .engage-toolbar {
+    display: none !important;
+  }
+
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+.card-game-button {
+    width: 140px;
+    height: 260px;
+    border: 2px solid transparent;
+    position: relative;
+  }
+
+  .card-game-bg {
+    width: 100%;
+    height: 100%;
+    background-size: 140%;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    transition: background-position .8s ease, box-shadow .3s ease, border .3s ease, transform .15s ease;
+    border-radius: .65rem;
+    overflow: hidden;
+  }
+
+  .card-game-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .35);
+    transition: background .3s ease;
+    z-index: 1;
+  }
+
+  .card-game-button:hover .card-game-overlay {
+    background: rgba(0, 0, 0, .5);
+  }
+
+  .game-title {
+    z-index: 2;
+    color: #fff;
+    font-weight: 700;
+    text-shadow: 0 0 8px rgba(0, 0, 0, .7);
+    text-transform: uppercase;
+    font-size: 1.4rem;
+    text-align: center;
+    padding: 0 .5rem;
+    pointer-events: none;
+  }
+
+  .btn-check:checked+.card-game-bg {
+    background-position: center top;
+    border: 2px solid #000;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .25);
+  }
+
+  .selected-badge {
+    position: absolute;
+    right: .5rem;
+    top: .5rem;
+    z-index: 3;
+    background: rgba(0, 0, 0, .65);
+    border-radius: 999px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transition: opacity .2s ease;
+  }
+
+  .selected-badge svg {
+    width: 18px;
+    height: 18px;
+    color: #fff;
+  }
+
+  .btn-check:checked+.card-game-bg .selected-badge {
+    opacity: 1;
+  }
+
+  @media(max-width:576px) {
+    .card-game-button {
+      width: 90px;
+      height: 140px;
+    }
+
+    .game-title {
+      font-size: .9rem;
+    }
+  }

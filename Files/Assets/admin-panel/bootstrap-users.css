@@ -1,0 +1,61 @@
+/* ==========================================================================
+   USER MANAGEMENT FORM
+   Use a two-column drawer form on wider screens and give each field room
+   to collapse on narrow displays.
+   ========================================================================== */
+html body .drawer.ze-user-manage-drawer .ze-user-form-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-content: start !important;
+    gap: 15px !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 22px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+}
+html body .drawer.ze-user-manage-drawer .ze-user-form-grid > .form-group.row {
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-content: start !important;
+    gap: 7px !important;
+    margin: 0 !important;
+    padding: 15px !important;
+    border: 1px solid var(--ze-drawer-border) !important;
+    border-radius: 13px !important;
+    background: color-mix(in srgb, var(--ze-drawer-soft) 72%, transparent) !important;
+}
+html body .drawer.ze-user-manage-drawer .ze-user-form-grid > .form-group.row > .col-form-label { padding: 0 !important; }
+
+html body .drawer.ze-user-manage-drawer .ze-user-form-grid > .form-group.row {
+    display: grid;
+    grid-template-columns: minmax(110px, 1fr) minmax(0, 2fr) !important;
+    align-items: center;
+    overflow: hidden;
+}
+
+html body .drawer.ze-user-manage-drawer .ze-user-form-grid .form-group.row > [class*="col-"] {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+}
+
+html body .drawer.ze-user-manage-drawer [data-admin-editor-surface],
+html body .drawer.ze-user-manage-drawer[data-admin-editor-surface] .ze-user-form-grid {
+    overflow: visible !important;
+}
+
+@media (max-width: 767.98px) {
+    html body .drawer.ze-user-manage-drawer .ze-user-form-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        padding: 15px !important;
+    }
+
+    html body .drawer.ze-user-manage-drawer .ze-user-form-grid > .form-group.row {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
+html body .drawer.ze-user-manage-drawer .card-header .card-title :is(a:not([href]),h2) {
+    font-size: 17px !important;
+}

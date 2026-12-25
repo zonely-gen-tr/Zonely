@@ -1,0 +1,800 @@
+/*@@ZONELY_ASSET:Icons/account_linking_required_to_earn_gold.php@@*/
+<i data-feather="link-2" style="width:24px;height:24px" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*//*@@ZONELY_ASSET:Icons/appeal_object_edit.php@@*/
+<i data-feather="search" style="width:24px;height:24px" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/appeal_object_icon.php@@*/
+<i data-feather="search" style="width:24px;height:24px" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/auction_servers_edit.php@@*/
+<i data-feather="edit-3" style="width:16px;height:16px" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/auction_servers_update_close_x.php@@*/
+<i data-feather="x" style="width:24px;height:24px" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/bar_chart_line_fill.php@@*/
+<i data-feather="bar-chart-2" style="width:16px;height:16px;color:var(--bs-black)" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/chat_square_text_fill.php@@*/
+<i data-feather="message-square" style="width:14px;height:14px" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/check_lg.php@@*/
+<i data-feather="check" style="width:16px;height:16px;color:var(--bs-white)" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/circle_fill.php@@*/
+<i data-feather="circle" style="width:10px;height:10px;color:var(--bs-black);fill:currentColor" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/circle_fill_alternate.php@@*/
+<i data-feather="circle" style="width:6px;height:6px;color:#757575;fill:currentColor" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/close.php@@*/
+<i data-feather="message-circle" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/close_alternate.php@@*/
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 60 30"
+    width="20"
+    height="20"
+>
+    <clipPath
+        id="s"
+    >
+        <path
+            d="M0,0 v30 h60 v-30 z"
+        />
+    </clipPath>
+    <clipPath
+        id="t"
+    >
+        <path
+            d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"
+        />
+    </clipPath>
+    <g
+        clip-path="url(#s)"
+    >
+        <path
+            d="M0,0 v30 h60 v-30 z"
+            fill="#012169"
+        />
+        <path
+            d="M0,0 L60,30 M60,0 L0,30"
+            stroke="#fff"
+            stroke-width="6"
+        />
+        <path
+            d="M0,0 L60,30 M60,0 L0,30"
+            clip-path="url(#t)"
+            stroke="#C8102E"
+            stroke-width="4"
+        />
+        <path
+            d="M30,0 v30 M0,15 h60"
+            stroke="#fff"
+            stroke-width="10"
+        />
+        <path
+            d="M30,0 v30 M0,15 h60"
+            stroke="#C8102E"
+            stroke-width="6"
+        />
+    </g>
+</svg>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/close_chat.php@@*/
+<i data-feather="x" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/close_x.php@@*/
+<i data-feather="x" style="width:24px;height:24px" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/cloud_arrow_down_fill.php@@*/
+<i data-feather="download-cloud" style="width:16px;height:16px;color:var(--bs-black)" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/copy.php@@*/
+<i data-feather="copy" style="width:24px;height:24px" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/crate.php@@*/
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 320 180"
+    shape-rendering="crispEdges"
+>
+    <rect
+        width="320"
+        height="180"
+        fill="#00000000"
+    />
+    <rect
+        x="26"
+        y="34"
+        width="268"
+        height="18"
+        fill="${woodLight}"
+    />
+    <rect
+        x="22"
+        y="52"
+        width="276"
+        height="34"
+        fill="${wood}"
+    />
+    <rect
+        x="18"
+        y="80"
+        width="284"
+        height="76"
+        fill="${wood}"
+    />
+    <rect
+        x="18"
+        y="152"
+        width="284"
+        height="12"
+        fill="${woodDark}"
+    />
+    <rect
+        x="18"
+        y="80"
+        width="12"
+        height="84"
+        fill="${woodDark}"
+    />
+    <rect
+        x="290"
+        y="80"
+        width="12"
+        height="84"
+        fill="${woodDark}"
+    />
+    <rect
+        x="34"
+        y="64"
+        width="252"
+        height="10"
+        fill="${woodLight}"
+    />
+    <rect
+        x="42"
+        y="98"
+        width="236"
+        height="12"
+        fill="${woodLight}"
+    />
+    <rect
+        x="42"
+        y="120"
+        width="236"
+        height="8"
+        fill="${woodDark}"
+    />
+    <rect
+        x="60"
+        y="48"
+        width="24"
+        height="112"
+        fill="${accentDark}"
+    />
+    <rect
+        x="236"
+        y="48"
+        width="24"
+        height="112"
+        fill="${accentDark}"
+    />
+    <rect
+        x="64"
+        y="52"
+        width="16"
+        height="104"
+        fill="${accent}"
+    />
+    <rect
+        x="240"
+        y="52"
+        width="16"
+        height="104"
+        fill="${accent}"
+    />
+    <rect
+        x="64"
+        y="52"
+        width="16"
+        height="12"
+        fill="${accentLight}"
+    />
+    <rect
+        x="240"
+        y="52"
+        width="16"
+        height="12"
+        fill="${accentLight}"
+    />
+    <rect
+        x="138"
+        y="74"
+        width="44"
+        height="52"
+        fill="${accentDark}"
+    />
+    <rect
+        x="144"
+        y="78"
+        width="32"
+        height="42"
+        fill="${accent}"
+    />
+    <rect
+        x="150"
+        y="84"
+        width="20"
+        height="10"
+        fill="${accentLight}"
+    />
+    <rect
+        x="154"
+        y="96"
+        width="12"
+        height="18"
+        fill="${woodDark}"
+    />
+    <rect
+        x="30"
+        y="46"
+        width="260"
+        height="4"
+        fill="${line}"
+    />
+    <rect
+        x="26"
+        y="34"
+        width="268"
+        height="4"
+        fill="${line}"
+    />
+    <rect
+        x="22"
+        y="52"
+        width="276"
+        height="4"
+        fill="${line}"
+    />
+    <rect
+        x="18"
+        y="80"
+        width="284"
+        height="4"
+        fill="${line}"
+    />
+    <rect
+        x="18"
+        y="160"
+        width="284"
+        height="4"
+        fill="${line}"
+    />
+    <rect
+        x="18"
+        y="80"
+        width="4"
+        height="84"
+        fill="${line}"
+    />
+    <rect
+        x="298"
+        y="80"
+        width="4"
+        height="84"
+        fill="${line}"
+    />
+</svg>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/discord.php@@*/
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 640 512"
+>
+    <path
+        fill="#fff"
+        d="M524.531,69.836a1.5,1.5,0,0,0-.764-.7A485.065,485.065,0,0,0,404.081,32.03a1.816,1.816,0,0,0-1.923.91,337.461,337.461,0,0,0-14.9,30.6,447.848,447.848,0,0,0-134.426,0,309.541,309.541,0,0,0-15.135-30.6,1.89,1.89,0,0,0-1.924-.91A483.689,483.689,0,0,0,116.085,69.137a1.712,1.712,0,0,0-.788.676C39.068,183.651,18.186,294.69,28.43,404.354a2.016,2.016,0,0,0,.765,1.375A487.666,487.666,0,0,0,176.02,479.918a1.9,1.9,0,0,0,2.063-.676A348.2,348.2,0,0,0,208.12,430.4a1.86,1.86,0,0,0-1.019-2.588,321.173,321.173,0,0,1-45.868-21.853,1.885,1.885,0,0,1-.185-3.126c3.082-2.309,6.166-4.711,9.109-7.137a1.819,1.819,0,0,1,1.9-.256c96.229,43.917,200.41,43.917,295.5,0a1.812,1.812,0,0,1,1.924.233c2.944,2.426,6.027,4.851,9.132,7.16a1.884,1.884,0,0,1-.162,3.126,301.407,301.407,0,0,1-45.89,21.83,1.875,1.875,0,0,0-1,2.611,391.055,391.055,0,0,0,30.014,48.815,1.864,1.864,0,0,0,2.063.7A486.048,486.048,0,0,0,610.7,405.729a1.882,1.882,0,0,0,.765-1.352C623.729,277.594,590.933,167.465,524.531,69.836ZM222.491,337.58c-28.972,0-52.844-26.587-52.844-59.239S193.056,219.1,222.491,219.1c29.665,0,53.306,26.82,52.843,59.239C275.334,310.993,251.924,337.58,222.491,337.58Zm195.38,0c-28.971,0-52.843-26.587-52.843-59.239S388.437,219.1,417.871,219.1c29.667,0,53.307,26.82,52.844,59.239C470.715,310.993,447.538,337.58,417.871,337.58Z" />
+</svg>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/discord_account_must_be_linked.php@@*/
+<i data-feather="bell" style="width:24px;height:24px" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/droplet_fill.php@@*/
+<i data-feather="droplet" style="width:16px;height:16px;color:var(--bs-danger);fill:currentColor" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/earn_gold_every_30_seconds.php@@*/
+<i data-feather="clock" style="width:26px;height:26px" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/edit.php@@*/
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 320 180"
+    shape-rendering="crispEdges"
+>
+    <rect
+        width="320"
+        height="180"
+        fill="#00000000"
+    />
+    <rect
+        x="72"
+        y="24"
+        width="176"
+        height="46"
+        rx="18"
+        fill="#ffd86e"
+    />
+    <rect
+        x="50"
+        y="58"
+        width="220"
+        height="92"
+        rx="18"
+        fill="#c9851d"
+    />
+    <rect
+        x="66"
+        y="72"
+        width="188"
+        height="16"
+        fill="#9b6116"
+    />
+    <rect
+        x="66"
+        y="100"
+        width="188"
+        height="16"
+        fill="#9b6116"
+    />
+    <rect
+        x="90"
+        y="34"
+        width="20"
+        height="106"
+        rx="10"
+        fill="#f3c154"
+    />
+    <rect
+        x="210"
+        y="34"
+        width="20"
+        height="106"
+        rx="10"
+        fill="#f3c154"
+    />
+    <rect
+        x="148"
+        y="30"
+        width="24"
+        height="114"
+        rx="12"
+        fill="#f3c154"
+    />
+    <rect
+        x="141"
+        y="82"
+        width="38"
+        height="38"
+        rx="10"
+        fill="#111827"
+    />
+    <path
+        d="M150 82v-14a10 10 0 0 1 20 0v14"
+        stroke="#111827"
+        stroke-width="8"
+        fill="none"
+        stroke-linecap="round"
+    />
+    <circle
+        cx="92"
+        cy="44"
+        r="8"
+        fill="#ffffff"
+    />
+    <circle
+        cx="228"
+        cy="52"
+        r="10"
+        fill="#fff2b5"
+    />
+    <circle
+        cx="252"
+        cy="38"
+        r="6"
+        fill="#ffffff"
+    />
+</svg>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/eye_fill.php@@*/
+<i data-feather="eye" class="d-none" style="width:16px;height:16px" data-icon-visible aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/eye_slash_fill.php@@*/
+<i data-feather="eye-off" style="width:16px;height:16px" data-icon-hidden aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/global_close_alternate.php@@*/
+<i data-feather="x" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/go_to_latest_message.php@@*/
+<i data-feather="chevron-down" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/goldbanks_circle_fill.php@@*/
+<i data-feather="circle" style="width:6px;height:6px;color:var(--bs-primary);fill:currentColor" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/image.php@@*/
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 200 150"
+>
+    <defs>
+        <linearGradient
+            id="woodGrad"
+            x1="0%"
+            y1="0%"
+            x2="0%"
+            y2="100%"
+        >
+            <stop
+                offset="0%"
+                style="stop-color:#8B5A2B;stop-opacity:1"
+            />
+            <stop
+                offset="100%"
+                style="stop-color:#4a2f13;stop-opacity:1"
+            />
+        </linearGradient>
+        <linearGradient
+            id="goldGrad"
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="100%"
+        >
+            <stop
+                offset="0%"
+                style="stop-color:#FFD700;stop-opacity:1"
+            />
+            <stop
+                offset="50%"
+                style="stop-color:#DAA520;stop-opacity:1"
+            />
+            <stop
+                offset="100%"
+                style="stop-color:#B8860B;stop-opacity:1"
+            />
+        </linearGradient>
+    </defs>
+    <ellipse
+        cx="100"
+        cy="140"
+        rx="80"
+        ry="10"
+        fill="rgba(0,0,0,0.4)"
+    />
+    <rect
+        x="20"
+        y="60"
+        width="160"
+        height="70"
+        rx="3"
+        fill="url(#woodGrad)"
+        stroke="#2b1a0a"
+        stroke-width="2"
+    />
+    <rect
+        x="40"
+        y="60"
+        width="15"
+        height="70"
+        fill="url(#goldGrad)"
+        stroke="#2b1a0a"
+        stroke-width="1"
+    />
+    <rect
+        x="145"
+        y="60"
+        width="15"
+        height="70"
+        fill="url(#goldGrad)"
+        stroke="#2b1a0a"
+        stroke-width="1"
+    />
+    <rect
+        x="20"
+        y="115"
+        width="160"
+        height="15"
+        fill="url(#goldGrad)"
+        stroke="#2b1a0a"
+        stroke-width="1"
+    />
+    <path
+        d="M 20 60 C 20 10, 180 10, 180 60 Z"
+        fill="url(#woodGrad)"
+        stroke="#2b1a0a"
+        stroke-width="2"
+    />
+    <path
+        d="M 40 60 C 40 25, 55 25, 55 60 Z"
+        fill="url(#goldGrad)"
+        stroke="#2b1a0a"
+        stroke-width="1"
+    />
+    <path
+        d="M 145 60 C 145 25, 160 25, 160 60 Z"
+        fill="url(#goldGrad)"
+        stroke="#2b1a0a"
+        stroke-width="1"
+    />
+    <rect
+        x="90"
+        y="50"
+        width="20"
+        height="25"
+        rx="2"
+        fill="url(#goldGrad)"
+        stroke="#2b1a0a"
+        stroke-width="2"
+    />
+    <circle
+        cx="100"
+        cy="65"
+        r="3"
+        fill="#111"
+    />
+</svg>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/livesupports_edit.php@@*/
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9.4 9.4 0 0 1-4-.9L3 21l1.9-5.5a9.4 9.4 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3h.5a8.5 8.5 0 0 1 8 8z"/><path d="M8 10h8M8 14h5"/></svg>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/minecraft.php@@*/
+<i data-feather="check" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/zonely_auth_form_wave.php@@*/
+<svg
+    class="zonely-auth-form-wave"
+    viewBox="0 0 1440 160"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+>
+    <path
+        d="M0 80C120 20 240 140 360 80C480 20 600 140 720 80C840 20 960 140 1080 80C1200 20 1320 140 1440 80L1440 160L0 160Z" />
+</svg>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/other_step.php@@*/
+<i data-feather="arrow-right" style="width:20px;height:20px" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/pc_display.php@@*/
+<i data-feather="monitor" style="width:16px;height:16px" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/permanent_alternate.php@@*/
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="20"
+    height="20"
+    viewBox="0 -30000 90000 60000"
+>
+    <path
+        fill="#e30a17"
+        d="m0-30000h90000v60000H0z"
+    />
+    <path
+        fill="#fff"
+        d="m41750 0 13568-4408-8386 11541V-7133l8386 11541zm925 8021a15000 15000 0 1 1 0-16042 12000 12000 0 1 0 0 16042z"
+    />
+</svg>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/product_view_unified_icon.php@@*/
+<i data-feather="box" style="width:42px;height:42px" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/scratch.php@@*/
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 320 180"
+    shape-rendering="crispEdges"
+>
+    <rect
+        width="320"
+        height="180"
+        rx="18"
+        fill=""
+    />
+    <rect
+        x="10"
+        y="10"
+        width="300"
+        height="160"
+        rx="16"
+        fill=""
+    />
+    <rect
+        x="24"
+        y="24"
+        width="272"
+        height="132"
+        rx="14"
+        fill=""
+    />
+    <rect
+        x="24"
+        y="24"
+        width="272"
+        height="26"
+        fill=""
+    />
+    <rect
+        x="36"
+        y="64"
+        width="248"
+        height="12"
+        fill=""
+    />
+    <rect
+        x="36"
+        y="84"
+        width="248"
+        height="12"
+        fill=""
+    />
+    <rect
+        x="36"
+        y="104"
+        width="248"
+        height="12"
+        fill=""
+    />
+    <rect
+        x="72"
+        y="130"
+        width="176"
+        height="14"
+        fill=""
+    />
+    <rect
+        x="80"
+        y="138"
+        width="160"
+        height="8"
+        fill=""
+    />
+    <rect
+        x="56"
+        y="38"
+        width="208"
+        height="4"
+        fill=""
+    />
+    <rect
+        x="148"
+        y="58"
+        width="24"
+        height="56"
+        fill=""
+    />
+    <rect
+        x="132"
+        y="74"
+        width="56"
+        height="24"
+        fill=""
+    />
+    <rect
+        x="152"
+        y="62"
+        width="16"
+        height="48"
+        fill=""
+    />
+    <rect
+        x="136"
+        y="78"
+        width="48"
+        height="16"
+        fill=""
+    />
+</svg>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/search.php@@*/
+<i data-feather="search" style="width:24px;height:24px" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/send_alternate.php@@*/
+<i data-feather="x" style="width:24px;height:24px" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/server_visual.php@@*/
+<i data-feather="plus" style="width:18px;height:18px;color:var(--text-black)" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/shop_eye_fill.php@@*/
+<i data-feather="eye" style="width:16px;height:16px;color:var(--bs-black)" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/shop_server_visual.php@@*/
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    class="position-absolute top-50 start-50 translate-middle"
+    width="88"
+    height="68"
+    viewBox="0 0 88 68"
+    fill="none"
+>
+    <g
+        opacity="0.9"
+        filter="url(#filter0_d)"
+    >
+        <rect
+            x="14"
+            y="14"
+            width="60"
+            height="39.1011"
+            rx="6"
+            fill="var(--bs-danger)"
+        />
+    </g>
+    <path
+        d="M50.8605 32.0655C51.9294 32.8654 51.9294 34.468 50.8605 35.2679L42.6984 41.3766C41.3797 42.3635 39.5 41.4225 39.5 39.7754V27.558C39.5 25.9108 41.3797 24.9698 42.6984 25.9568L50.8605 32.0655Z"
+        fill="white"
+    />
+    <defs>
+        <filter
+            id="filter0_d"
+            x="0"
+            y="0"
+            width="88"
+            height="67.1011"
+            filterUnits="userSpaceOnUse"
+            color-interpolation-filters="sRGB"
+        >
+            <feFlood
+                flood-opacity="0"
+                result="BackgroundImageFix"
+            />
+            <feColorMatrix
+                in="SourceAlpha"
+                type="matrix"
+                values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+            />
+            <feOffset />
+            <feGaussianBlur
+                stdDeviation="7"
+            />
+            <feColorMatrix
+                type="matrix"
+                values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"
+            />
+            <feBlend
+                mode="normal"
+                in2="BackgroundImageFix"
+                result="effect1_dropShadow"
+            />
+            <feBlend
+                mode="normal"
+                in="SourceGraphic"
+                in2="effect1_dropShadow"
+                result="shape"
+            />
+        </filter>
+    </defs>
+</svg>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/suggestions_eye_fill.php@@*/
+<i data-feather="eye" style="width:14px;height:14px" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/toggle_window_size.php@@*/
+<i data-feather="maximize-2" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/warning.php@@*/
+<i data-feather="alert-triangle" style="width:70px;height:70px" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/you_can_start_setup_now_click_the_button.php@@*/
+<i data-feather="arrow-left" style="width:20px;height:20px" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/your_vote.php@@*/
+<i data-feather="star" style="width:24px;height:24px;fill:currentColor" aria-hidden="true"></i>
+/*@@END_ZONELY_ASSET@@*/
+/*@@ZONELY_ASSET:Icons/ze_bracket_lines.php@@*/
+<svg
+    class="ze-bracket-lines"
+    id="zeBracketLines"
+>
+</svg>
+/*@@END_ZONELY_ASSET@@*/

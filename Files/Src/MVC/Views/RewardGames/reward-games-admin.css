@@ -1,0 +1,8 @@
+#rewardGamesAdmin .rg-table-search{width:240px;max-width:100%}
+#rewardGamesAdmin .rg-handle-column,#rewardGamesAdmin .rg-check-column{width:32px}
+#rewardGamesAdmin .rowReorderHandle{cursor:grab}
+#rewardGamesAdmin [data-rg-notice]:not(:empty){padding:12px;margin:12px 0;border:1px solid var(--sq-border,var(--bs-border-color,#dedee6));border-radius:8px}
+#drawer_choosetowin_add [hidden],#drawer_spintowin_add [hidden]{display:none!important}
+.rg-drawer-body{max-height:calc(100vh - 150px)}
+.rg-reward-fields-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:12px;align-items:end;padding:16px 0;border-bottom:1px solid var(--sq-border,var(--bs-border-color,#dedee6))}
+@media(max-width:700px){#rewardGamesAdmin .card-toolbar{width:100%}#rewardGamesAdmin .rg-table-search{width:100%}.rg-reward-fields-row{grid-template-columns:1fr 1fr}.rg-reward-fields-row>label:first-child{grid-column:1/-1}}

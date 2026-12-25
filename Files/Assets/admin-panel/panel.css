@@ -1,0 +1,16 @@
+body.sq-theme-shell .drawer.ze-drawer-replaced {
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+body.sq-theme-shell .drawer[aria-hidden="true"]:not(#zonely_aside):not(.ze-inline-manager-surface) {
+    pointer-events: none;
+}
+
+body.sq-theme-shell .drawer:not(#zonely_aside) :is(.card-header, .card-footer) {
+    flex-shrink: 0;
+}
+
+body.sq-theme-shell .drawer:not(#zonely_aside) .card-body {
+    min-block-size: 0;
+}

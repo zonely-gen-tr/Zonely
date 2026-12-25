@@ -1,0 +1,7 @@
+{
+    "require": {
+        "hcgcloud/pterodactyl-sdk": "^1.0",
+        "stichoza/google-translate-php": "^4.1",
+		"d3strukt0r/votifier-client": "^3.0"
+    }
+}

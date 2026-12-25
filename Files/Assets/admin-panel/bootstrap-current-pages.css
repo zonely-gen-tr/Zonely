@@ -1,0 +1,3406 @@
+/* ==========================================================================
+   ROUTE CONTENT AND SHARED CARD LAYOUT
+   Use [data-bootstrap-route-content] for shell-wide content styles and
+   [data-parent-path] when a change belongs to one admin route.
+   ========================================================================== */
+html[data-bootstrap-current-content] .za-content {
+    min-width: 0;
+}
+
+[data-bootstrap-route-content] .card-toolbar,
+[data-bootstrap-route-content] .card-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0;
+}
+
+[data-bootstrap-route-content] .table-responsive {
+    max-width: 100%;
+}
+
+[data-bootstrap-route-content] .svg-icon > svg,
+[data-bootstrap-route-content] .btn > svg {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+html[data-bootstrap-current-content] .drawer:not(.aside) {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    z-index: 1080;
+    inset-block: 0;
+    inset-inline-end: 0;
+    max-width: 100vw;
+    overflow: auto;
+    background: var(--za-bg);
+    visibility: hidden;
+    transform: translateX(100%);
+    transition: transform 150ms ease, visibility 150ms;
+}
+
+html[data-bootstrap-current-content] .drawer:not(.aside).drawer-on {
+    visibility: visible;
+    transform: none;
+}
+
+html[data-bootstrap-current-content] .drawer-overlay {
+    position: fixed;
+    z-index: 1070;
+    inset: 0;
+    background: rgb(0 0 0 / 55%);
+}
+
+html[data-bootstrap-current-content] .za-shell.drawer-open {
+    overflow: hidden;
+}
+
+html[data-bootstrap-current-content] .ze-admin-editor-page,
+html[data-bootstrap-current-content] [data-admin-expanded-page] {
+    width: 100%;
+    min-width: 0;
+}
+
+/* ==========================================================================
+   RICH TEXT EDITOR
+   Apply panel colors to the editor shell and toolbar. Keep content and
+   controls within the form layout.
+   ========================================================================== */
+.ze-admin-editor-page {
+    --editor-surface: color-mix(in srgb, var(--sq-bg-soft, var(--bs-tertiary-bg)) 94%, var(--sq-text-main, var(--bs-body-color)) 6%);
+    --editor-divider: color-mix(in srgb, var(--editor-surface) 88%, var(--sq-text-main, var(--bs-body-color)) 12%);
+    --editor-gutter: clamp(.875rem, 2vw, 1.5rem);
+    --editor-radius: 14px;
+    display: flow-root;
+    min-width: 0;
+    padding-block-end: var(--editor-gutter);
+}
+
+#zonely_content .ze-admin-editor-page > :is(form, [data-admin-ajax-form-host]),
+#zonely_content .ze-admin-editor-page > [data-admin-ajax-form-host] > form,
+html body #zonely_content .ze-admin-editor-page :is([data-admin-editor-surface], .ze-broadcast-editor, .ze-support-drawer, .zpm-product-popup) > .card {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+}
+
+html body #zonely_content .ze-admin-editor-page :is([data-admin-editor-surface], .ze-broadcast-editor, .ze-support-drawer, .zpm-product-popup) > .card {
+    height: auto !important;
+    max-height: none !important;
+    min-width: 0;
+    border-radius: var(--editor-radius) !important;
+    background: var(--editor-surface) !important;
+    overflow: visible !important;
+}
+
+html body #zonely_content .ze-admin-editor-page :is([data-admin-editor-surface], .ze-broadcast-editor, .ze-support-drawer, .zpm-product-popup) > .card > :is(.card-header, .card-footer) {
+    position: static !important;
+    inset: auto !important;
+    flex: none !important;
+    padding-inline: var(--editor-gutter) !important;
+}
+
+html body #zonely_content .ze-admin-editor-page :is([data-admin-editor-surface], .ze-broadcast-editor, .zpm-product-popup) > .card > .card-body {
+    height: auto !important;
+    max-height: none !important;
+    min-width: 0;
+    flex: none !important;
+    padding: var(--editor-gutter) !important;
+    overflow: visible !important;
+}
+
+html body #zonely_content .ze-admin-editor-page :is([data-admin-editor-surface], .ze-broadcast-editor, .ze-support-drawer, .zpm-product-popup) > .card > :is(.card-header, .card-body, .card-footer) {
+    background: var(--editor-surface) !important;
+}
+
+html body #zonely_content .ze-admin-editor-page :is([data-admin-editor-surface], .ze-broadcast-editor, .ze-support-drawer, .zpm-product-popup) > .card > .card-header {
+    border-bottom: 1px solid var(--editor-divider) !important;
+    border-radius: var(--editor-radius) var(--editor-radius) 0 0 !important;
+}
+
+html body #zonely_content .ze-admin-editor-page :is([data-admin-editor-surface], .ze-broadcast-editor, .ze-support-drawer, .zpm-product-popup) > .card > .card-footer {
+    border-top: 1px solid var(--editor-divider) !important;
+    border-radius: 0 0 var(--editor-radius) var(--editor-radius) !important;
+}
+
+.ze-editor-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.ze-editor-back {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.ze-editor-top:empty {
+    display: none;
+}
+
+.sq-content-breadcrumb-inner > .ze-editor-back {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px;
+    margin: 0 4px 0 0;
+    border-radius: 9px;
+}
+
+.ze-admin-editor-page .card-title a:not([href]) {
+    color: inherit !important;
+    text-decoration: none !important;
+    cursor: default;
+}
+
+#zonely_content[data-admin-ajax-editor-open] .ze-ajax-editor-page {
+    scroll-margin-top: var(--sq-header-height, 64px);
+    min-width: 0;
+}
+
+#zonely_content[data-admin-ajax-editor-open] > :not(.ze-ajax-editor-page) {
+    display: none !important;
+}
+
+html body #zonely_content .ze-ajax-editor-page .drawer[data-admin-editor-surface] {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    transform: none !important;
+    z-index: auto !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+}
+
+html body #zonely_content .ze-ajax-editor-page [data-admin-editor-surface] .card-body {
+    max-height: none !important;
+}
+
+html body #zonely_content .ze-ajax-editor-page [data-admin-editor-surface] :is(.card-header, .drawer-header)
+    :is([data-zonely-drawer-dismiss], [data-kt-drawer-dismiss], .btn-close, button[id$="_close"]):not(.modal *, .offcanvas *) {
+    display: none !important;
+}
+
+html[data-bootstrap-current-content] #zonely_content .ze-editor-back {
+    min-width: 40px;
+    min-height: 40px;
+    background: var(--za-well);
+    color: var(--za-text);
+}
+
+html[data-bootstrap-current-content] #zonely_content .ze-admin-editor-page .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end !important;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+html[data-bootstrap-current-content] #zonely_content .ze-admin-editor-page [data-admin-editor-surface] {
+    background: transparent !important;
+}
+
+[data-bootstrap-route-content] .btn-light-info {
+    background: var(--za-well);
+    color: var(--za-text);
+}
+
+[data-bootstrap-route-content] .btn-light-info:hover {
+    background: var(--za-soft);
+}
+
+html[data-bootstrap-current-content] .za-content {
+    --sq-bg-soft: var(--za-surface);
+    --sq-input-bg: var(--za-soft);
+    --sq-text-main: var(--za-text);
+}
+
+html[data-bootstrap-current-content] #zonely_content .ze-admin-editor-page .ze-broadcast-editor .card-header
+    .card-toolbar:has(> button[id$="_close"]:only-child) {
+    display: none;
+}
+
+html[data-bootstrap-current-content] #zonely_content .ze-admin-editor-page .ze-broadcast-editor .form-group {
+    margin-block-end: 1rem;
+}
+
+@media (min-width: 576px) {
+    html[data-bootstrap-current-content] #zonely_content .ze-admin-editor-page .ze-broadcast-editor .form-group > .col-form-label {
+        width: 18%;
+    }
+
+    html[data-bootstrap-current-content] #zonely_content .ze-admin-editor-page .ze-broadcast-editor .form-group > :is(.col-sm-9, .col-sm-10) {
+        width: 82%;
+        min-width: 0;
+    }
+}
+
+html[data-bootstrap-current-content] .za-shell {
+    --sq-bg-soft: var(--za-surface);
+    --sq-input-bg: var(--za-soft);
+    --sq-bg-sidebar: var(--za-surface);
+    --sq-hover-bg: var(--za-well);
+    --sq-text-main: var(--za-text);
+    --sq-text-muted: var(--za-muted);
+    --sq-border: var(--za-border);
+    --sq-primary: var(--za-text);
+    --sq-primary-contrast: var(--za-bg);
+    --ze-drawer-soft: var(--za-surface);
+    --ze-drawer-border: var(--za-border);
+}
+
+[data-bootstrap-route-content] .card-header:has(> .card-toolbar) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+html[data-bootstrap-current-content] .za-breadcrumb .ze-editor-back {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    margin: 0;
+    padding: 0;
+    background: var(--za-well);
+    color: var(--za-text);
+}
+
+html[data-bootstrap-current-content] .ze-editor-back svg {
+    width: 17px;
+    height: 17px;
+}
+
+html[data-bootstrap-current-content] .ze-admin-editor-page .card-footer .btn-light-primary {
+    background: var(--za-well);
+    color: var(--za-text);
+}
+
+html[data-bootstrap-current-content] .ze-admin-editor-page .card-footer .btn-light-danger {
+    background: color-mix(in srgb, var(--bs-danger) 12%, transparent);
+    color: var(--bs-danger);
+}
+
+html[data-bootstrap-current-content] #zonely_content .ze-ajax-editor-page {
+    padding-inline: 0;
+}
+
+/* ==========================================================================
+   FORMS AND EMBEDDED CARDS
+   Use consistent spacing for labels and fields. Use semantic colors for
+   primary, neutral, and destructive actions.
+   ========================================================================== */
+[data-bootstrap-route-content] .card-header > .card-title,
+[data-bootstrap-route-content] .card-header > .card-title > :is(a:not([href]), h2, h3, h4) {
+    color: var(--za-text);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+[data-bootstrap-route-content] .card-toolbar {
+    max-width: 100%;
+}
+
+[data-bootstrap-route-content] :is(.badge-light-success, .badge-light-info, .badge-light-warning, .badge-light-danger, .btn-light-success, .btn-light-danger) {
+    background: var(--legacy-status-bg);
+    color: var(--legacy-status-text);
+}
+
+[data-bootstrap-route-content] :is(.badge-light-success, .btn-light-success) {
+    --legacy-status-bg: var(--bs-success-bg-subtle);
+    --legacy-status-text: var(--bs-success-text-emphasis);
+}
+
+[data-bootstrap-route-content] .badge-light-info {
+    --legacy-status-bg: var(--bs-info-bg-subtle);
+    --legacy-status-text: var(--bs-info-text-emphasis);
+}
+
+[data-bootstrap-route-content] .badge-light-warning {
+    --legacy-status-bg: var(--bs-warning-bg-subtle);
+    --legacy-status-text: var(--bs-warning-text-emphasis);
+}
+
+[data-bootstrap-route-content] :is(.badge-light-danger, .btn-light-danger) {
+    --legacy-status-bg: var(--bs-danger-bg-subtle);
+    --legacy-status-text: var(--bs-danger-text-emphasis);
+}
+
+[data-bootstrap-route-content] .history-payments-card > .card-header {
+    min-height: 80px;
+    padding: 16px 20px !important;
+}
+
+[data-bootstrap-route-content] .history-payments-card .card-toolbar {
+    width: auto !important;
+    flex: 0 1 auto;
+    justify-content: flex-end;
+}
+
+[data-bootstrap-route-content] .history-payments-card #historyTypeFilter {
+    width: 210px !important;
+    max-width: 100%;
+}
+
+[data-bootstrap-route-content] .history-payments-card .ze-search-expand {
+    order: 10;
+}
+
+[data-bootstrap-route-content] .history-payments-card #exportCsvBtn {
+    order: 20;
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   IN-PAGE EDITOR FORMS
+   Expanded cards share the document scroll. Reserve space for their
+   action row and preserve the form grid at narrow widths.
+   ========================================================================== */
+html body #zonely_content .ze-admin-editor-page [data-admin-editor-surface] > .card > .card-header {
+    min-height: 64px;
+    border-bottom-color: transparent !important;
+}
+
+html body #zonely_content .ze-admin-editor-page [data-admin-editor-surface] > .card > .card-footer {
+    min-height: 63px;
+    border-top-color: transparent !important;
+}
+
+html body #zonely_content .ze-admin-editor-page .drawer[data-admin-editor-surface]:not(.ze-role-drawer, .ze-user-manage-drawer, .ze-support-drawer) > .card > .card-body:has(.form-group.row) {
+    width: auto;
+    margin: 1rem var(--editor-gutter);
+    padding: var(--editor-gutter) !important;
+    border-radius: 16px;
+    box-shadow: inset 0 1px 0 var(--editor-divider);
+}
+
+html body #zonely_content .ze-admin-editor-page .drawer[data-admin-editor-surface]:not(.ze-role-drawer, .ze-user-manage-drawer, .ze-support-drawer)
+    .form-group.row:not(.d-none):has(> .col-form-label + [class*="col-"]) {
+    display: grid;
+    grid-template-columns: minmax(8rem, 16%) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 14px;
+    margin: 0 0 12px;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--za-surface);
+}
+
+html body #zonely_content .ze-admin-editor-page .drawer[data-admin-editor-surface]:not(.ze-role-drawer, .ze-user-manage-drawer, .ze-support-drawer)
+    .form-group.row:not(.d-none):has(> .col-form-label + [class*="col-"]) > * {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding-inline: 0;
+}
+
+[data-bootstrap-route-content] .ze-admin-editor-page .col-form-label {
+    font-size: .8125rem;
+    font-weight: 700;
+}
+
+[data-bootstrap-route-content] .ze-admin-editor-page select:is(.form-select, .form-control):not(.select2-hidden-accessible, [multiple], [size]) {
+    border-color: var(--za-border);
+    cursor: pointer;
+}
+
+[data-bootstrap-route-content] .select2-container--default .select2-selection--single {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding-inline: 4px 22px;
+    border-color: var(--za-border);
+    border-radius: 9px;
+    background-color: var(--za-soft);
+}
+
+[data-bootstrap-route-content] .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: var(--za-text);
+}
+
+[data-bootstrap-route-content] .select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 100%;
+}
+
+[data-bootstrap-route-content] .select2-container--default .select2-selection--single .select2-selection__arrow b {
+    border-top-color: var(--za-muted);
+}
+
+@media (max-width: 767.98px) {
+    [data-bootstrap-route-content] .history-payments-card .card-toolbar {
+        flex-basis: 100%;
+        justify-content: flex-start;
+    }
+
+    html body #zonely_content .ze-admin-editor-page .drawer[data-admin-editor-surface]:not(.ze-role-drawer, .ze-user-manage-drawer, .ze-support-drawer)
+        .form-group.row:not(.d-none):has(> .col-form-label + [class*="col-"]) {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 12px;
+    }
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATIONS
+   Place notices clear of panel navigation and keep them inside the viewport.
+   ========================================================================== */
+html[data-zonely-bootstrap-panel] #topNotice {
+    inset: auto 16px 16px auto;
+    width: min(420px, calc(100vw - 32px));
+    border-radius: 12px;
+    background: var(--za-well);
+    color: var(--za-text);
+    font-family: PolySans, system-ui, sans-serif;
+}
+
+html[data-zonely-bootstrap-panel] #topNotice .top-notice-inner::before,
+html[data-zonely-bootstrap-panel] #topNotice .top-notice-inner::after {
+    display: none;
+}
+
+html[data-zonely-bootstrap-panel] #topNotice :is(.top-notice-content, .top-notice-message) {
+    color: inherit;
+}
+
+html[data-zonely-bootstrap-panel] #topNotice[data-type="error"] {
+    background: var(--bs-danger-bg-subtle);
+    color: var(--bs-danger-text-emphasis);
+}
+
+html[data-zonely-bootstrap-panel] #topNotice[data-type="success"] {
+    background: var(--bs-success-bg-subtle);
+    color: var(--bs-success-text-emphasis);
+}
+
+html[data-zonely-bootstrap-panel] #topNotice[data-type="warning"] {
+    background: var(--bs-warning-bg-subtle);
+    color: var(--bs-warning-text-emphasis);
+}
+
+html body #zonely_content .ze-admin-editor-page [data-admin-editor-surface] > .card > .card-header {
+    display: flex;
+    align-items: center;
+}
+
+html body #zonely_content .ze-admin-editor-page [data-admin-editor-surface] > .card > .card-header :is(.card-title, .card-title > a:not([href])) {
+    font-size: 1rem !important;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   SERVER LIST STATES
+   Show the loading, empty, error, or ready state according to the list status.
+   ========================================================================== */
+[data-bootstrap-route-content] .ze-servers-list { min-block-size: 15rem; }
+[data-bootstrap-route-content] .ze-servers-list:not([data-server-list-state="ready"]) :is(#sunucular, .ze-dt-bottom, .ze-dt-processing),
+[data-bootstrap-route-content] .ze-servers-list:not([data-server-list-state="loading"]) .ze-server-list-loading,
+[data-bootstrap-route-content] .ze-servers-list:not([data-server-list-state="error"]) .ze-server-list-error {
+    display: none !important;
+}
+[data-bootstrap-route-content] .ze-servers-list :is(.ze-server-list-loading, .ze-server-list-error) {
+    min-block-size: 11rem;
+}
+[data-bootstrap-route-content] :is(.ze-list-topbar, .card-header, .ze-server-list-error) .btn-light {
+    --bs-btn-color: var(--za-text);
+    --bs-btn-bg: var(--za-well);
+    --bs-btn-border-color: var(--za-well);
+    --bs-btn-hover-color: var(--za-text);
+    --bs-btn-hover-bg: var(--za-row);
+    --bs-btn-hover-border-color: var(--za-border);
+}
+
+/* ==========================================================================
+   PAYMENT DETAILS AND BULK ACTIONS
+   Expanded details scroll with the document. Selection tools keep their
+   own space beside the list and clear the compact dock.
+   ========================================================================== */
+html body #zonely_content .ze-admin-editor-page #drawer_payment_detail :is(.payment-view-drawer-card, .payment-view-content) {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+html body #zonely_content .ze-admin-editor-page #drawer_payment_detail .payment-view-head [data-zonely-drawer-dismiss] {
+    display: none !important;
+}
+
+html body #zonely_content .ze-admin-editor-page #drawer_payment_detail .payment-user-box a {
+    text-decoration: none !important;
+}
+
+@scope (html[data-bootstrap-current-content]) {
+    .ze-dt-empty-cell{padding:0!important;border-bottom:0!important;background:transparent!important}
+    .ze-dt-empty{min-height:245px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px 20px;color:var(--sq-text-main,var(--bs-body-color))}
+    .ze-dt-empty-icon{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:14px;background:color-mix(in srgb,var(--sq-primary,#28c5db) 10%,var(--sq-bg-soft,var(--bs-body-bg)));border:1px solid color-mix(in srgb,var(--sq-primary,#28c5db) 26%,var(--sq-border,var(--bs-border-color)));color:var(--sq-primary,#28c5db)}
+    .ze-dt-empty-icon svg{width:25px;height:25px;stroke-width:1.8}
+    .ze-dt-empty-title{font-size:16px;font-weight:800;letter-spacing:-.015em;margin-bottom:5px}
+    .ze-dt-empty-text{font-size:13.5px;color:var(--sq-text-muted,var(--bs-secondary-color));max-width:420px}
+    .ze-dt-empty-actions{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:18px}
+    .ze-dt-empty-actions .btn{min-height:38px;border-radius:10px!important;display:inline-flex;align-items:center;gap:7px;font-weight:750}
+    .ze-dt-empty-actions .btn svg{width:16px;height:16px}
+    .ze-dt-empty-create{background:var(--sq-primary,#28c5db)!important;border-color:var(--sq-primary,#28c5db)!important;color:var(--sq-primary-contrast,#071114)!important}
+    .ze-dt-empty-back{background:var(--sq-bg-soft,var(--bs-body-bg))!important;border-color:var(--sq-border,var(--bs-border-color))!important;color:var(--sq-text-main,var(--bs-body-color))!important}
+    .ze-bulk-action-rail { position:fixed; top:var(--ze-bulk-top,72px); right:0; bottom:var(--ze-bulk-bottom,64px); z-index:1385; width:58px; max-width:58px; padding:14px 9px; display:flex; flex-direction:column; align-items:center; gap:12px; border:1px solid var(--sq-border); border-right:0; border-radius:14px 0 0 14px; background:var(--sq-bg-sidebar,var(--bs-body-bg)); color:var(--sq-text-main); box-shadow:-14px 0 42px rgba(0,0,0,.16); opacity:0; visibility:hidden; pointer-events:none; transform:translateX(calc(100% + 8px)); transition:opacity .2s ease,transform .28s cubic-bezier(.2,.8,.2,1),visibility .2s; overflow:visible; }
+    .ze-bulk-action-rail[hidden] {display:none!important}
+    .ze-bulk-action-rail.is-visible {opacity:1;visibility:visible;pointer-events:auto;transform:none}
+    .ze-bulk-rail-head {display:flex;min-height:0;flex:1;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;padding:2px 0;border:0}
+    .ze-bulk-eyebrow {display:block;writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);font-size:11px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;color:var(--sq-text-main);white-space:nowrap;line-height:1}
+    .ze-bulk-count {display:grid;place-items:center;min-width:32px;height:32px;padding:0 7px;border:1px solid color-mix(in srgb,var(--sq-primary,var(--bs-primary)) 24%,var(--sq-border));background:color-mix(in srgb,var(--sq-primary,var(--bs-primary)) 8%,var(--sq-input-bg));color:var(--sq-text-main);border-radius:10px;font-size:12px;font-weight:850;white-space:nowrap}
+    .ze-bulk-rail-actions{display:flex;flex:0 0 auto;flex-direction:column;align-items:center;gap:8px;margin-top:auto;padding-top:4px}
+    .ze-bulk-rail-actions[hidden]{display:none!important}
+    .ze-bulk-rail-btn{position:relative;display:grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid var(--sq-border);border-radius:10px;background:var(--sq-input-bg);color:var(--sq-text-main);box-shadow:none;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease,transform .15s ease}
+    .ze-bulk-rail-btn[data-ze-tooltip]::after{content:attr(data-ze-tooltip);position:absolute;right:calc(100% + 12px);top:50%;transform:translate(4px,-50%);padding:7px 10px;border-radius:8px;background:var(--sq-text-main,#1f2937);color:var(--sq-bg-sidebar,#fff);box-shadow:0 5px 18px rgba(0,0,0,.18);font-size:12px;font-weight:600;line-height:1.3;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,transform .15s ease,visibility .15s;z-index:2}
+    .ze-bulk-rail-btn[data-ze-tooltip]:is(:hover,:focus-visible)::after{opacity:1;visibility:visible;transform:translate(0,-50%)}
+    .ze-bulk-rail-btn:hover{background:color-mix(in srgb,var(--sq-primary,var(--bs-primary)) 10%,var(--sq-input-bg));border-color:color-mix(in srgb,var(--sq-primary,var(--bs-primary)) 30%,var(--sq-border));transform:translateY(-1px)}
+    .ze-bulk-rail-btn:focus-visible{outline:2px solid color-mix(in srgb,var(--sq-primary,var(--bs-primary)) 55%,transparent);outline-offset:2px}
+    .ze-bulk-rail-btn svg{width:16px;height:16px;stroke-width:2}
+    .ze-bulk-rail-btn-delete{color:var(--bs-danger,#dc3545)}
+    .ze-bulk-rail-btn-save{color:var(--sq-primary,var(--bs-primary))}
+    .ze-bulk-rail-btn-label{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+}
+
+/* ==========================================================================
+   CARD HEADERS AND TABLE ACTIONS
+   Set shared title and toolbar alignment. The selection rail owns matching
+   actions while visible.
+   ========================================================================== */
+[data-bootstrap-route-content] .card > .card-header:has(> .card-title, > .card-toolbar) {
+    min-height: 64px;
+    min-width: 0;
+    padding: 14px 18px;
+    border-block-end: 0;
+    column-gap: 12px;
+}
+
+[data-bootstrap-route-content] .card-header > .card-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+[data-bootstrap-route-content] .card-header .card-toolbar > .d-flex {
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+[data-bootstrap-route-content] .ze-dt-empty-icon,
+[data-bootstrap-route-content] .ze-dt-empty-back {
+    background: var(--za-well) !important;
+    border-color: transparent !important;
+}
+
+html[data-bootstrap-current-content] .ze-bulk-audit-active:has(#ze-bulk-action-rail.is-visible [data-ze-bulk-rail-action="delete"])
+    .za-content :is(.card-toolbar, .ze-list-top-buttons) :is(#deleteSelectedBtn, [data-bulk-action="delete"]) {
+    display: none !important;
+}
+
+html[data-bootstrap-current-content] .ze-bulk-audit-active:has(#ze-bulk-action-rail.is-visible [data-ze-bulk-rail-action="save"])
+    .za-content :is(.card-toolbar, .ze-list-top-buttons) :is(#saveChangesBtn, [data-bulk-action="save"]) {
+    display: none !important;
+}
+
+@media (min-width: 992px) {
+    html[data-bootstrap-current-content] .ze-bulk-audit-active .za-content {
+        margin-inline-end: max(var(--za-inset), 68px);
+    }
+}
+
+@media (max-width: 991.98px) {
+    html[data-bootstrap-current-content] .ze-bulk-action-rail {
+        top: auto;
+        bottom: var(--ze-bulk-bottom, 12px);
+        padding: 8px;
+    }
+
+    html[data-bootstrap-current-content] .ze-bulk-rail-eyebrow {
+        display: none;
+    }
+}
+
+#zonely_content[data-parent-path="/admin/shop"] :is(
+    .card, .card-header, .card-body, .card-footer, .modal-content, .modal-header, .modal-footer,
+    .products-view-toggle, .products-hierarchy-bar, .products-hierarchy-item, .products-hierarchy-inner-drop,
+    .products-hierarchy-action-menu-panel, .products-hierarchy-action-btn, .products-hierarchy-collapse-btn,
+    .nav-tabs, .nav-tabs .nav-link, .form-control, .form-select, .select2-selection, .image-input-wrapper,
+    .product-card, .zonely-comparison-wrapper, .zonely-comparison-body, .table, .table :is(th, td)
+) {
+    border-color: transparent !important;
+}
+
+#zonely_content .ze-category-page > [data-ze-panel-modal-only] > :not(form, script, style, link) {
+    display: none !important;
+}
+
+#zonely_content .ze-category-page form > :is(#category_create, #category_edit, #category_copy) {
+    position: static;
+    display: block;
+    height: auto;
+    opacity: 1;
+    overflow: visible;
+}
+
+#zonely_content .ze-category-page .modal-dialog {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    margin: 0;
+    pointer-events: auto;
+    transform: none;
+}
+
+#zonely_content .ze-category-page .modal-content {
+    max-height: none;
+    overflow: visible;
+    background: var(--editor-surface);
+    border-radius: var(--editor-radius);
+}
+
+#zonely_content .ze-category-page :is(.modal-header, .modal-body, .modal-footer) {
+    padding: var(--editor-gutter);
+    background: transparent;
+}
+
+#zonely_content .ze-category-page .modal-header [data-bs-dismiss="modal"] {
+    display: none;
+}
+
+#zonely_content .ze-category-page .modal-body {
+    overflow: visible;
+}
+
+#zonely_content .ze-category-page .modal-footer {
+    justify-content: flex-end;
+    gap: .5rem;
+}
+
+#zonely_content[data-parent-path="/admin/campaigns"] :is(.campaign-products-card, .campaings-wrapper, .card:has(.campaign-mode-option)) {
+    background: var(--za-surface) !important;
+    color: var(--za-text) !important;
+    border: 0;
+}
+
+#zonely_content[data-parent-path="/admin/campaigns"] .campaign-products-card {
+    padding: clamp(16px, 2vw, 24px) !important;
+    margin-block: 16px;
+    border-radius: 14px !important;
+}
+
+#zonely_content[data-parent-path="/admin/campaigns"] .campaign-product-header {
+    color: var(--za-muted);
+}
+
+#zonely_content[data-parent-path="/admin/campaigns"] .campaign-product-row.product-item {
+    background: var(--za-row) !important;
+    color: var(--za-text);
+}
+
+#zonely_content[data-parent-path="/admin/campaigns"] :is(.campaign-mode-option, .campaign-drag-handle) {
+    background: var(--za-soft);
+    color: var(--za-text);
+    border-color: transparent;
+}
+
+#zonely_content[data-parent-path="/admin/campaigns"] :is(.campaign-mode-option.is-active, .campaign-drag-handle:hover) {
+    background: var(--za-well);
+    color: var(--za-text);
+}
+
+#zonely_content[data-parent-path="/admin/campaigns"] .campaign-product-row .form-control {
+    color: var(--za-text) !important;
+}
+
+#zonely_content[data-parent-path="/admin/campaigns"] #addProductBtn {
+    background: var(--za-well);
+    color: var(--za-text);
+}
+
+#widgets_table .widget-account-avatar {
+    position: relative;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--za-soft);
+}
+
+#widgets_table .widget-account-avatar > .avatar-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+}
+
+#widgets_table .avatar-frame-overlay {
+    position: absolute;
+    inset: -5px;
+    width: calc(100% + 10px);
+    height: calc(100% + 10px);
+    object-fit: contain;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   PRODUCT EDITOR AND OVERLAYS
+   Keep product forms, actions, and comparison tables aligned within the
+   catalog editor.
+   ========================================================================== */
+
+
+html body #zonely_content .ze-admin-editor-page .zpm-product-popup.zpm-workspace-drawer.show {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    z-index: auto !important;
+    box-shadow: none !important;
+    animation: none !important;
+}
+
+html body #zonely_content .ze-admin-editor-page .zpm-product-popup > .sq-product-drawer-shell,
+html body #zonely_content .ze-admin-editor-page .zpm-product-popup .sq-product-drawer-body {
+    display: block !important;
+    flex: none !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+html body #zonely_content .ze-admin-editor-page .zpm-product-popup .sq-product-drawer-footer {
+    position: static !important;
+    justify-content: flex-end !important;
+}
+
+html[data-bootstrap-current-content] .swal2-container[data-zonely-native-swal="1"]:has(.swal2-warning) .swal2-confirm {
+    background: var(--bs-danger-bg-subtle);
+    color: var(--bs-danger-text-emphasis);
+}
+
+#zonely_content[data-parent-path="/admin/shop"] .ze-admin-editor-page :is(.fr-box, .ai-ed-shell, .image-input-wrapper) {
+    border-color: transparent !important;
+}
+
+#zonely_content .ze-category-page .modal-footer .btn-light {
+    background: var(--za-well);
+    color: var(--za-text);
+}
+
+#zonely_content .ze-category-page .modal-body .form-group.row {
+    margin-block-end: .75rem;
+}
+
+#zonely_content .ze-category-page :is(.nav-link, .form-label) {
+    color: var(--za-text);
+}
+
+#zonely_content[data-parent-path="/admin/campaigns"] .card:has(.campaign-mode-option) {
+    margin-block-end: 16px;
+}
+
+#zonely_content[data-parent-path="/admin/campaigns"] :is(.campaign-products-card, .card:has(.campaign-mode-option)) h5 {
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   TEMPLATE LIST TOOLBAR
+   Allow the action group to wrap while keeping template search accessible.
+   ========================================================================== */
+#zonely_content :is(#outdatedTemplatesPage, #templateChangesManager) > .card-header {
+    flex-direction: row !important;
+    align-items: center !important;
+}
+
+#zonely_content :is(#outdatedTemplatesPage, #templateChangesManager) > .card-header > .card-toolbar {
+    width: auto !important;
+    min-width: 0;
+    flex: 1 1 auto !important;
+    justify-content: flex-end !important;
+    margin-inline-start: auto !important;
+    gap: 10px !important;
+}
+
+#zonely_content :is(#outdatedTemplatesPage, #templateChangesManager) .card-toolbar > div:has(.ze-search-expand) {
+    width: auto !important;
+    min-width: 0;
+    flex: 0 1 auto !important;
+}
+
+@media (max-width: 991.98px) {
+    #zonely_content :is(#outdatedTemplatesPage, #templateChangesManager) > .card-header > .card-toolbar {
+        flex-basis: 100% !important;
+        justify-content: flex-start !important;
+        flex-wrap: wrap !important;
+    }
+}
+
+#zonely_content .ze-dt-empty-actions .ze-dt-empty-create {
+    background: var(--za-on-switch) !important;
+    border-color: transparent !important;
+    color: var(--bs-white) !important;
+}
+
+html[data-bs-theme="dark"] #zonely_content .ze-dt-empty-actions .ze-dt-empty-create {
+    color: var(--za-bg) !important;
+}
+
+#zonely_content[data-parent-path="/admin/shop"] .ze-admin-editor-page :is(#drawer_products_add, #drawer_products_edit, #drawer_products_copy) > .sq-product-drawer-shell > .sq-product-drawer-header {
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+#zonely_content[data-parent-path="/admin/shop"] .ze-admin-editor-page .sq-product-drawer-header [data-zonely-drawer-dismiss] {
+    display: none !important;
+}
+
+html body #zonely_content .ze-admin-editor-page .zpm-product-popup .sq-product-drawer-body > :is(#formSoftware, #formSoftware2, #formMinecraft, #formMinecraft2) > .form-group.row {
+    padding-block-end: 1rem !important;
+}
+
+#zonely_content .ze-admin-editor-page .zpm-product-popup .zonely-product-grid > .product-card:only-child {
+    grid-column: 1 / -1;
+}
+
+#zonely_content .ze-admin-editor-page .zpm-product-popup .product-fixed-type {
+    appearance: none;
+    opacity: 1;
+    color: var(--za-text, var(--bs-body-color));
+    cursor: default;
+}
+
+#zonely_content[data-parent-path="/admin/shop"] .ze-admin-editor-page .zonely-product-grid:has(> .product-card:only-child) {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+
+#zonely_content[data-parent-path="/admin/shop"] .ze-admin-editor-page :is(.sq-product-drawer-body, .sq-product-drawer-footer, .product-card) .btn-light {
+    background: var(--za-well);
+    color: var(--za-text);
+}
+
+@media (max-width: 991.98px) {
+    html[data-bootstrap-current-content] #ze-bulk-action-rail {
+        flex-direction: row;
+        width: auto;
+        max-width: none;
+        align-items: center;
+        padding: 7px;
+        border-radius: 12px 0 0 12px;
+    }
+
+    html[data-bootstrap-current-content] #ze-bulk-action-rail .ze-bulk-eyebrow {
+        display: none !important;
+    }
+
+    html[data-bootstrap-current-content] #ze-bulk-action-rail .ze-bulk-rail-actions {
+        flex-direction: row;
+        margin: 0;
+        padding: 0;
+    }
+
+    #zonely_content :is(#outdatedTemplatesPage, #templateChangesManager) > .card-header {
+        gap: 10px !important;
+    }
+
+    #zonely_content :is(#outdatedTemplatesPage, #templateChangesManager) > .card-header > .card-toolbar {
+        flex-direction: row !important;
+    }
+}
+
+/* ==========================================================================
+   INPUTS AND INTERACTIVE STATES
+   Apply shared colors and focus styles to selects, tabs, and form buttons.
+   ========================================================================== */
+html[data-bootstrap-current-content] .za-shell {
+    --sq-bg-body: var(--za-bg);
+    --sq-card-bg: var(--za-surface);
+    --sq-primary-hover: var(--za-row);
+    --variant-bg: var(--za-soft);
+    --bs-secondary-color: var(--za-muted);
+}
+
+html[data-zonely-bootstrap-panel] .za-shell .btn {
+    box-shadow: none !important;
+}
+
+html[data-bootstrap-current-content] .za-shell :is(.btn-light, .btn-bg-light):hover {
+    background-color: var(--za-well) !important;
+    color: var(--za-text) !important;
+}
+
+html[data-zonely-bootstrap-panel] .za-shell input:is([type="checkbox"], [type="radio"]).form-check-input {
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-bootstrap-current-content] .za-shell :is(.form-switch, .form-check-custom) {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    min-height: 24px;
+    padding-inline-start: 0;
+    gap: 8px;
+    color: var(--za-text);
+}
+
+html[data-bootstrap-current-content] .za-shell :is(.form-switch, .form-check-custom) > .form-check-input {
+    float: none;
+    flex: none;
+    margin: 0;
+}
+
+html[data-bootstrap-current-content] .za-shell .form-check-label {
+    margin: 0;
+    color: var(--za-text);
+}
+
+html[data-bootstrap-current-content] .za-shell .form-switch > .form-check-input {
+    --bs-form-switch-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3E%3Ccircle r='3' fill='%2387878a'/%3E%3C/svg%3E");
+    width: 42px;
+    height: 24px;
+    border-radius: 30px;
+    background-color: var(--za-well);
+    background-size: auto 100%;
+    cursor: pointer;
+}
+
+html[data-bootstrap-current-content] .za-shell .form-switch > .form-check-input:checked {
+    --bs-form-switch-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3E%3Ccircle r='3' fill='%23fff'/%3E%3C/svg%3E");
+    background-color: var(--za-on-switch);
+    background-position: right center;
+}
+
+html[data-bootstrap-current-content] .za-shell .form-switch > .form-check-input:disabled { cursor: default; }
+
+html[data-bootstrap-current-content] .za-shell :is(.za-content, .modal, .drawer)
+    select:not(.select2-hidden-accessible) {
+    color: var(--za-text) !important;
+    background-color: var(--za-soft) !important;
+    color-scheme: light dark;
+}
+
+html[data-bootstrap-current-content] .za-shell :is(.za-content, .modal, .drawer)
+    select:not(.select2-hidden-accessible, [multiple], [size]) {
+    appearance: none !important;
+    padding-inline-end: 36px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%2375757a' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.6' d='m4 6 4 4 4-4'/%3E%3C/svg%3E") !important;
+    background-position: right 12px center !important;
+    background-repeat: no-repeat !important;
+    background-size: 16px 16px !important;
+}
+
+html[data-bs-theme="dark"][data-bootstrap-current-content] .za-shell select:not(.select2-hidden-accessible) { color-scheme: dark; }
+html[data-bs-theme="light"][data-bootstrap-current-content] .za-shell select:not(.select2-hidden-accessible) { color-scheme: light; }
+
+html[data-bootstrap-current-content] .za-shell :is(.select2-dropdown, .select2-container--default .select2-selection) {
+    background-color: var(--za-soft) !important;
+    border-color: var(--za-border) !important;
+    color: var(--za-text) !important;
+}
+
+html[data-bootstrap-current-content] .za-shell .select2-container--default
+    :is(.select2-selection__rendered, .select2-results__option[aria-selected]) { color: var(--za-text); }
+
+html[data-bootstrap-current-content] .za-shell .select2-container--default
+    :is(.select2-results__option--highlighted[aria-selected], .select2-results__option[aria-selected="true"]) {
+    background-color: var(--za-well);
+}
+
+html[data-bootstrap-current-content] .za-shell :is(.modal-content, .drawer.bg-white) {
+    background-color: var(--za-surface) !important;
+    color: var(--za-text);
+}
+
+html[data-bootstrap-current-content] .za-shell .modal .modal-header {
+    align-items: center;
+    gap: 12px;
+    padding: 18px 22px;
+    min-height: 0;
+    background: var(--za-surface) !important;
+    border: 0;
+}
+
+html[data-bootstrap-current-content] .za-shell .modal .modal-header :is(.modal-title, h2, h3, h4, h5) {
+    margin: 0;
+    overflow-wrap: anywhere;
+    color: var(--za-text);
+    font-size: 1.125rem;
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+html[data-bootstrap-current-content] .za-shell .modal .modal-header :is(.btn-close, [data-bs-dismiss="modal"]) {
+    flex-shrink: 0;
+    margin-inline-start: auto;
+}
+
+/* ==========================================================================
+   PAGE-SPECIFIC CARDS AND TABLES
+   Traffic, Creator Center, meetings, and related pages draw their
+   surfaces and text from the panel palette.
+   ========================================================================== */
+#zonely_content :is([data-traffic-admin], .creator-admin, .ze-meeting-dashboard, .updates-widget, .theme-builder-card, #themeManager) {
+    --bs-link-color: var(--za-text);
+    --bs-link-hover-color: var(--za-text);
+    --bs-primary-text-emphasis: var(--za-text);
+}
+
+#zonely_content :is(.nav-tabs, .nav-pills) > :is(.nav-item > .nav-link, .nav-link) {
+    border: 0;
+    border-radius: 8px;
+    color: var(--za-muted);
+}
+
+#zonely_content :is(.nav-tabs, .nav-pills) > :is(.nav-item > .nav-link, .nav-link):is(:hover, .active) {
+    background-color: var(--za-well) !important;
+    color: var(--za-text) !important;
+}
+
+#zonely_content :is([data-traffic-admin], .creator-admin, .theme-builder-card) :is(.nav-tabs, .nav-pills) {
+    gap: 4px;
+    padding: 4px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--za-soft);
+}
+
+#zonely_content :is([data-traffic-admin], .creator-admin, [id$="countryTable"]),
+#zonely_content[data-parent-path="/admin/waf"] {
+    --bs-table-bg: transparent;
+}
+
+#zonely_content :is([data-traffic-admin], .creator-admin, .ze-meeting-dashboard) .table,
+#zonely_content[data-parent-path="/admin/waf"] .table {
+    --bs-table-color: var(--za-text);
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: var(--za-row);
+    --bs-table-striped-bg: var(--za-soft);
+    --bs-table-border-color: var(--za-border);
+    color: var(--za-text);
+    background: var(--za-surface);
+}
+
+#zonely_content :is(.creator-admin, [data-traffic-admin]) .table thead,
+#zonely_content[data-parent-path="/admin/waf"] .table thead {
+    color: var(--za-muted);
+    background: var(--za-soft);
+}
+
+#zonely_content :is(.creator-admin, [data-traffic-admin]) .table thead th,
+#zonely_content[data-parent-path="/admin/waf"] .table thead th {
+    color: var(--za-muted);
+    background: transparent;
+}
+
+#zonely_content .creator-admin :is(.cc-overview, .cc-shell, .cc-stat, .cc-panel),
+#zonely_content .ze-meeting-dashboard .card {
+    background: var(--za-surface);
+    border: 0;
+    border-radius: 14px;
+    box-shadow: none !important;
+    color: var(--za-text);
+}
+
+#zonely_content .creator-admin :is(.cc-panel-head h3, .cc-stat-value),
+#zonely_content .ze-meeting-dashboard .card-title { font-size: 1.2rem !important; }
+
+#zonely_content .ze-meeting-dashboard .card-header { flex-wrap: wrap; gap: 12px; }
+
+#zonely_content .creator-admin .cc-overview {
+    padding: clamp(16px, 2vw, 24px);
+}
+
+#zonely_content .creator-admin .cc-page-header h1 {
+    margin: 0 !important;
+    font-size: 1.25rem;
+    line-height: 1.35;
+}
+
+#zonely_content .creator-admin .cc-stat {
+    background: var(--za-soft);
+}
+
+#zonely_content .ze-bettings-card :is(.card-header, .card-body, .card-footer) {
+    background: transparent !important;
+    border: 0;
+}
+
+#zonely_content .ze-bettings-card :is(.card-title, #bettingsTable tbody) {
+    color: var(--za-text);
+}
+
+#zonely_content .ze-bettings-card #bettingsTable :is(.text-gray-400, .text-gray-600, .text-muted) {
+    color: var(--za-muted) !important;
+}
+
+#zonely_content .ze-bettings-card .card-header {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.ze-product-heading { min-width: 0; }
+.ze-product-title { overflow-wrap: anywhere; }
+.ze-product-grip { flex-shrink: 0; cursor: grab; touch-action: none; }
+.ze-product-grip:active { cursor: grabbing; }
+.ze-product-details[hidden] { display: none !important; }
+.ze-product-toggle[aria-expanded="false"] :is(svg, i) { transform: rotate(180deg); }
+
+#zonely_content .updates-widget .updates-icon-wrap {
+    background: var(--za-soft) !important;
+    color: var(--za-text) !important;
+}
+
+#zonely_content .updates-widget #updateBtn,
+#zonely_content[data-parent-path="/admin/addons"] #addonsEditForm .btn-primary {
+    background: var(--za-well);
+    color: var(--za-text);
+    border: 0;
+}
+
+#zonely_content :is(.updates-widget #updateBtn, #addonsEditForm .btn-primary):hover {
+    background: var(--za-row);
+}
+
+#zonely_content[data-parent-path="/admin/settings"] :is(.sq-settings-card, .sq-settings-card td) {
+    color: var(--za-text);
+}
+
+#zonely_content[data-parent-path="/admin/settings"] #zonely_datatable_example_zonelys > tbody > tr > td:first-child {
+    color: var(--za-text);
+    font-weight: 600;
+}
+
+#zonely_content :is(.theme-builder-card, .theme-editor-left, .theme-preview-workspace, .theme-preview-workspace-panel) {
+    background: var(--za-bg) !important;
+    color: var(--za-text);
+}
+
+#zonely_content .theme-builder-card > .card-body { padding: 0; }
+
+#zonely_content .theme-builder-card :is(
+    .theme-builder-header, .accordion-item, .accordion-button, .accordion-body,
+    .theme-preview-frame, .theme-preview-stage, .theme-preview-workspace-tabs, .theme-preview-footer-dock,
+    .input-group-text
+) {
+    background: var(--za-surface) !important;
+    color: var(--za-text);
+    border-color: var(--za-border);
+}
+
+#zonely_content .theme-builder-card .input-group-text {
+    border: 0;
+    font-size: .875rem;
+}
+
+#zonely_content .theme-builder-card :is(.accordion-button:not(.collapsed), .theme-preview-workspace-tabs button.active) {
+    background: var(--za-well) !important;
+    color: var(--za-text);
+    box-shadow: none !important;
+}
+
+#zonely_content #themePreviewFrame:not(.has-loaded-preview) #themePreviewIframe,
+#zonely_content #themePreviewFrame.is-loading #themePreviewIframe { visibility: hidden; }
+
+/* ==========================================================================
+   IMAGE LIBRARY AND CROPPER
+   Keep image selection and editing within their overlay. Use dedicated
+   preview surfaces for empty and selected images.
+   ========================================================================== */
+
+.image-input[data-zonely-image-input="true"] {
+    position: relative;
+    border-radius: 14px;
+    border: 1px solid var(--sq-border, transparent);
+    background: var(--sq-input-bg, var(--sq-bg-soft, #111113));
+    background-image: none !important;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.image-input[data-zonely-image-input="true"] [data-zonely-image-input-action] {
+    display: none !important;
+}
+
+.image-input[data-zonely-image-input="true"] .image-input-wrapper {
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    background-size: contain !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    cursor: pointer;
+}
+
+.image-input[data-zonely-image-input="true"].zonely-dragover {
+    border-color: var(--za-text);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--za-text) 18%, transparent);
+}
+
+.zonely-image-tools {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.zonely-image-control {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 48px;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.zonely-image-control.is-compact,
+.zonely-image-control:not(.is-wide) {
+    width: min(100%, 258px);
+}
+
+.zonely-image-control.is-wide { width: 100%; }
+
+.zonely-image-control > .image-input {
+    grid-column: 1;
+    min-width: 0;
+    margin: 0 !important;
+}
+
+html body #zonely_content .zonely-image-control > .zonely-image-tools {
+    grid-column: 2;
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-self: stretch;
+    gap: 6px !important;
+    width: 48px;
+    min-width: 48px;
+    margin: 0 !important;
+    padding: 5px 4px;
+    border: 1px solid var(--sq-border, var(--bs-border-color));
+    border-radius: 13px;
+    background: var(--sq-input-bg, var(--sq-bg-soft, var(--bs-tertiary-bg)));
+}
+
+html body #zonely_content .zonely-image-control > .zonely-image-tools .zonely-tool-btn {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    border-radius: 10px;
+}
+
+html body #zonely_content .zonely-image-control > .image-input .image-input-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    background-size: contain !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+
+html body #zonely_content .zonely-image-control > .image-input .image-input-wrapper img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain !important;
+    object-position: center;
+}
+
+@media (max-width: 420px) {
+    .zonely-image-control { grid-template-columns: minmax(0, 1fr) 44px; gap: 8px; }
+    html body #zonely_content .zonely-image-control > .zonely-image-tools { width: 44px; min-width: 44px; padding-inline: 3px; }
+    html body #zonely_content .zonely-image-control > .zonely-image-tools .zonely-tool-btn { width: 36px; height: 36px; flex-basis: 36px; }
+}
+
+ 
+html body #zonely_content .drawer:not(.aside) .zonely-image-control:not(.is-wide) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: min(100%, 260px);
+    gap: 8px;
+}
+html body #zonely_content .drawer:not(.aside) .zonely-image-control > .image-input {
+    width: 100% !important;
+    max-width: 260px !important;
+}
+html body #zonely_content .drawer:not(.aside) .zonely-image-control > .zonely-image-tools {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px;
+    margin: 0 !important;
+    padding: 4px !important;
+}
+html body #zonely_content .drawer:not(.aside) .zonely-image-control > .zonely-image-tools .zonely-tool-btn {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+}
+
+.zonely-tool-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--sq-border, var(--bs-border-color));
+    background: var(--sq-input-bg, var(--bs-tertiary-bg));
+    color: var(--sq-text-main, var(--bs-body-color));
+    border-radius: 12px;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    line-height: 1;
+    transition: all 0.2s ease;
+}
+
+.zonely-tool-btn:hover {
+    border-color: var(--sq-primary, var(--za-text));
+    color: var(--sq-primary, var(--za-text));
+}
+
+.zonely-tool-btn svg {
+    width: 22px;
+    height: 22px;
+}
+
+.zonely-tool-btn.is-primary {
+    background: var(--sq-primary, var(--za-text));
+    border-color: var(--sq-primary, var(--za-text));
+    color: var(--sq-primary-contrast, var(--bs-primary-inverse, #fff));
+}
+
+.zonely-tool-btn.is-primary:hover {
+    background: var(--sq-primary-hover, var(--za-row));
+    border-color: var(--sq-primary-hover, var(--za-row));
+    color: var(--sq-primary-contrast, var(--bs-primary-inverse, #fff));
+}
+
+#zonelyImageLibraryModal .modal-dialog,
+#zonelyImageCropModal .modal-dialog {
+    width: min(1180px, calc(100vw - 24px));
+    max-width: 1180px;
+    margin-inline: auto;
+}
+
+#zonelyImageLibraryModal .modal-content,
+#zonelyImageCropModal .modal-content {
+    overflow: hidden;
+    border: 1px solid var(--sq-border, var(--bs-border-color)) !important;
+    border-radius: 18px;
+    background: var(--sq-bg-sidebar, var(--bs-body-bg)) !important;
+    background-image: none !important;
+    color: var(--sq-text-main, var(--bs-body-color));
+}
+
+#zonelyImageLibraryModal :is(.modal-header,.modal-footer),
+#zonelyImageCropModal :is(.modal-header,.modal-footer) {
+    border-color: var(--sq-border, var(--bs-border-color)) !important;
+    background: var(--sq-bg-sidebar, var(--bs-body-bg)) !important;
+}
+
+#zonelyImageLibraryModal .modal-body,
+#zonelyImageCropModal .modal-body {
+    background: var(--sq-bg-body, var(--bs-body-bg)) !important;
+}
+
+.zonely-modal-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 16px;
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.zonely-upload-pane {
+    align-self: start;
+    border: 1px solid var(--sq-border, var(--bs-border-color));
+    border-radius: 12px;
+    padding: 10px;
+    background: var(--sq-bg-soft, var(--bs-tertiary-bg));
+}
+
+.zonely-upload-drop {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: 1px dashed color-mix(in srgb, var(--sq-primary, var(--za-text)) 46%, var(--sq-border, var(--bs-border-color)));
+    border-radius: 12px;
+    background: var(--sq-input-bg, var(--bs-tertiary-bg));
+    color: var(--sq-text-main, var(--bs-body-color));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.zonely-upload-drop:hover,
+.zonely-upload-drop.is-dragover {
+    border-color: var(--sq-primary, var(--za-text));
+    color: var(--sq-primary, var(--za-text));
+    background: color-mix(in srgb, var(--sq-primary, var(--za-text)) 10%, var(--sq-input-bg, var(--bs-tertiary-bg)));
+}
+
+.zonely-upload-drop svg {
+    width: 42px;
+    height: 42px;
+}
+
+.zonely-upload-label {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.zonely-list-pane .nav-tabs {
+    margin-bottom: 12px;
+    border-color: var(--sq-border, var(--bs-border-color));
+}
+
+.zonely-list-pane .nav-link {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--sq-text-muted, var(--bs-secondary-color));
+}
+
+.zonely-list-pane .nav-link.active {
+    color: var(--sq-primary, var(--za-text));
+}
+
+.zonely-library-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+    gap: 12px;
+}
+
+.zonely-library-item {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--sq-border, var(--bs-border-color));
+    border-radius: 10px;
+    background-color: var(--sq-bg-soft, var(--variant-bg)) !important;
+    -webkit-backdrop-filter: blur(5px) !important;
+    backdrop-filter: blur(5px) !important;
+    padding: 8px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.zonely-library-item:hover {
+    border-color: var(--sq-primary, var(--za-text));
+    transform: translateY(-1px);
+}
+
+.zonely-library-item img {
+    width: 100%;
+    height: 128px;
+    object-fit: contain;
+    display: block;
+    background-color: var(--sq-input-bg, var(--variant-bg)) !important;
+    -webkit-backdrop-filter: blur(5px) !important;
+    backdrop-filter: blur(5px) !important;
+    border-radius: 8px;
+}
+
+.zonely-library-caption {
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--sq-text-muted, var(--bs-secondary-color));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+}
+
+.zonely-empty {
+    display: none;
+    font-size: 12px;
+    color: var(--sq-text-muted, var(--bs-secondary-color));
+    margin-bottom: 10px;
+}
+
+.zonely-crop-stage {
+    position: relative;
+    width: 100%;
+    min-height: 420px;
+    height: clamp(420px, 65vh, 760px);
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid var(--sq-border, var(--bs-border-color));
+    background-color: var(--sq-input-bg, var(--bs-tertiary-bg));
+    background-image:
+    linear-gradient(45deg, color-mix(in srgb, var(--sq-text-muted, #888) 13%, transparent) 25%, transparent 25%),
+    linear-gradient(-45deg, color-mix(in srgb, var(--sq-text-muted, #888) 13%, transparent) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, color-mix(in srgb, var(--sq-text-muted, #888) 13%, transparent) 75%),
+    linear-gradient(-45deg, transparent 75%, color-mix(in srgb, var(--sq-text-muted, #888) 13%, transparent) 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+.zonely-crop-stage img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.zonely-crop-stage .cropper-container {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.zonely-crop-stage .cropper-wrap-box,
+.zonely-crop-stage .cropper-canvas,
+.zonely-crop-stage .cropper-bg,
+.zonely-crop-stage .cropper-modal,
+.zonely-crop-stage .cropper-crop-box,
+.zonely-crop-stage .cropper-view-box {
+    background: transparent !important;
+}
+
+.zonely-crop-stage .cropper-modal {
+    background-color: rgba(0, 0, 0, .25) !important;
+}
+
+.zonely-crop-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.zonely-crop-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid var(--sq-border, var(--bs-border-color));
+    background: var(--sq-input-bg, var(--bs-tertiary-bg));
+    color: var(--sq-text-main, var(--bs-body-color));
+    border-radius: 10px;
+    min-width: 42px;
+    height: 40px;
+    padding: 0 12px;
+    line-height: 1;
+    transition: all .2s ease;
+}
+
+.zonely-crop-btn:hover {
+    border-color: var(--sq-primary, var(--za-text));
+    color: var(--sq-primary, var(--za-text));
+}
+
+.zonely-library-item.is-loading {
+    pointer-events: none;
+    opacity: .58;
+}
+
+.zonely-library-item.is-loading::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 24px;
+    height: 24px;
+    margin: -12px;
+    border: 3px solid color-mix(in srgb, var(--sq-primary, var(--za-text)) 28%, transparent);
+    border-top-color: var(--sq-primary, var(--za-text));
+    border-radius: 50%;
+    animation: zonely-image-spin .7s linear infinite;
+}
+
+@keyframes zonely-image-spin { to { transform: rotate(360deg); } }
+
+.zonely-crop-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+@media (max-width: 991.98px) {
+    .zonely-modal-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .zonely-upload-pane {
+        max-width: 280px;
+        margin: 0 auto;
+    }
+
+    .zonely-crop-stage {
+        min-height: 320px;
+        height: 55vh;
+    }
+}
+
+/* ==========================================================================
+   MEDIA CONTROLS AND STANDALONE TOOLS
+   Scope tool surfaces to the relevant route. Keep media controls readable
+   against the editor and builder backgrounds.
+   ========================================================================== */
+html[data-bootstrap-current-content] .za-shell {
+    --sq-text-main: var(--za-text);
+    --sq-text-muted: var(--za-muted);
+    --sq-bg-soft: var(--za-surface);
+    --sq-input-bg: var(--za-soft);
+    --sq-bg-sidebar: var(--za-surface);
+    --sq-border: var(--za-border);
+    --sq-primary: var(--za-on-switch);
+    --sq-primary-contrast: var(--za-bg);
+    --sq-primary-hover: var(--za-text);
+}
+
+#zonely_content :is(.nav-tabs, .nav-pills, [role="tablist"]) .nav-link[role="tab"] {
+    color: var(--za-muted) !important;
+    box-shadow: none !important;
+}
+
+#zonely_content :is(.nav-tabs, .nav-pills, [role="tablist"]) .nav-link[role="tab"]:is(.active, :hover) {
+    color: var(--za-text) !important;
+    background: var(--za-well) !important;
+}
+
+#zonely_content :is(.zn-addons-card, #themeManager .theme-card, .updates-widget .card) {
+    background-color: var(--za-surface) !important;
+    color: var(--za-text);
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+#zonely_content .zn-addon-row {
+    background: var(--za-soft);
+    border-color: transparent;
+}
+
+#zonely_content #themeManager .theme-card-selected {
+    box-shadow: inset 0 0 0 2px var(--za-on-switch) !important;
+}
+
+#zonely_content .theme-builder-card :is(.theme-preview-workspace-tabs, .theme-builder-preview-tabs) button {
+    color: var(--za-muted);
+}
+
+#zonely_content :is(.theme-builder-card, [data-theme-builder-modal], .modal[id^="theme"]) .input-group-text {
+    color: var(--za-text);
+    background: var(--za-soft) !important;
+    border: 0;
+}
+
+#zonely_content .theme-builder-card :is(.modal-body, .modal-footer, .drawer .card-body) {
+    background-color: var(--za-surface) !important;
+}
+
+#zonely_content .theme-builder-card .theme-builder-back {
+    color: var(--za-text);
+    background: var(--za-well);
+}
+
+html[data-bootstrap-current-content] .za-shell
+    :is(#zonelyImageLibraryModal, #zonelyImageCropModal) .modal-content {
+    border: 0;
+    background: var(--za-surface) !important;
+}
+
+html[data-bootstrap-current-content] .za-shell .zonely-tool-btn {
+    border: 0;
+    box-shadow: none;
+}
+
+html[data-bootstrap-current-content] .za-shell .zonely-image-wrapper-empty {
+    background-image: none !important;
+}
+
+html[data-bootstrap-current-content] .za-shell #zonelyImageLibraryModal .zonely-list-pane .nav-link.active {
+    color: var(--za-text);
+    background: var(--za-well);
+}
+
+#zonely_content .zn-addons-card,
+html[data-bootstrap-current-content] :is(#znAddonViewModal, #znAddonZipUploadModal, #znAddonProgressModal, #addonAjaxSettingsModal) {
+    --zn-addon-accent: var(--za-on-switch);
+    --zn-addon-accent-soft: var(--za-well);
+    --zn-addon-accent-border: transparent;
+    --zn-addon-text-main: var(--za-text);
+    --zn-addon-bg-soft: var(--za-soft);
+    --zn-addon-border: transparent;
+}
+
+#zonely_content .zn-addons-card :is(.zn-addons-list-panel, .zn-addon-icon-wrap) {
+    background: var(--za-surface) !important;
+}
+
+#zonely_content .zn-addons-card :is(.zn-addons-category-panel, .zn-addons-list-panel, .zn-addons-tabs, .zn-addons-category-btn, .zn-addon-row, .zn-addon-icon-wrap),
+html[data-bootstrap-current-content] :is(#znAddonViewModal, #znAddonZipUploadModal, #znAddonProgressModal, #addonAjaxSettingsModal)
+    :is(.modal-content, .modal-header, .modal-footer, .zn-addon-modal-tabs, .zn-addon-detail-left, .zn-addon-detail-hero, .zn-addon-detail-info-card,
+        .zn-addon-xf-card, .zn-addon-xf-head, .zn-addon-xf-slot, .zn-addon-update-card, .zn-addon-icon-wrap, .zn-progress-path, .zn-addon-info-list li, #znAddonZipUploadDropzone, .btn) {
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+html[data-bootstrap-current-content] :is(#znAddonViewModal, #znAddonZipUploadModal, #znAddonProgressModal, #addonAjaxSettingsModal) .modal-content {
+    background: var(--za-surface) !important;
+    color: var(--za-text);
+}
+
+html[data-bootstrap-current-content] #znAddonViewModal
+    :is(.zn-addon-detail-left, .zn-addon-detail-info-card, .zn-addon-xf-card, .zn-addon-detail-hero, .zn-addon-xf-head, .zn-addon-xf-slot, .zn-addon-update-card, .zn-addon-icon-wrap),
+html[data-bootstrap-current-content] #znAddonZipUploadModal #znAddonZipUploadDropzone {
+    background: var(--za-soft) !important;
+    color: var(--za-text) !important;
+}
+
+html[data-bootstrap-current-content] #znAddonViewModal :is(.zn-addon-detail-hero, .zn-addon-xf-slot, .zn-addon-icon-wrap) {
+    background: var(--za-well) !important;
+}
+
+html[data-bootstrap-current-content] #znAddonViewModal :is(.zn-addon-detail-desc, .zn-addon-update-desc, .zn-addon-update-hash, .zn-addon-info-list li),
+html[data-bootstrap-current-content] #znAddonProgressModal .zn-progress-step {
+    color: var(--za-muted);
+}
+
+html[data-bootstrap-current-content] #znAddonProgressModal .zn-progress-path { color: var(--za-text); }
+html[data-bootstrap-current-content] #znAddonProgressModal .progress { background: var(--za-well); }
+html[data-bootstrap-current-content] #znAddonProgressModal .progress-bar { background: var(--za-on-switch); }
+
+#zonely_content .zn-addons-card :is(.zn-addons-list-title, .zn-addons-category-title, .zn-addon-title) {
+    color: var(--za-text);
+}
+
+#zonely_content .zn-addons-card .zn-addons-tabs .badge {
+    background: var(--za-well) !important;
+    color: var(--za-text) !important;
+}
+
+#zonely_content .zn-addons-card .zn-addon-row:hover {
+    background: var(--za-well) !important;
+    transform: none;
+}
+
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker {
+    box-sizing: border-box;
+    max-width: calc(100vw - 16px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    position: fixed;
+    z-index: 25000;
+    padding: 12px;
+    border: 1px solid var(--sq-border, var(--bs-border-color));
+    border-radius: 15px;
+    background: var(--sq-bg-soft, var(--bs-body-bg));
+    color: var(--sq-text-main, var(--bs-body-color));
+    box-shadow: 0 20px 54px rgba(0,0,0,.24);
+    user-select: none;
+}
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker .ze-cal-head,
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker .ze-cal-foot,
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker .ze-cal-time { display:flex; align-items:center; gap:8px; }
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker .ze-cal-head { justify-content:space-between; margin-bottom:10px; }
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker .ze-cal-head strong { font-size:13px; font-weight:850; letter-spacing:-.01em; }
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker .ze-cal-head button,
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker .ze-cal-foot button {
+    min-width:34px; min-height:34px; border:1px solid var(--sq-border, var(--bs-border-color)); border-radius:9px;
+    background:var(--sq-input-bg, var(--bs-tertiary-bg)); color:inherit; font-weight:800;
+}
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker .ze-cal-head button:hover,
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker .ze-cal-foot button:hover { border-color:var(--sq-primary, var(--za-text)); color:var(--sq-primary, var(--za-text)); }
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker .ze-cal-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; }
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker .ze-cal-weekday { display:grid; place-items:center; min-height:26px; color:var(--sq-text-muted, var(--bs-secondary-color)); font-size:10px; font-weight:850; }
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker .ze-cal-day { min-width:0; height:34px; border:0; border-radius:9px; background:transparent; color:inherit; font-size:12px; font-weight:720; }
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker .ze-cal-day:not(.is-empty):hover { background:color-mix(in srgb,var(--sq-primary,var(--bs-primary)) 11%,transparent); color:var(--sq-primary,var(--bs-primary)); }
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker .ze-cal-day.is-today { box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sq-primary,var(--bs-primary)) 55%,transparent); }
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker .ze-cal-day.is-range { border-radius:5px; background:color-mix(in srgb,var(--sq-primary,var(--bs-primary)) 11%,transparent); }
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker .ze-cal-day.is-selected { background:var(--sq-primary,var(--bs-primary)); color:var(--sq-primary-contrast); box-shadow:0 7px 17px color-mix(in srgb,var(--sq-primary,var(--bs-primary)) 24%,transparent); }
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker .ze-cal-time { justify-content:center; margin-top:10px; padding-top:10px; border-top:1px solid var(--sq-border,var(--bs-border-color)); }
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker .ze-cal-time label { display:grid; gap:3px; color:var(--sq-text-muted,var(--bs-secondary-color)); font-size:9px; font-weight:800; text-transform:uppercase; }
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker .ze-cal-time input { width:72px; min-height:36px; border:1px solid var(--sq-border,var(--bs-border-color)); border-radius:9px; background:var(--sq-input-bg,var(--bs-tertiary-bg)); color:inherit; text-align:center; }
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker .ze-cal-foot { justify-content:space-between; margin-top:10px; padding-top:10px; border-top:1px solid var(--sq-border,var(--bs-border-color)); }
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker .ze-cal-foot button { padding:0 12px; font-size:11px; }
+html[data-zonely-bootstrap-panel] .za-shell .ze-date-picker .ze-cal-foot .ze-cal-apply { border-color:var(--sq-primary,var(--bs-primary)); background:var(--sq-primary,var(--bs-primary)); color:var(--sq-primary-contrast); }
+
+
+/* ==========================================================================
+   MODALS, DRAWERS, AND MENUS
+   Coordinate overlay stacking with headers, editors, menus, and nested
+   dialogs.
+   ========================================================================== */
+html[data-bootstrap-current-content] .za-shell .modal .modal-header {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+}
+
+html[data-bootstrap-current-content] .za-shell .modal .modal-header > :is(.btn-close, [data-bs-dismiss="modal"]) {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    margin: 0 0 0 auto !important;
+    border-radius: 8px;
+    color: var(--za-text);
+}
+
+html[data-bootstrap-current-content] .za-shell .modal .modal-header > :is(.btn-close, [data-bs-dismiss="modal"]):hover {
+    background-color: var(--za-well);
+}
+
+html[data-bootstrap-current-content] .za-shell .modal .modal-header > .btn-close {
+    background-position: center;
+}
+
+#zonely_content #zonelySupportSettings .zs-support-header {
+    min-height: 52px;
+    padding-block: 13px;
+}
+
+#zonely_content #zonelySupportSettings > .card-body {
+    padding-block-start: 4px !important;
+}
+
+#zonely_content #zonelySupportSettings :is(.zs-setting-row, .zs-control-surface, .input-group-text) {
+    border-color: var(--za-border) !important;
+}
+
+#zonely_content #zonelySupportSettings .input-group-text {
+    background: var(--za-well);
+    color: var(--za-text);
+}
+
+html[data-bootstrap-current-content] .za-shell .tagify {
+    --tag-bg: var(--za-well);
+    --tag-hover: var(--za-row);
+    --tag-text-color: var(--za-text);
+    --tag-remove-btn-color: var(--za-muted);
+    --tag-remove-btn-bg--hover: var(--za-text);
+    --placeholder-color: var(--za-muted);
+    --placeholder-color-focus: var(--za-muted);
+    --input-color: var(--za-text);
+    --tags-border-color: var(--za-border);
+    --tags-hover-border-color: var(--za-on-switch);
+    --tags-focus-border-color: var(--za-on-switch);
+    min-height: 40px;
+    border-radius: 9px;
+    background: var(--za-soft);
+    color: var(--za-text);
+}
+
+html[data-bootstrap-current-content] .za-shell .tagify .tagify__tag > div {
+    color: var(--za-text);
+}
+
+html[data-bootstrap-current-content] .za-shell .tagify .tagify__input::before {
+    color: var(--za-muted);
+}
+
+html[data-bootstrap-current-content] .za-shell .image-input-wrapper.zonely-image-wrapper-empty {
+    position: relative;
+    background-color: var(--za-soft) !important;
+}
+
+html[data-bootstrap-current-content] .za-shell .image-input-wrapper .zonely-image-empty-icon:not([hidden]) {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    color: var(--za-muted);
+}
+
+html[data-bootstrap-current-content] .za-shell .zonely-image-empty-icon svg {
+    width: 34px;
+    height: 34px;
+    stroke-width: 1.6;
+}
+
+#zonely_content #soncekilisler .giveaway-thumbnail {
+    width: 46px;
+    height: 46px;
+    flex: none;
+}
+
+#zonely_content #soncekilisler .giveaway-thumbnail .symbol-badge {
+    inset: auto -4px -4px auto;
+}
+
+#zonely_content #soncekilisler :is(td, th) {
+    white-space: normal;
+}
+
+#zonely_content #soncekilisler td:nth-last-child(2) { min-width: 82px; }
+
+#zonely_content :is(#minigameAdminV2, #drawer_minigames_edit) :is(.mg-main-tabs, .mg-drawer-tabs) {
+    gap: 4px;
+    border-radius: 10px;
+    background: var(--za-soft);
+}
+
+/* The inline studio shares the panel's viewport. Only the selected form scrolls. */
+html[data-bootstrap-current-content]:has(#zonely_content .ze-admin-editor-page #drawer_minigames_edit) {
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+body.za-shell:has(#zonely_content .ze-admin-editor-page #drawer_minigames_edit) {
+    height: 100dvh;
+    overflow: hidden;
+}
+body.za-shell:has(#zonely_content .ze-admin-editor-page #drawer_minigames_edit) :is(.za-frame,.za-workspace) {
+    height: 100dvh;
+    min-height: 0;
+}
+body.za-shell:has(#zonely_content .ze-admin-editor-page #drawer_minigames_edit) .za-topbar {
+    bottom: 8px !important;
+}
+body.za-shell:has(#zonely_content .ze-admin-editor-page #drawer_minigames_edit) .za-footer {
+    flex: 0 0 74px;
+}
+html[data-bootstrap-current-content] body #zonely_content:has(.ze-admin-editor-page #drawer_minigames_edit) {
+    flex: 1 1 0;
+    min-height: 0;
+    padding-bottom: 0 !important;
+}
+html[data-bootstrap-current-content] body #zonely_content .ze-admin-editor-page:has(#drawer_minigames_edit),
+html[data-bootstrap-current-content] body #zonely_content .ze-admin-editor-page #drawer_minigames_edit,
+html[data-bootstrap-current-content] body #zonely_content .ze-admin-editor-page #drawer_minigames_edit > .mg-drawer-card {
+    display: flex !important;
+    flex-direction: column;
+    min-width: 0;
+    height: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+}
+html[data-bootstrap-current-content] body #zonely_content .ze-admin-editor-page #drawer_minigames_edit .mg-drawer-body {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+html[data-bootstrap-current-content] body #zonely_content .ze-admin-editor-page #drawer_minigames_edit .mg-drawer-card .mg-drawer-panel.active {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    min-width: 0;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    scroll-padding-block: 16px;
+    scrollbar-gutter: stable;
+    padding: clamp(14px, 1.6vw, 22px) !important;
+}
+html[data-bootstrap-current-content] body #zonely_content .ze-admin-editor-page #drawer_minigames_edit .mg-drawer-card .mg-drawer-panel.active:is([data-mg-drawer-panel="html"],[data-mg-drawer-panel="schema"]) {
+    display: flex !important;
+    flex-direction: column;
+    overflow: hidden !important;
+    padding: 0 !important;
+    scrollbar-gutter: auto;
+}
+#zonely_content .ze-admin-editor-page #drawer_minigames_edit :is(.mg-code-layout,.mg-blueprint-studio) {
+    flex: 1 1 0;
+    height: auto !important;
+    min-height: 0 !important;
+}
+#zonely_content .ze-admin-editor-page #drawer_minigames_edit .mg-drawer-tabs-wrap {
+    min-height: 0;
+    overflow: hidden !important;
+    flex: 0 0 auto;
+}
+#zonely_content .ze-admin-editor-page #drawer_minigames_edit .mg-drawer-tabs {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100%;
+    overflow: auto hidden !important;
+}
+#zonely_content #drawer_minigames_edit .mg-console-studio {
+    min-height: 0 !important;
+    height: 100%;
+    overflow: visible !important;
+}
+#zonely_content #drawer_minigames_edit .mg-console-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(190px, 24%);
+    align-items: start;
+    gap: 14px;
+    min-height: min(100%, 300px);
+    height: 100%;
+}
+#zonely_content #drawer_minigames_edit .mg-console-columns > div {
+    width: 100%; margin: 0; min-width: 0; padding: 0 !important;
+}
+#zonely_content #drawer_minigames_edit .mg-console-main-column {
+    min-height: 0 !important;
+}
+#zonely_content #drawer_minigames_edit .mg-console-main-column .mg-console-output {
+    min-height: 0 !important;
+    overscroll-behavior: contain;
+}
+#zonely_content #drawer_minigames_edit .mg-console-commandbar {flex-wrap: wrap; gap: 6px !important}
+#zonely_content #drawer_minigames_edit .mg-console-command-input {min-width: min(100%, 140px) !important}
+#zonely_content #drawer_minigames_edit #mgConsoleMetrics .alert-secondary {
+    color: var(--za-muted); background: var(--za-soft);
+    border: 1px solid var(--za-border); padding: 14px; line-height: 1.5;
+}
+@media (max-width: 1100px) {
+    #zonely_content #drawer_minigames_edit .mg-console-columns { grid-template-columns: 1fr; height: auto; }
+    #zonely_content #drawer_minigames_edit .mg-console-columns > div:first-child { height: clamp(260px, 40vh, 440px) !important; }
+    #zonely_content #drawer_minigames_edit .mg-console-columns > div:last-child {height: auto !important;grid-row:1}
+    #zonely_content #drawer_minigames_edit .mg-console-studio {height:auto}
+}
+@media (max-width: 820px), (max-height: 570px) {
+    body.za-shell:has(#zonely_content .ze-admin-editor-page #drawer_minigames_edit) .za-footer {visibility: hidden;flex-basis:68px}
+    #zonely_content .ze-admin-editor-page #drawer_minigames_edit .mg-general-layout {display:flex!important;flex-direction:column!important;gap:16px!important}
+    #zonely_content .ze-admin-editor-page #drawer_minigames_edit .mg-general-fields {order:-1;min-width:0;width:100%}
+    #zonely_content .ze-admin-editor-page #drawer_minigames_edit .mg-general-fields > .row {grid-template-columns:minmax(0,1fr)!important}
+    #zonely_content .ze-admin-editor-page #drawer_minigames_edit .mg-general-fields > .row > div {grid-column:1/-1!important}
+    #zonely_content .ze-admin-editor-page #drawer_minigames_edit :is(.mg-drawer-header,.mg-drawer-footer) {min-height:44px!important;padding:6px 10px!important}
+}
+
+#zonely_content #drawer_minigames_edit .mg-pane-header {
+    color: var(--za-text);
+    background: var(--za-soft);
+    border: 0;
+    flex-wrap: wrap;
+}
+
+#zonely_content #drawer_minigames_edit .mg-editor-host {
+    display: flex;
+    flex: 1 1 0;
+    min-height: 0;
+    height: auto;
+}
+
+#zonely_content #drawer_minigames_edit .mg-editor-host > .ze-code-workbench {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+#zonely_content #drawer_minigames_edit .mg-editor-host .ze-code-toolbar {
+    flex: 0 0 auto;
+    padding: 6px 12px;
+    background: var(--za-well);
+}
+
+#zonely_content #drawer_minigames_edit .mg-editor-host .CodeMirror {
+    flex: 1 1 0;
+    min-height: 0;
+    height: auto !important;
+}
+
+#zonely_content #drawer_minigames_edit .mg-editor-host .ze-native-code-editor :is(.ze-code-gutter, .ze-code-input) {
+    box-sizing: border-box;
+    padding: 12px !important;
+    font: 13px/1.65 ui-monospace, Consolas, monospace !important;
+}
+
+#zonely_content :is(.mg-main-tabs, .mg-drawer-tabs) > .nav-item > .nav-link,
+#zonely_content :is(.mg-main-tabs, .mg-drawer-tabs) > .nav-link {
+    color: var(--za-muted) !important;
+    box-shadow: none !important;
+}
+
+#zonely_content :is(.mg-main-tabs, .mg-drawer-tabs) .nav-link:is(.active, :hover) {
+    background: var(--za-well) !important;
+    color: var(--za-text) !important;
+}
+
+#zonely_content :is(#minigameAdminV2, #drawer_minigames_edit) .form-check-input:is(:checked, :indeterminate) {
+    background-color: var(--za-on-switch);
+    border-color: transparent;
+}
+
+#zonely_content #mgDrawerClose {
+    background: var(--za-soft);
+    color: var(--za-text);
+}
+
+#zonely_content #drawer_minigames_edit :is(.mg-drawer-header, .mg-drawer-footer) {
+    gap: 12px;
+    padding: 12px clamp(12px, 2vw, 24px) !important;
+    box-shadow: none !important;
+}
+
+#zonely_content #drawer_minigames_edit .mg-drawer-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding: 4px;
+}
+
+#zonely_content #drawer_minigames_edit .mg-drawer-tabs > li {
+    flex: 0 0 auto;
+}
+
+#zonely_content #drawer_minigames_edit .mg-drawer-card .mg-drawer-panel.active:is(
+    [data-mg-drawer-panel="general"], [data-mg-drawer-panel="rewards"], [data-mg-drawer-panel="docs"]
+) {
+    padding: clamp(12px, 2vw, 24px) !important;
+}
+
+#zonely_content #drawer_minigames_edit .mg-general-fields > .row > div {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+
+#zonely_content #drawer_minigames_edit .mg-general-fields > .row {
+    gap: 18px 14px;
+}
+
+#zonely_content #drawer_minigames_edit .mg-general-fields :is(.form-control, .form-select) {
+    min-height: 42px;
+}
+
+#zonely_content #drawer_minigames_edit .mg-cover-column {
+    padding: 14px !important;
+    border-radius: 12px;
+    background: var(--za-soft);
+}
+
+#zonely_content #drawer_minigames_edit .mg-cover-column > div {
+    margin-bottom: 0 !important;
+}
+
+@media (min-width: 1200px) {
+    #zonely_content #drawer_minigames_edit .mg-general-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(210px, 260px) !important;
+        gap: 24px !important;
+    }
+
+    #zonely_content #drawer_minigames_edit .mg-cover-column {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+    }
+}
+
+body.za-shell.mg-minigame-modal-open .mg-admin-modal {
+    z-index: 20060 !important;
+}
+
+body.za-shell #mgRewardModal .modal-dialog {
+    width: min(760px, calc(100% - 24px)) !important;
+    max-width: none !important;
+    min-height: calc(100% - 24px) !important;
+    align-items: center !important;
+    margin: 12px auto !important;
+}
+
+body.za-shell #mgRewardForm {
+    max-height: calc(100dvh - 24px) !important;
+    border: 0;
+    border-radius: 16px;
+    color: var(--za-text);
+    background: var(--za-panel);
+}
+
+body.za-shell #mgRewardForm :is(.modal-header, .modal-footer) {
+    flex: 0 0 auto;
+    gap: 8px;
+    padding: clamp(12px, 3vw, 20px);
+}
+
+body.za-shell #mgRewardForm .modal-body {
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+body.za-shell #mgRewardForm .mg-reward-modal-grid,
+body.za-shell #mgRewardForm .mg-reward-command-editor {
+    min-width: 0;
+}
+
+#zonely_content .zn-addons-card .zn-addons-category-panel {
+    border: 0;
+    background: var(--za-soft) !important;
+}
+
+#zonely_content .zn-addons-card .zn-addons-category-btn {
+    color: var(--za-text);
+    box-shadow: none;
+}
+
+#zonely_content .zn-addons-card .zn-addons-category-btn:is(.active, :hover) {
+    background: var(--za-well) !important;
+    border-color: transparent;
+    color: var(--za-text) !important;
+}
+
+#zonely_content .zn-addons-card .zn-addons-category-btn .badge {
+    background: var(--za-well) !important;
+    color: var(--za-muted) !important;
+}
+
+#zonely_content[data-parent-path="/admin/users"] .drawer .accordion-button::after {
+    width: 12px;
+    height: 12px;
+    margin-inline-end: 4px;
+    border: solid var(--za-muted);
+    border-width: 0 1.5px 1.5px 0;
+    background: none;
+    transform: rotate(225deg);
+}
+
+#zonely_content[data-parent-path="/admin/users"] .drawer .accordion-button.collapsed::after {
+    transform: rotate(45deg);
+}
+
+#zonely_content[data-parent-path="/admin/users"] .drawer :is(svg, i).text-primary,
+#zonely_content[data-parent-path="/admin/users"] .drawer .svg-icon.text-primary {
+    color: var(--za-muted) !important;
+}
+
+/* ==========================================================================
+   SUPPORT TICKET VIEW
+   Use the support palette for the conversation and ticket details. Keep
+   message and reply controls usable at narrow widths.
+   ========================================================================== */
+html[data-bootstrap-current-content] body #drawer_supports_edit.ze-support-drawer {
+    --support-surface: var(--sq-drawer-bg, var(--sq-bg-sidebar, var(--bs-body-bg)));
+    --support-soft: var(--sq-bg-soft, var(--bs-tertiary-bg));
+    --support-input: var(--sq-input-bg, var(--bs-body-bg));
+    --support-text: var(--sq-text-main, var(--bs-body-color));
+    --support-muted: var(--sq-text-muted, var(--bs-secondary-color));
+    --support-line: var(--sq-border, var(--bs-border-color));
+    --support-accent: var(--sq-primary, var(--za-text));
+    background: var(--support-surface) !important;
+    color: var(--support-text) !important;
+}
+html[data-bootstrap-current-content] body #drawer_supports_edit.ze-support-drawer :is(.support-drawer-card,.card-body,.support-messages-scroll,.support-typing-section) {
+    background: var(--support-surface) !important;
+    color: var(--support-text) !important;
+    border-color: var(--support-line) !important;
+}
+html[data-bootstrap-current-content] body #drawer_supports_edit.ze-support-drawer > .support-drawer-card > .card-header,
+html[data-bootstrap-current-content] body #drawer_supports_edit.ze-support-drawer .card-footer.support-compose-footer {
+    background: color-mix(in srgb, var(--support-surface) 92%, var(--support-soft) 8%) !important;
+    color: var(--support-text) !important;
+    border-color: var(--support-line) !important;
+}
+html[data-bootstrap-current-content] body #drawer_supports_edit.ze-support-drawer .card-header .card-title a { color: var(--support-text) !important; }
+html[data-bootstrap-current-content] body #drawer_supports_edit.ze-support-drawer :is(.card-title,.support-messages-scroll,.support-compose-footer) { min-inline-size: 0; }
+html[data-bootstrap-current-content] body #drawer_supports_edit.ze-support-drawer :is(.card-title a,.support-messages-scroll) { overflow-wrap: anywhere; }
+html[data-bootstrap-current-content] body #drawer_supports_edit.ze-support-drawer .support-messages-scroll :is(img,video,pre) { max-inline-size: 100%; }
+html[data-bootstrap-current-content] body #drawer_supports_edit.ze-support-drawer .card-toolbar > span {
+    border-color: var(--support-line) !important;
+    background: var(--support-soft) !important;
+    color: var(--support-muted) !important;
+}
+html[data-bootstrap-current-content] body #drawer_supports_edit.ze-support-drawer :is(.form-control,.form-select,.select2-selection,.fr-toolbar,.fr-wrapper,.fr-element,.fr-second-toolbar,.ai-ed-shell,.ai-ed-bar) {
+    border-color: var(--support-line) !important;
+    background: var(--support-input) !important;
+    color: var(--support-text) !important;
+}
+html[data-bootstrap-current-content] body #drawer_supports_edit.ze-support-drawer :is(.fr-placeholder,.form-control::placeholder) { color: var(--support-muted) !important; }
+html[data-bootstrap-current-content] body #drawer_supports_edit.ze-support-drawer .card-toolbar > .btn {
+    border: 1px solid var(--support-line) !important;
+    background: var(--support-soft) !important;
+    color: var(--support-text) !important;
+}
+html[data-bootstrap-current-content] body #drawer_supports_edit.ze-support-drawer .card-toolbar > .btn:hover {
+    border-color: color-mix(in srgb, var(--support-accent) 46%, var(--support-line)) !important;
+    background: color-mix(in srgb, var(--support-accent) 12%, var(--support-soft)) !important;
+    color: var(--support-accent) !important;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit.ze-support-drawer .admin-support-ticket {
+    --ticket-spacing: clamp(14px, 2vw, 26px);
+    --ticket-thread: color-mix(in srgb, var(--support-input) 40%, var(--support-surface));
+    --ticket-outline: color-mix(in srgb, var(--support-text) 13%, transparent);
+    --ticket-bubble: color-mix(in srgb, var(--support-text) 6%, var(--support-surface));
+    border-radius: 16px !important;
+    overflow: hidden;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .support-ticket-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    padding: var(--ticket-spacing) !important;
+    border-bottom: 1px solid var(--ticket-outline) !important;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .support-ticket-heading {
+    flex: 1 1 20rem;
+    min-width: 0;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .support-ticket-reference {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin-bottom: 6px;
+    color: var(--support-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .support-ticket-id {
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--ticket-bubble);
+    color: var(--support-text);
+    font-variant-numeric: tabular-nums;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .support-ticket-heading h2 {
+    margin: 0;
+    color: var(--support-text) !important;
+    font-size: clamp(19px, 2.35vw, 28px);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+}
+
+.support-ticket-requester {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    color: var(--support-text);
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.support-ticket-requester img {
+    flex: 0 0 28px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .card-toolbar {
+    max-width: 100%;
+    margin: 0;
+    flex-wrap: wrap !important;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .card-toolbar > span {
+    display: inline-flex;
+    height: auto;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit.ze-support-drawer .admin-support-ticket .card-toolbar > [id^="statusText_"]:has(.badge) {
+    padding: 0;
+    background: transparent !important;
+    border-color: transparent !important;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .support-ticket-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(210px, 27%);
+    grid-template-areas: "thread details";
+    gap: var(--ticket-spacing);
+    align-items: start;
+    padding: var(--ticket-spacing);
+}
+.support-ticket-thread { grid-area: thread; min-width: 0; }
+.support-ticket-details {
+    grid-area: details;
+    min-width: 0;
+    border-radius: 12px;
+    padding: 16px;
+    background: var(--ticket-thread);
+}
+.support-ticket-details h3 { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 15px; }
+.support-ticket-owner > span { font-size: 12px; color: var(--support-muted); }
+.support-ticket-details .support-ticket-meta {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: baseline;
+    gap: 7px 12px;
+    margin: 14px 0;
+    font-size: 12px;
+}
+.support-ticket-meta dt { font-weight: 500; color: var(--support-muted); }
+.support-ticket-meta dd { margin: 0; overflow-wrap: anywhere; }
+.support-ticket-details .chips:empty::after { content: "—"; color: var(--support-muted); }
+.support-ticket-details .support-ticket-presence { flex-direction: column; align-items: start; }
+.support-ticket-details .support-ticket-presence .group { display: grid; gap: 5px; }
+@media (max-width: 850px) {
+    html[data-bootstrap-current-content] body #drawer_supports_edit .support-ticket-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "details" "thread"; }
+}
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .support-ticket-presence {
+    flex: 0 0 100%;
+    min-width: 0;
+    padding: 0;
+    gap: 6px 18px;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .support-ticket-presence .group {
+    font-size: 12px;
+}
+
+html[data-bootstrap-current-content] body #zonely_content .ze-admin-editor-page #drawer_supports_edit .admin-support-ticket .support-messages-scroll {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: max(220px, 52svh) !important;
+    overscroll-behavior-y: auto !important;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit.ze-support-drawer .admin-support-ticket .support-messages-scroll {
+    background: var(--ticket-thread) !important;
+    padding: var(--ticket-spacing) !important;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .support-messages-scroll:focus-visible {
+    outline: 2px solid var(--support-accent);
+    outline-offset: -2px;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket :is(#firstMessageContainer2, #messagesContainer2) > [data-message-id] {
+    margin-block: 0 !important;
+    min-width: 0;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket :is(#firstMessageContainer2, #messagesContainer2) > * > .d-flex.flex-column {
+    min-width: 0;
+    max-width: min(94%, 650px);
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket [data-zonely-element="message-text"] {
+    width: fit-content !important;
+    max-width: min(100%, 650px) !important;
+    min-width: 0;
+    background: var(--ticket-bubble) !important;
+    border: 0 !important;
+    color: var(--support-text) !important;
+    font-weight: 400 !important;
+    overflow-wrap: anywhere;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket #messagesContainer2 > .justify-content-end [data-zonely-element="message-text"] {
+    background: color-mix(in srgb, var(--support-text) 5%, var(--ticket-bubble)) !important;
+    border-color: var(--ticket-outline) !important;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .support-typing-section:not(:has(.typing-wrap:not(:empty))) {
+    display: none !important;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit.ze-support-drawer .admin-support-ticket .support-compose-footer {
+    padding: 12px var(--ticket-spacing) var(--ticket-spacing) !important;
+    border-top: 0 !important;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .support-compose-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-bottom: 9px;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .support-compose-heading label {
+    font-size: 13px;
+    font-weight: 650;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .support-quick-answer {
+    width: min(100%, 15rem);
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .ai-ed-shell {
+    --ed-text: var(--support-text);
+    --ed-muted: var(--support-muted);
+    --ed-bar-text: var(--support-text);
+    --ed-bar-hover: var(--ticket-bubble);
+    --ed-bar-active: var(--ticket-outline);
+    border: 0 !important;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .ai-ed-shell:not(.ai-ed-fullscreen) .ai-ed-content {
+    min-height: 112px !important;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .ai-ed-shell:not(.ai-ed-fullscreen) :is(.fr-box, .fr-wrapper) {
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .ai-ed-shell:not(.ai-ed-fullscreen) .fr-element.fr-view {
+    min-height: 96px !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .ai-ed-bar {
+    justify-content: flex-start;
+    width: 100%;
+    border: 0 !important;
+    box-shadow: none;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .ai-ed-b.is-on {
+    color: var(--support-text);
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .support-compose-actions-right {
+    flex-wrap: wrap;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .support-submit-button {
+    background: var(--support-text) !important;
+    color: var(--support-surface) !important;
+}
+
+html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket [hidden],
+.ze-admin-editor-page #drawer_supports_edit .admin-support-ticket [data-zonely-drawer-dismiss],
+.ze-admin-editor-page #drawer_supports_edit .admin-support-ticket .support-compose-actions-left {
+    display: none !important;
+}
+
+.ze-admin-editor-page #drawer_supports_edit[data-support-closed="1"] .admin-support-ticket .support-compose-footer {
+    display: none !important;
+}
+
+@media (max-width: 575.98px) {
+    html[data-bootstrap-current-content] body #drawer_supports_edit .admin-support-ticket .card-toolbar {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+ 
+
+#zonely_content .ze-admin-editor-page #supportsEditForm,
+#zonely_content .ze-admin-editor-page #drawer_supports_edit,
+#zonely_content .ze-admin-editor-page #drawer_supports_edit .support-drawer-card {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+#zonely_content .ze-admin-editor-page #drawer_supports_edit .support-compose-actions {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 575.98px) {
+    #zonely_content #drawer_supports_edit :is(.support-compose-heading, .support-quick-answer, .support-compose-actions-right) {
+        min-width: 0;
+        max-width: 100%;
+        flex-wrap: wrap;
+    }
+}
+
+#zonely_content #drawer_supports_edit .admin-support-ticket .support-ticket-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+}
+
+#zonely_content #drawer_supports_edit .support-ticket-header > .card-toolbar {
+    width: auto;
+    justify-content: flex-end;
+}
+
+html[data-bootstrap-current-content] #zonely_content :is(.ze-admin-editor-page, .ze-ajax-editor-page) .card > :is(.card-header, .card-footer) {
+    border-color: transparent !important;
+}
+
+html[data-bootstrap-current-content] #zonely_content :is(.zs-setting-row, .sq-settings-card, .zs-control-surface, .zs-limit-group,
+    .select2-selection, .tagify, .table > :not(caption) > * > *, .input-group-text, .theme-selector-list-panel,
+    .theme-card, .zn-addon-row, .products-hierarchy-item, .products-hierarchy-bar) {
+    border-color: transparent !important;
+}
+
+#zonely_content[data-parent-path="/admin/shopsettings"] :is(table, thead, tbody, tfoot, tr, th, td) {
+    --bs-table-bg: transparent;
+    --bs-table-accent-bg: transparent;
+    background-color: transparent !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+}
+
+#zonely_content[data-parent-path="/admin/shopsettings"] :is(.card-header, .card-footer, .separator, hr) {
+    border: 0 !important;
+}
+
+#zonely_content[data-parent-path="/admin/shopsettings"] :is(.separator, hr) { background: none; opacity: 0; }
+
+#zonely_content #themeManager .theme-selector-layout {
+    display: block !important;
+}
+
+#zonely_content #themeManager .theme-selector-layout > aside {
+    display: none !important;
+}
+
+#zonely_content #themeManager .theme-selector-table tbody {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px;
+}
+
+#zonely_content #themeManager .theme-selector-table tbody :is(tr, td) {
+    display: block;
+    width: auto !important;
+    min-width: 0;
+}
+
+#zonely_content #googleMailApp .gm-layout {
+    display: grid !important;
+    grid-template-columns: minmax(160px, 205px) minmax(0, 1fr) !important;
+    min-width: 0;
+}
+
+#zonely_content[data-path="/admin/mail/bulk"] #googleMailApp .gm-layout,
+#zonely_content[data-path="/admin/mail/bulk/"] #googleMailApp .gm-layout { display: none !important; }
+
+#zonely_content #googleMailApp .gm-bulk-page {
+    min-width: 0;
+    background: var(--za-surface);
+    border: 0;
+}
+
+#zonely_content #googleMailApp .gm-bulk-page .card-header { align-items: center; }
+#zonely_content #googleMailApp .gm-bulk-page .modal-title { margin: 0; color: var(--za-text); }
+#zonely_content #googleMailApp .gm-bulk-page :is(.card-header, .card-footer) { border: 0; }
+
+#zonely_content #googleMailApp .gm-layout:not(:has(> .gm-sidebar)) {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+
+#zonely_content #googleMailApp .gm-sidebar {
+    padding: 18px 12px;
+    background: var(--za-surface);
+    border: 0 !important;
+    border-radius: 12px;
+}
+
+#zonely_content #googleMailApp .gm-sidebar-title {
+    margin: 0 0 10px;
+    padding-inline: 10px;
+    color: var(--za-text);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+#zonely_content #googleMailApp .gm-nav {
+    display: grid !important;
+    gap: 4px;
+    list-style: none;
+}
+
+#zonely_content #googleMailApp .gm-template-tabs {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+}
+
+#zonely_content #googleMailApp .gm-nav .gm-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+    padding-inline: 10px;
+    border: 0 !important;
+}
+
+#zonely_content #googleMailApp .gm-nav .gm-nav-link svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+}
+
+@media (max-width: 767.98px) {
+    #zonely_content #googleMailApp .gm-layout { grid-template-columns: minmax(0, 1fr) !important; }
+    #zonely_content #googleMailApp .gm-sidebar { padding: 12px; }
+    #zonely_content #googleMailApp .gm-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #zonely_content #googleMailApp .gm-toolbar-search { min-width: 0; }
+}
+
+@media (max-width: 1200px) {
+    #zonely_content #themeManager .theme-selector-table tbody { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+}
+
+@media (max-width: 767.98px) {
+    #zonely_content #themeManager .theme-selector-table tbody { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
+@media (max-width: 460px) {
+    #zonely_content #themeManager .theme-selector-table tbody { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+#zonely_content .theme-selector-table tbody tr:has(.ze-dt-empty-cell) { grid-column: 1 / -1; }
+
+#zonely_content .za-coupon-page > #drawer_coupons_list {
+    position: static;
+    width: 100% !important;
+    max-width: none;
+    visibility: visible;
+    transform: none;
+    overflow: visible;
+    background: transparent;
+}
+#zonely_content .za-coupon-page > #drawer_coupons_list :is(#drawer_coupons_list_close, .card-footer) {
+    display: none;
+}
+
+.za-shell .ze-native-tree {
+    min-height: 180px;
+    max-height: 360px;
+    overflow: auto;
+    padding: 8px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--za-soft);
+}
+
+.za-shell .ze-native-tree-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.za-shell .ze-native-tree-children > .ze-native-tree-list {
+    padding-inline-start: 22px;
+}
+
+.za-shell .ze-native-tree-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 38px;
+    padding: 4px 7px;
+    border-radius: 9px;
+}
+
+.za-shell .ze-native-tree-row:hover {
+    background: var(--za-well);
+}
+
+.za-shell .ze-native-tree-toggle,
+.za-shell .ze-native-tree-spacer {
+    width: 24px;
+    min-width: 24px;
+    height: 24px;
+    display: inline-grid;
+    place-items: center;
+}
+
+.za-shell .ze-native-tree-toggle {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--za-muted);
+}
+
+.za-shell .ze-native-tree-node.is-open > .ze-native-tree-row .ze-native-tree-toggle svg {
+    transform: rotate(90deg);
+}
+
+.za-shell .ze-native-tree-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+    margin: 0;
+    cursor: pointer;
+    color: var(--za-text);
+}
+
+.za-shell .ze-native-tree-label > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.za-shell .ze-native-tree-icon {
+    display: inline-grid;
+    place-items: center;
+    color: var(--za-muted);
+}
+
+.za-shell .ze-native-tree-node.is-search-hidden {
+    display: none !important;
+}
+
+.za-shell .ze-native-tree-loading,
+.za-shell .ze-native-tree-empty {
+    min-height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--za-muted);
+}
+
+
+#zonely_content .za-coupon-page .ze-coupon-list-controls > div:last-child { position: relative; }
+#zonely_content .za-coupon-page .ze-coupon-list-controls input {
+    padding-inline-start: 38px;
+}
+#zonely_content .za-coupon-page .ze-coupon-list-controls > div:last-child > .svg-icon {
+    inset: 50% auto auto 11px;
+    margin: 0 !important;
+    translate: 0 -50%;
+    pointer-events: none;
+    color: var(--za-muted);
+}
+
+
+html[data-bootstrap-current-content] #googleMailApp :is(#googleMailSettingsBtn, #googleMailSentSettingsBtn) { display: none !important; }
+#zonely_content #dbmTransferPane .ze-convert-card { max-width: 780px; border: 0 !important; background: var(--za-surface); }
+#zonely_content #dbmTransferPane .ze-convert-card :is(.card-header, .card-body) { padding: clamp(16px, 3vw, 24px); border: 0; }
+#zonely_content #dbmTransferPane .ze-convert-card form { display: grid; gap: 16px; }
+#zonely_content #dbmTransferPane .ze-convert-section { min-width: 0; padding: 14px; border: 0; border-radius: 10px; background: var(--za-bg); }
+#zonely_content #dbmTransferPane .ze-convert-footer { display: flex; justify-content: flex-end; }
+#zonely_content #dbmTransferPane :is(select,input[type="file"]) { max-width: 100%; }
+
+html[data-bootstrap-current-content] .ze-color-picker { position:fixed; z-index:2147483001; padding:14px; border:1px solid var(--za-border); border-radius:14px; background:var(--za-surface); color:var(--za-text); box-shadow:0 16px 60px #0005; max-height:calc(100dvh - 24px); overflow:auto; }
+html[data-bootstrap-current-content] .ze-color-head,html[data-bootstrap-current-content] .ze-color-footer { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+html[data-bootstrap-current-content] .ze-color-head { margin-bottom:12px; font-size:14px; }
+html[data-bootstrap-current-content] .ze-color-picker button { border:1px solid var(--za-border); border-radius:7px; min-height:30px; background:var(--za-well); color:var(--za-text); padding:4px 10px; cursor:pointer; }
+html[data-bootstrap-current-content] .ze-color-plane { position:relative; height:156px; border-radius:8px; background-image:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent); touch-action:none; cursor:crosshair; }
+html[data-bootstrap-current-content] .ze-color-plane > span { position:absolute; width:14px; height:14px; border-radius:50%; border:2px solid white; box-shadow:0 0 0 1px #0008; transform:translate(-50%,-50%); pointer-events:none; }
+html[data-bootstrap-current-content] .ze-color-slider { display:grid; grid-template-columns:70px 1fr; gap:10px; align-items:center; margin:12px 0; font-size:12px; color:var(--za-muted); }
+html[data-bootstrap-current-content] .ze-color-slider input { width:100%; accent-color:var(--za-text); }
+html[data-bootstrap-current-content] .ze-color-slider[hidden] { display:none !important; }
+html[data-bootstrap-current-content] .ze-color-value-row { display:flex; gap:10px; align-items:center; }
+html[data-bootstrap-current-content] .ze-color-value-row input { width:100%; min-width:0; height:38px; font:13px ui-monospace,Consolas,monospace; }
+html[data-bootstrap-current-content] .ze-color-preview { display:block; width:38px; height:38px; flex-shrink:0; border:1px solid var(--za-border); border-radius:8px; background:var(--ze-color-value); }
+html[data-bootstrap-current-content] .ze-color-swatches { display:flex; flex-wrap:wrap; gap:7px; margin:12px 0; }
+html[data-bootstrap-current-content] .ze-color-swatches button { width:22px; height:22px; min-height:22px; padding:0; border-radius:6px; }
+html[data-bootstrap-current-content] .ze-color-picker [data-done] { background:var(--za-text); border-color:var(--za-text); color:var(--za-bg); }
+html[data-bootstrap-current-content] .ze-color-picker :focus-visible { outline:2px solid var(--za-text); outline-offset:2px; }
+html[data-bootstrap-current-content] .ze-color-picker,
+html[data-bootstrap-current-content] .ze-color-picker :is(button, [data-value], .ze-color-preview) { border: 0; }
+html[data-bootstrap-current-content] .ze-color-picker [data-value] { padding-inline: 8px; border-radius: 7px; background: var(--za-well); color: var(--za-text); }
+html[data-bootstrap-current-content] :is(#zonely_content, .ze-code-dialog) .ze-native-code-editor {
+    display: grid !important;
+    grid-template-columns: 42px minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+    height: 300px;
+    overflow: hidden;
+    border: 0 !important;
+    background: var(--za-bg) !important;
+}
+html[data-bootstrap-current-content] :is(#zonely_content, .ze-code-dialog) .ze-native-code-editor :is(.ze-code-gutter, .ze-code-input) {
+    width: 100% !important;
+    min-width: 0;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 12px;
+    border: 0 !important;
+    border-radius: 0;
+    box-shadow: none !important;
+    font: 13px/1.65 ui-monospace, Consolas, monospace;
+}
+html[data-bootstrap-current-content] :is(#zonely_content, .ze-code-dialog) .ze-native-code-editor .ze-code-gutter { overflow: hidden; background: var(--za-soft); color: var(--za-muted); text-align: end; user-select: none; }
+html[data-bootstrap-current-content] :is(#zonely_content, .ze-code-dialog) .ze-native-code-editor .ze-code-input { resize: none; overflow: auto; background: transparent !important; color: var(--za-text) !important; caret-color: var(--za-text); tab-size: 4; }
+html[data-bootstrap-current-content] :is(#zonely_content, .ze-code-dialog) .ze-native-code-editor .ze-code-input:focus-visible { outline: 1px solid color-mix(in srgb, var(--za-text) 28%, transparent); outline-offset: -1px; }
+
+#za-menu-settings .za-section-subheading { padding-inline: 4px; margin-bottom: 7px; color: var(--za-text); font-size: 13px; font-weight: 600; }
+#za-menu-settings .za-section-link[aria-current="page"] { color: var(--za-text); background: var(--za-well); font-weight: 600; }
+#za-menu-settings .za-section-link[aria-current="page"] svg { color: inherit; }
+#za-menu-settings .za-section-subheading:first-child { margin-top: 0; }
+
+#zonely_content[data-path^="/admin/mail/settings"] #googleMailApp :is(#googleMailLoading, #googleMailDisconnected, #googleMailStandaloneTemplates, #googleMailConnected) {
+    display: none !important;
+}
+#zonely_content .gm-settings-page { min-width: 0; border: 0; background: var(--za-surface); }
+#zonely_content .gm-settings-page :is(.card-header, .card-body, .card-footer) { padding: clamp(14px, 2vw, 22px); border: 0; }
+#zonely_content .gm-settings-page .modal-title { margin: 0 0 4px; color: var(--za-text); }
+#zonely_content .gm-settings-page :is(.gm-settings-provider, .gm-settings-panel) { padding: 14px; border: 0 !important; border-radius: 10px; background: var(--za-bg); }
+#zonely_content .gm-settings-page .gm-settings-provider:has(input:checked) { background: var(--za-well); }
+#zonely_content .gm-settings-page :is(.form-control, .form-select) { border-color: transparent; }
+
+#zonely_content #databaseManagerApp :is(.dbm-main-header, .dbm-search-builder, .dbm-chart-card, .dbm-panel, .dbm-table-wrap, .dbm-table-item, .dbm-side-section, .btn, .form-control, .form-select) {
+    border: 0 !important;
+    box-shadow: none !important;
+}
+#zonely_content #databaseManagerApp :is(.dbm-main-header, .dbm-search-builder, .dbm-chart-card, .dbm-table-wrap) { background: var(--za-surface); }
+#zonely_content #dbmTransferPane { padding: 16px; }
+#zonely_content #dbmTransferPane .ze-convert-card { margin: 0; }
+#zonely_content #dbmTransferPane .ze-convert-card > .card-header { display: none; }
+@media (max-width: 767.98px) {
+    #zonely_content #databaseManagerTabs { flex-wrap: wrap !important; overflow: visible !important; justify-content: flex-start; gap: 4px; }
+    #zonely_content #databaseManagerTabs .nav-link { white-space: nowrap; }
+}
+
+#zonely_content :is(.ze-search-toggle, .ze-search-input, .ze-view-mode-switch, .ze-view-mode-btn, .ze-row-detail, .ze-row-avatar, .ze-structured-row-avatar),
+#zonely_content[data-parent-path="/admin/appeals"] :is(.ze-appeal-inline-applicants, .ze-appeal-applicants, .ze-appeal-drawer .card-footer, .btn),
+#zonely_content:is([data-path="/admin/supports"], [data-path="/admin/supports/"])
+    :is(#supportsTypeSelect, #supportsStatusSelect, #supportsTable > :is(thead, tbody) > tr > :is(th, td)) {
+    border: 0 !important;
+    box-shadow: none !important;
+}
+#zonely_content[data-parent-path="/admin/appeals"] .ze-structured-list-card :is(.symbol, .ze-structured-meta > *) { border-color: transparent !important; }
+
+#zonely_content :is(.ze-search-toggle, .ze-search-input, .ze-view-mode-btn):focus-visible {
+    outline: 2px solid var(--za-on-switch);
+    outline-offset: -2px;
+}
+
+#zonely_content[data-parent-path="/admin/shop"] .ze-admin-editor-page .ze-product-type-field { margin-block: 14px !important; padding-block: 12px !important; }
+#zonely_content[data-parent-path="/admin/shop"] .ze-admin-editor-page #formMinecraft > :is(#normalurunproduct, #tekliskinProduct, #skinuyeligiProduct) { margin-top: 16px; }
+#zonely_content[data-parent-path="/admin/shop"] .ze-admin-editor-page #minecraftProductContainer { display: grid; gap: 12px; }
+#zonely_content[data-parent-path="/admin/shop"] .ze-admin-editor-page #sortableProducts { margin: 0; gap: 14px; }
+#zonely_content[data-parent-path="/admin/shop"] .ze-admin-editor-page #addProduct { justify-self: start; margin-top: 0 !important; }
+#zonely_content .za-product-form[data-product-editor] .za-product-kind { margin-block: 6px 0; }
+#zonely_content .za-product-form[data-product-editor] [data-game-package] { padding-block: 18px; }
+
+#zonely_content #themeManager .theme-selector-table tbody tr td { padding: 0 !important; }
+#zonely_content #themeManager .theme-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transform: none !important;
+    transition: none;
+    border: 0 !important;
+}
+#zonely_content #themeManager .theme-card:hover .theme-compare img { object-position: top center; transition: none; }
+#zonely_content #themeManager .theme-preview { height: auto; background: var(--za-soft); }
+#zonely_content #themeManager .theme-compare { overflow: hidden; }
+#zonely_content #themeManager .theme-info { position: static; padding: 12px 14px; backdrop-filter: none; background: var(--za-surface); }
+#zonely_content #themeManager .theme-title { color: var(--za-text); }
+#zonely_content #themeManager :is(.theme-desc,.theme-meta) { color: var(--za-muted); }
+#zonely_content #themeManager .theme-actions { margin-top: auto; padding: 6px 14px 12px; border: 0; background: var(--za-surface); }
+#zonely_content #themeManager .theme-actions:empty { display: none !important; }
+
+/* Match the spacing and foreground of the Bootstrap panel's form sections. */
+#zonely_content:is([data-parent-path="/admin/payment"], [data-path^="/admin/payment"])
+    label[for^="emailRequiredNotice"] { margin-inline-end: 20px; }
+#zonely_content:is([data-parent-path="/admin/payment"], [data-path^="/admin/payment"])
+    :is([id*="commission"], [id*="Commission"]):is(.form-check-input) { margin-inline-start: 0; }
+#zonely_content :is([id^="pluginDownloadRow"]) {
+    margin-block: 12px 16px !important;
+}
+#zonely_content [id^="pluginDownloadRow"] .alert {
+    color: var(--za-text) !important;
+    background: var(--za-soft) !important;
+    border: 0 !important;
+    border-radius: 12px;
+    margin-bottom: 0;
+}
+#zonely_content [id^="pluginDownloadRow"] .alert :is([id^="pluginDownloadTitle"], [id^="pluginDownloadDescription"], a:not(.btn)) {
+    color: inherit !important;
+}
+#zonely_content :is([data-parent-path="/admin/variants"], [data-path^="/admin/variants"]) .variant-options-section {
+    margin-top: 22px !important;
+    padding: 18px !important;
+    background: var(--za-soft);
+    border-radius: 14px;
+}
+#zonely_content :is([data-parent-path="/admin/variants"], [data-path^="/admin/variants"]) .variant-options-list {
+    display: grid;
+    gap: 12px;
+}
+#zonely_content .cc-overview .cc-page-header { margin-bottom: 20px !important; }
+html[data-zonely-bootstrap-panel] :is([id^="drawer_menus_"], [id^="drawer_footer_menus_"]) > .card > .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px !important;
+    background: var(--za-surface);
+    border: 0;
+}
+html[data-zonely-bootstrap-panel] :is([id^="drawer_menus_"], [id^="drawer_footer_menus_"]) .card-title > div > a {
+    color: var(--za-text) !important;
+    text-decoration: none !important;
+}
+#zonely_content :is([id^="drawer_pays_"]) .form-check:has(> input[id^="emailRequiredNotice"]),
+#zonely_content :is([id^="drawer_pays_"]) [id^="reflectCommissionWrap"] {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 9px;
+    min-height: 38px;
+    margin-block: 0 12px !important;
+    margin-inline-end: 18px;
+}
+#zonely_content :is([id^="drawer_pays_"]) label[for^="emailRequiredNotice"] { margin-inline-end: 0; }
+#zonely_content .gm-template-description { color: var(--za-muted); margin: 0 0 18px; }
+html[data-zonely-bootstrap-panel] #googleMailMessageSubject,
+#zonely_content[data-parent-path="/admin/images"] :is(.card-title, h3, .text-gray-900) {
+    color: var(--za-text) !important;
+}
+#zonely_content[data-parent-path="/admin/banneds"] :is(.avatar-stack, .symbol:has(> img)) > img {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 10px !important;
+}
+html[data-zonely-bootstrap-panel] :is(.fr-toolbar, .fr-popup, .fr-modal) { display: none !important; }
+
+/* Page forms and detail cards inherit the panel palette. */
+#zonely_content :is(.ze-role-list-header .ze-role-panel-icon) { display: none !important; }
+#zonely_content[data-parent-path="/admin/images"] :is(.card-title, .image-name, td a, td strong) { color: var(--za-text) !important; }
+#zonely_content[data-parent-path="/admin/supportsettings"] :is(.card-footer, .card-body) { border-block: 0 !important; }
+#zonely_content[data-parent-path="/admin/goals"] .form-switch { align-items: center; gap: 10px; }
+#zonely_content[data-parent-path="/admin/goals"] .form-switch label { margin-block: 0 !important; }
+#zonely_content .variant-options-section .variant-options-list { gap: 12px; }
+#zonely_content .variant-options-section :is(.variant-option-row, .variant-option-item) {
+    padding: 12px; border-radius: 10px; background: var(--za-surface);
+}
+#zonely_content[data-parent-path="/admin/broadcasts"] :is(.image-input-wrapper, [data-zonely-image-preview]) {
+    max-block-size: 300px; max-inline-size: 100%; object-fit: contain;
+}
+#zonely_content .za-coupon-page :is(.drawer, .card-header) { max-inline-size: 100%; }
+#zonely_content .za-coupon-page .card-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px !important; }
+#zonely_content .za-route-editor form { width: 100%; max-width: none; }
+#moduleHealthManager :is([class*="border"], .card) { border: 0 !important; }
+#moduleHealthManager :is(.card, .alert, .table-responsive) { background-color: var(--za-soft); border-radius: 14px; }
+#moduleHealthManager :is(h3,h4,h5,.fw-bolder,.table) { color: var(--za-text) !important; }
+
+/* Keep the template workspace and comparisons in the page layout. */
+html[data-zonely-bootstrap-panel] :is(#workspaceEditorBackdrop,#templateDiffBackdrop) { display: none !important; }
+html[data-zonely-bootstrap-panel] body:is(.workspace-editor-open,.template-diff-open) { overflow: auto !important; }
+html[data-zonely-bootstrap-panel] :is(#workspaceEditorDrawer,#templateDiffDrawer).is-open {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0;
+    transform: none !important;
+    background: var(--za-surface);
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 16px;
+    overflow: hidden;
+}
+html[data-zonely-bootstrap-panel] :is(#workspaceEditorDrawer,#templateDiffDrawer):not(.is-open),
+html[data-zonely-bootstrap-panel] :is(#workspaceManager.workspace-inline-open,#templateChangesManager:has(~ #templateDiffDrawer.is-open)) { display: none !important; }
+.workspace-inline .workspace-sidebar,
+html[data-zonely-bootstrap-panel] .za-workspace-files {
+    padding: 10px;
+    min-width: 0;
+    overflow: auto;
+    background: var(--za-soft);
+}
+.za-workspace-files { display: none; }
+html[data-zonely-bootstrap-panel] .za-workspace-files { display: block; }
+.workspace-inline .workspace-sidebar { max-height: 70dvh; }
+.workspace-inline .workspace-layout { border: 0; }
+@media (min-width: 768px) {
+    .workspace-inline .workspace-layout { grid-template-columns: 255px minmax(0, 1fr); }
+}
+.za-workspace-tree { display: grid; gap: 2px; min-width: 0; }
+.za-workspace-tree .za-workspace-tree { padding-inline-start: 12px; }
+.za-workspace-tree .za-workspace-entry {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 33px;
+    min-width: 0;
+    padding: 5px 8px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--za-text);
+    font-size: 13px;
+    text-align: start;
+    cursor: pointer;
+    list-style: none;
+}
+.za-workspace-tree summary::-webkit-details-marker { display: none; }
+.za-workspace-entry span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.za-workspace-entry svg { width: 15px; height: 15px; flex: none; color: var(--za-muted); }
+.za-workspace-branch > summary > svg:first-child { transition: transform .15s ease; }
+.za-workspace-branch[open] > summary > svg:first-child { transform: rotate(90deg); }
+.za-workspace-tree button.za-workspace-entry { padding-inline-start: 31px; }
+.za-workspace-tree .za-workspace-entry:is(:hover, [aria-current="page"]) { background: var(--za-well); }
+.za-workspace-tree .za-workspace-entry[aria-current="page"] { font-weight: 650; }
+.za-workspace-tree .za-workspace-entry:disabled { cursor: default; opacity: .55; }
+
+html[data-zonely-bootstrap-panel] #workspaceEditorDrawer.is-open {
+    display: flex;
+    flex-direction: column;
+}
+html[data-zonely-bootstrap-panel] #workspaceEditorDrawer.is-open.is-fullscreen {
+    position: fixed !important;
+    inset: 0 !important;
+    height: 100dvh !important;
+    border-radius: 0;
+    z-index: 1405;
+}
+html[data-zonely-bootstrap-panel] #workspaceEditorDrawer .workspace-editor-head {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 16px;
+    border: 0;
+    background: var(--za-surface);
+}
+.workspace-editor-heading { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.workspace-editor-heading h2 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+.workspace-editor-heading #workspaceEditorCount { color: var(--za-muted, var(--bs-secondary-color)); font-size: 12px; }
+#workspaceEditorDrawer [data-workspace-editor-tools] { display: contents; }
+#workspaceEditorDrawer [data-workspace-editor-tools] :is(.ze-code-toolbar-label, [data-ze-code-format], [data-ze-code-full]) { display: none; }
+#workspaceEditorDrawer [data-workspace-editor-tools] .ze-code-toolbar-actions { display: inline-flex; gap: 6px; }
+#workspaceEditorDrawer .workspace-editor-head-actions > button,
+#workspaceEditorDrawer [data-workspace-editor-tools] button { width: 34px; height: 34px; border: 0; border-radius: 8px; background: var(--za-well); color: var(--za-text); }
+#workspaceEditorDrawer [data-workspace-editor-tools] button { display: grid; place-items: center; }
+#workspaceEditorDrawer .workspace-editor-head-actions button:is(:hover,[aria-pressed="true"]) { background: var(--za-soft); }
+.za-workspace-editor-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 255px) minmax(0, 1fr);
+    height: clamp(380px, calc(100dvh - 210px), 760px);
+    min-height: 0;
+}
+.za-workspace-code { min-width: 0; min-height: 0; height: 100%; background: var(--za-bg); }
+html[data-zonely-bootstrap-panel] #workspaceEditorDrawer .za-workspace-code :is(.workspace-code-editor, .CodeMirror, .ze-code-workbench) {
+    min-height: 0 !important;
+    max-height: none !important;
+    height: 100% !important;
+    margin: 0;
+}
+html[data-zonely-bootstrap-panel] #workspaceEditorDrawer .workspace-editor-actions { padding: 10px 16px; border: 0; background: var(--za-surface); }
+html[data-zonely-bootstrap-panel] #workspaceEditorDrawer.is-fullscreen .za-workspace-editor-grid { flex: 1 1 0; height: auto; }
+@media (max-width: 680px) {
+    .workspace-inline .workspace-sidebar { max-height: 25dvh; }
+    .za-workspace-editor-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, auto) minmax(300px, 1fr); height: auto; }
+    html[data-zonely-bootstrap-panel] .za-workspace-files { max-height: 25dvh; }
+    .za-workspace-code { min-height: 300px; height: 55dvh; }
+    html[data-zonely-bootstrap-panel] #workspaceEditorDrawer.is-fullscreen .za-workspace-code { height: 100%; min-height: 0; }
+}
+
+#zonely_content .za-route-actions .dropdown-menu { background: var(--za-surface); color: var(--za-text); border: 0; }
+#zonely_content .za-route-actions .dropdown-item { color: inherit; }
+#zonely_content .za-route-actions .dropdown-item:hover { background: var(--za-soft); }
+#zonely_content .za-route-editor :is(.za-drawer-body, .za-route-context) { width: 100%; max-width: none; }
+
+#zonely_content[data-path^="/admin/page-builder"] { padding-block-start: 0 !important; }
+#zonely_content[data-path^="/admin/page-builder"] > .container-fluid,
+#zonely_content[data-path^="/admin/page-builder"] .theme-builder-card { margin-block-start: 0 !important; padding-block-start: 0 !important; }
+.za-auction-server-page > #drawer_category_list {
+    position: static !important; transform: none !important; visibility: visible;
+    inset: auto !important; width: 100% !important; max-width: none !important;
+    height: auto !important; background: var(--za-surface) !important;
+}
+.za-auction-server-page #category_create { position: static !important; display: block !important; width: 100%; height: auto; opacity: 1; }
+.za-auction-server-page #category_create .modal-dialog { width: 100%; max-width: none; margin: 0; transform: none !important; }
+.za-auction-server-page :is([data-bs-target="#category_create"],#drawer_category_list_close) { display: none !important; }
+#zonely_content :is(#sonodemeler_arama, #sonsayfalar_arama) ~ .ze-search-toggle { display: none !important; }
+
+#zonely_content[data-parent-path="/admin/suggestions"] :is(.za-suggestion-user,.za-suggestion-metrics,.za-suggestion-count,.za-suggestion-grip) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+#zonely_content[data-parent-path="/admin/suggestions"] .za-suggestion-user .avatar-stack { width: 40px; height: 40px; flex: 0 0 40px; }
+#zonely_content[data-parent-path="/admin/suggestions"] .za-suggestion-user .avatar-img { width: 100%; height: 100%; object-fit: cover; border-radius: 9px; }
+#zonely_content[data-parent-path="/admin/suggestions"] .za-suggestion-account { min-width: 0; color: var(--za-text); overflow-wrap: anywhere; }
+#zonely_content[data-parent-path="/admin/suggestions"] :is(.za-suggestion-count,.za-suggestion-grip) {
+    min-height: 30px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    color: var(--za-text);
+    background: var(--za-soft);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+#zonely_content[data-parent-path="/admin/suggestions"] :is(.za-suggestion-count,.za-suggestion-grip) svg { width: 15px; height: 15px; margin: 0; color: var(--za-muted); }
+#zonely_content[data-parent-path="/admin/suggestions"] .ze-row-details { align-items: center; flex-wrap: wrap; gap: 8px; }
+
+#zonely_content .za-route-actions[open] > .dropdown-menu { display: block; }
+#zonely_content .za-route-actions > summary { list-style: none; }
+#zonely_content .za-route-actions > summary::-webkit-details-marker { display: none; }
+html[data-zonely-bootstrap-panel] #zonely_content[data-panel-page="routes"] .za-route-actions .dropdown-menu { min-width: max-content; }
+
+#zonely_content #minigameAdminV2 .mg-page-panel > .card > .mg-list-heading {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px 16px !important;
+    min-height: 0 !important;
+    padding-block: 14px !important;
+}
+#zonely_content #minigameAdminV2 .mg-list-heading > .card-toolbar {
+    flex: 1 1 auto !important;
+    justify-content: flex-end !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+}
+#zonely_content #minigameAdminV2 .mg-list-heading > .card-toolbar > .mg-list-actions {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    flex: 1 1 auto !important;
+    min-width: 0;
+    gap: 8px !important;
+    margin: 0 !important;
+}
+#zonely_content #minigameAdminV2 .mg-list-actions :is(.btn,.form-control) {
+    min-height: 40px;
+    margin-block: 0 !important;
+}
+#zonely_content #minigameAdminV2 .mg-gateway [data-panel-body]:not(:empty) {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    gap: 12px;
+    padding: 10px 0 16px;
+    border-bottom: 1px solid var(--bs-border-color);
+}
+#zonely_content #minigameAdminV2 .mg-gateway :is([data-installer],form) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 0 !important;
+    border: 0 !important;
+    padding: 0 !important;
+}
+#zonely_content #minigameAdminV2 .mg-gateway form[data-settings-panel] { align-items: flex-end; }
+#zonely_content #minigameAdminV2 .mg-gateway :is(strong,label) { flex: 1 1 240px; margin: 0 !important; }
+#zonely_content #minigameAdminV2 .mg-gateway form > div {margin: 0 !important}
+#zonely_content #minigameAdminV2 .mg-gateway [data-installer] a { padding: 8px 12px !important; }
+#zonely_content #drawer_minigames_edit .mg-general-layout > #mgNetworkFields {
+    display: grid !important;
+    grid-column: 1/-1 !important;
+    order: 1;
+    width: 100%;
+    grid-template-columns: minmax(0,1fr);
+    gap: 6px 14px;
+    align-items: start;
+    min-width: 0 !important;
+}
+#zonely_content #drawer_minigames_edit #mgNetworkFields > div,
+#zonely_content #drawer_minigames_edit #mgNetworkMode { min-width: 0; }
+#zonely_content #drawer_minigames_edit #mgConnectionHelp { grid-column: 1/-1; margin: 0; }
+#zonely_content #drawer_minigames_edit #mgConnectionHelp:empty {display: none}
+@media (min-width: 992px) {
+    #zonely_content #drawer_minigames_edit .mg-general-layout {
+        grid-template-columns: minmax(0,1fr) clamp(218px,22vw,292px) !important;
+        grid-template-rows: auto !important;
+        align-items: start !important;
+        gap: 20px !important;
+    }
+    #zonely_content #drawer_minigames_edit .mg-general-layout > .mg-cover-column {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        align-self: start !important;
+        height: auto !important;
+        margin: 0 !important;
+    }
+    #zonely_content #drawer_minigames_edit .mg-general-layout > .mg-general-fields {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        max-width: none !important;
+        width: 100% !important;
+    }
+    #zonely_content #drawer_minigames_edit .mg-general-layout > #mgNetworkFields[data-mode="custom_socketio"] {
+        grid-template-columns: minmax(232px,1fr) minmax(0,1.4fr) minmax(130px,.55fr) !important;
+    }
+    #zonely_content #drawer_minigames_edit .mg-general-layout > #mgNetworkFields[data-mode="custom_websocket"] {
+        grid-template-columns: minmax(0,1fr) minmax(0,1.6fr) !important;
+    }
+}
+@media (max-width: 991.98px) {
+    #zonely_content #drawer_minigames_edit .mg-general-layout {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 16px !important;
+    }
+    #zonely_content #drawer_minigames_edit .mg-general-fields {order:-1; width:100%}
+    #zonely_content #drawer_minigames_edit .mg-general-layout > #mgNetworkFields {row-gap: 12px;order:-1}
+    #zonely_content #minigameAdminV2 .mg-list-heading > .card-toolbar {flex-basis: 100% !important}
+    #zonely_content #minigameAdminV2 .mg-list-heading > .card-toolbar > .mg-list-actions {justify-content: flex-start !important}
+}
+@media (max-width: 991.98px) {
+    #zonely_content #minigameAdminV2 :is(#minigamesTable,#mgServersTable):has(.ze-dt-empty-cell) {
+        table-layout: fixed !important;
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+    #zonely_content #minigameAdminV2 :is(#minigamesTable,#mgServersTable):has(.ze-dt-empty-cell) :is(thead,colgroup) { display:none !important; }
+    #zonely_content #minigameAdminV2 .mg-page-panel .ze-dt-empty-cell {
+        width: 100% !important;
+        min-width: 0 !important;
+        white-space: normal !important;
+    }
+    #zonely_content #minigameAdminV2 .mg-page-panel .ze-dt-empty { padding: 18px 6px; min-height: 200px; }
+}
+@media (max-width: 575.98px) {
+    #zonely_content #minigameAdminV2 .mg-gateway :is([data-installer],form) > div {width:100%}
+    #zonely_content #minigameAdminV2 .mg-gateway .btn {flex: 1 1 auto}
+    #zonely_content #drawer_minigames_edit .mg-network-type > div {flex-wrap: wrap}
+    #zonely_content #drawer_minigames_edit #mgServerPackageDownload {width:100%}
+}
+
+#pagesForm #pagesSettingsTable,
+#pagesForm #pagesSettingsTable > tbody {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+#pagesForm #pagesSettingsTable > tbody > tr:not([hidden]) {
+    display: grid;
+    grid-template-columns: clamp(175px, 24%, 255px) minmax(0, 1fr);
+    gap: 8px 16px;
+    align-items: start !important;
+    padding: 10px 0;
+}
+#pagesForm #pagesSettingsTable > tbody > tr > td {
+    min-width: 0;
+    width: auto !important;
+    display: block;
+    padding: 0;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+#pagesForm #pagesSettingsTable > tbody > tr > td:first-child { padding-top: 8px; }
+#pagesForm #pagesSettingsTable :is(.select2-container,.ai-ed-shell,.form-control,.CodeMirror) {
+    min-width: 0;
+    max-width: 100%;
+}
+@media (max-width: 767px) {
+    #pagesForm #pagesSettingsTable > tbody > tr:not([hidden]) {
+        grid-template-columns: minmax(0,1fr);
+    }
+    #pagesForm #pagesSettingsTable > tbody > tr > td:first-child { padding-top: 0; }
+}

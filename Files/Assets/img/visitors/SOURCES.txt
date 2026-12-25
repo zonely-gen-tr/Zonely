@@ -1,0 +1,5 @@
+Browser logos: https://resources.whatwg.org/browser-logos/README.md
+Google / DuckDuckGo: https://github.com/simple-icons/simple-icons (CC0-1.0)
+Bing: https://github.com/pheralb/svgl
+Browser/brand logos identify the client or claimed crawler; no endorsement.
+Generic robot/browser/user SVGs use Feather-style strokes.

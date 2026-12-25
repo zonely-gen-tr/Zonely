@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0a0b">
+  <title>İnternet bağlantısı yok</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0a0a0b;--text:#f5f5f5}
+    :root[data-mode="light"]{color-scheme:light;--bg:#f8fafc;--text:#0f172a}
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{width:min(1120px,100%);margin:0 auto;padding:clamp(20px,4vw,54px) 18px}
+    h1{margin:0;font-size:clamp(21px,2.4vw,30px);font-weight:750;line-height:1.3;letter-spacing:-.025em}
+  </style>
+  <script>
+    (function(){
+      try{
+        var prefs=JSON.parse(localStorage.getItem('zonelyAdminUiPrefs')||'{}');
+        var mode=prefs.mode||localStorage.getItem('zonelyAdminMode');
+        if(mode!=='light'&&mode!=='dark')mode=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+        document.documentElement.dataset.mode=mode;
+        if(typeof prefs.bgBody==='string'&&/^#[\da-f]{6}$/i.test(prefs.bgBody))document.documentElement.style.setProperty('--bg',prefs.bgBody);
+        if(typeof prefs.textMain==='string'&&/^#[\da-f]{6}$/i.test(prefs.textMain))document.documentElement.style.setProperty('--text',prefs.textMain);
+      }catch(e){document.documentElement.dataset.mode='dark';}
+    })();
+  </script>
+</head>
+<body>
+  <main><h1>İnternet bağlantısı yok</h1></main>
+  <script>
+    (function(){
+      var params=new URLSearchParams(location.search);
+      var demo=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&params.has('demo');
+      var returnPath='/admin/graphics';
+      try{
+        var path=params.get('return')||sessionStorage.getItem('znOfflineReturn');
+        if(path&&/^\/admin(?:\/|$)/.test(path)&&!path.startsWith('//'))returnPath=path;
+      }catch(e){}
+      if(demo)return;
+      var checking=false;
+      async function checkConnection(){
+        if(checking||!navigator.onLine)return;
+        checking=true;
+        var controller=new AbortController();
+        var timeout=setTimeout(function(){controller.abort();},4500);
+        try{
+          var res=await fetch('/Files/Assets/img/footerLogo.jpeg?zn_online='+Date.now(),{
+            cache:'no-store',credentials:'same-origin',signal:controller.signal
+          });
+          if(res.ok&&navigator.onLine)location.replace(returnPath);
+        }catch(e){}
+        finally{clearTimeout(timeout);checking=false;}
+      }
+      window.addEventListener('online',checkConnection);
+      setInterval(checkConnection,6000);
+      if(navigator.onLine)checkConnection();
+    })();
+  </script>
+</body>
+</html>

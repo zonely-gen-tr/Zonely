@@ -1,0 +1,72 @@
+.zonely-guest-entry {
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: .5rem;
+    color: inherit;
+    font: inherit;
+    font-size: .85rem;
+    padding: .35rem .55rem;
+    margin-inline: .3rem;
+    white-space: nowrap;
+}
+
+.zonely-guest-dialog {
+    position: fixed;
+    width: min(26rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    padding: 1.35rem;
+    border: 1px solid var(--bs-border-color, #495064);
+    border-radius: .875rem;
+    background: var(--bs-body-bg, #171b24);
+    color: var(--bs-body-color, #f1f4fb);
+    box-shadow: 0 24px 56px #07090f70;
+}
+.zonely-guest-dialog::backdrop { background: #07090ac0; }
+.zonely-guest-dialog [hidden] { display: none !important; }
+.zonely-guest-heading { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
+.zonely-guest-heading h2 { margin: 0 0 .65rem; font-size: 1.35rem; }
+.zonely-guest-dialog p { margin: 0 0 .8rem; }
+.zonely-guest-dialog form { display: grid; gap: .5rem; margin-block: 1rem; }
+.zonely-guest-dialog input { width: 100%; padding: .6rem; font: inherit; }
+.zonely-guest-dialog button { padding: .4rem .65rem; font: inherit; border: 1px solid var(--bs-border-color, #495064); border-radius: .5rem; }
+.zonely-guest-dialog .zonely-guest-primary { color: var(--bs-primary-text-emphasis, #fff); background: var(--bs-primary-bg-subtle, #324d8c); }
+.zonely-guest-recipient { font-weight: 600; }
+.zonely-guest-dialog .zonely-guest-status:empty { display: none; }
+.zonely-guest-dialog .zonely-guest-status { margin-top: .65rem; }
+
+.zonely-guest-payment-page { flex: 1 1 100%; }
+.zonely-guest-payment-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5rem 1rem;
+}
+.zonely-guest-payment-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.25rem;
+    margin-block-start: 1rem;
+}
+.zonely-guest-payment-grid .zonely-billing-card { margin-block-start: 0; }
+.zonely-guest-payment-details > .zonely-billing-fields { margin-block-start: 1rem; }
+.zonely-guest-payment-details > .zonely-billing-fields[hidden] { display: none; }
+.zonely-guest-payment-summary h2 { margin-block: 0 .8rem; font-size: 1.12rem; }
+.zonely-guest-payment-summary dl { margin: 0 0 1rem; }
+.zonely-guest-payment-summary dl > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .6rem;
+    padding: .65rem 0;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+.zonely-guest-payment-summary dd { margin: 0; overflow-wrap: anywhere; text-align: end; }
+.zonely-guest-payment-summary button { width: 100%; }
+.zonely-guest-payment-summary .zonely-guest-status { margin: .6rem 0 0; }
+.zonely-guest-payment-summary .zonely-guest-status:empty { display: none; }
+
+@media (max-width: 740px) {
+    .zonely-guest-payment-grid { grid-template-columns: minmax(0, 1fr); }
+}

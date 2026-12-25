@@ -1,0 +1,14 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>html,body,iframe{margin:0;width:100%;height:100%;border:0;display:block}</style></head><body><script>
+const published="__MINECRAFT_PUBLISHED_URL__",origin=new URL(published).origin;
+const frame=document.createElement('iframe');frame.src=published;frame.allow='fullscreen;gamepad';document.body.append(frame);
+// Zonely srcdoc frames inherit an opaque sandbox origin. Match the exact child
+// WindowProxy on reception, and never forward login tokens or secret settings.
+function send(data){frame.contentWindow.postMessage({source:'zonely-minecraft-loader',...data},'*');}
+let context=null,lastPresence=null;
+const sdk=window.ZonelyMinigame||window.zonelyMinigame;
+if(sdk){sdk.connect().then(c=>{context={player:c.player||null,session:{session_id:c.session?.session_id||''},network:c.network||{}};send({action:'context',context});}).catch(e=>sdk.log('error',e.message));
+sdk.on('*',e=>{if(e.name==='room:presence')lastPresence=e;send({action:'event',name:e.name,packet:e.packet});});}
+window.addEventListener('message',e=>{if(e.source!==frame.contentWindow||(e.origin!==origin&&e.origin!=='null')||e.data?.source!=='zonely-minecraft-client')return;
+const d=e.data;if(!sdk)return;if(d.action==='connect'&&context){send({action:'context',context});if(lastPresence)send({action:'event',name:lastPresence.name,packet:lastPresence.packet});}
+if(d.action==='event')sdk.event(d.name,d.data);if(d.action==='log')sdk.log(d.level,d.message,d.data);});
+</script></body></html>

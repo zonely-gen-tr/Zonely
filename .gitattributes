@@ -1,0 +1,3 @@
+* -text
+/.gitattributes export-ignore
+/readme/** export-ignore

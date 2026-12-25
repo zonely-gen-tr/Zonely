@@ -1,0 +1,469 @@
+/* Application details and legacy category forms inside the Bootstrap panel. */
+html[data-zonely-bootstrap-panel] :is(.ze-appeal-review, #category_edit:has([name="appeal_id"])) .modal-body > .card {
+    margin-block: 0 1rem !important;
+    padding: 1rem !important;
+    background: var(--za-soft);
+    border: 0;
+    box-shadow: none;
+}
+
+html[data-zonely-bootstrap-panel] :is(.ze-appeal-review, #category_edit:has([name="appeal_id"])) .modal-body > .card:first-child > div {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: 1rem;
+}
+
+html[data-zonely-bootstrap-panel] :is(.ze-appeal-review, #category_edit:has([name="appeal_id"])) .modal-body :is(h4, .fw-bolder) {
+    margin-block: 0 .5rem !important;
+    color: var(--za-text);
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    overflow-wrap: anywhere;
+}
+
+html[data-zonely-bootstrap-panel] :is(.ze-appeal-review, #category_edit:has([name="appeal_id"])) .modal-body :is(.text-white, .text-muted) {
+    color: var(--za-muted) !important;
+    font-size: .875rem !important;
+}
+
+html[data-zonely-bootstrap-panel] :is(.ze-appeal-review, #category_edit:has([name="appeal_id"])) .modal-body :is(.card .card, .ze-appeal-answer) {
+    color: var(--za-text) !important;
+    background: var(--za-surface);
+    overflow-wrap: anywhere;
+}
+
+html[data-zonely-bootstrap-panel] .ze-appeal-review .ze-appeal-answer {
+    padding: .75rem;
+    border-radius: .625rem;
+    white-space: pre-wrap;
+}
+
+html[data-zonely-bootstrap-panel] .ze-appeal-review .ze-appeal-answer-item + .ze-appeal-answer-item {
+    margin-block-start: .875rem;
+}
+
+html[data-zonely-bootstrap-panel] :is(form:has(.colorpickers), form:has(select[name="categoryID"]):has(textarea[name="content"]), [data-za-auction-create]) .modal-body .form-group.row {
+    display: grid;
+    grid-template-columns: minmax(8rem, 21%) minmax(0, 1fr);
+    gap: .625rem 1rem;
+    margin: 0 0 1rem !important;
+}
+
+html[data-zonely-bootstrap-panel] :is(form:has(.colorpickers), form:has(select[name="categoryID"]):has(textarea[name="content"]), [data-za-auction-create]) .modal-body .form-group.row > * {
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+    padding-inline: 0;
+}
+
+html[data-zonely-bootstrap-panel] :is(form:has(.colorpickers), form:has(select[name="categoryID"]):has(textarea[name="content"]), [data-za-auction-create]) .modal-body .col-form-label {
+    color: var(--za-muted);
+    font-weight: 500;
+}
+
+html[data-zonely-bootstrap-panel] form:has(.colorpickers) .modal-body .colorpickers {
+    display: inline-flex;
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+html[data-zonely-bootstrap-panel] form:has(.colorpickers) .modal-body .colorpickers .clr-field {
+    inline-size: min(100%, 13rem);
+}
+
+html[data-zonely-bootstrap-panel] form:has(.colorpickers) .modal-body .colorpickers input {
+    block-size: 2.75rem;
+    inline-size: 100% !important;
+    padding: .5rem 3rem .5rem .75rem !important;
+    border-radius: .625rem !important;
+    background: var(--za-soft);
+    color: var(--za-text);
+    font: inherit;
+}
+
+html[data-zonely-bootstrap-panel] form:has(.colorpickers) .modal-body .clr-field > button {
+    block-size: 1.65rem;
+    inline-size: 1.65rem;
+    inset-inline-end: .6rem;
+    border-radius: .375rem;
+}
+
+html[data-zonely-bootstrap-panel] :is(form:has(select[name="categoryID"]):has(textarea[name="content"]), [data-za-auction-create]) .modal-body .category-image.image-input {
+    width: min(100%, 16rem) !important;
+    min-height: 9rem;
+}
+
+html[data-zonely-bootstrap-panel] :is(form:has(select[name="categoryID"]):has(textarea[name="content"]), [data-za-auction-create]) .modal-body .category-image.image-input > .image-input-wrapper {
+    min-height: 9rem;
+}
+
+/* Keep search and actions together on lists. */
+html[data-zonely-bootstrap-panel] #ze_broadcast_comments_drawer > .card {
+    gap: 0;
+    border: 0;
+    background: var(--za-surface);
+}
+
+html[data-zonely-bootstrap-panel] #ze_broadcast_comments_drawer .ze-comments-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: 1rem 1.25rem;
+    min-height: 0;
+}
+
+html[data-zonely-bootstrap-panel] #ze_broadcast_comments_drawer .ze-comments-header .card-title {
+    margin: 0;
+}
+
+html[data-zonely-bootstrap-panel] #ze_broadcast_comments_drawer .ze-comments-close {
+    margin-inline-start: auto;
+    flex: 0 0 auto;
+}
+
+html[data-zonely-bootstrap-panel] #ze_broadcast_comments_drawer > .card > .card-body {
+    padding: .5rem 1.25rem 1.25rem !important;
+}
+
+html[data-zonely-bootstrap-panel] #ze_broadcast_comments_drawer :is(.ze-comments-toolbar, .ze-comments-pager) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .625rem;
+}
+
+html[data-zonely-bootstrap-panel] #ze_broadcast_comments_drawer .ze-comments-toolbar > [data-ze-comments-selected] {
+    margin-inline-start: auto;
+}
+
+html[data-zonely-bootstrap-panel] #ze_broadcast_comments_drawer .ze-comments-toolbar .btn {
+    align-items: center;
+    gap: .375rem;
+}
+
+html[data-zonely-bootstrap-panel] #ze_broadcast_comments_drawer .ze-comments-toolbar .btn:not([hidden]) {
+    display: inline-flex;
+}
+
+html[data-zonely-bootstrap-panel] #ze_broadcast_comments_drawer .ze-comments-list {
+    border-radius: .75rem;
+    background: var(--za-soft);
+}
+
+html[data-zonely-bootstrap-panel] #ze_broadcast_comments_drawer .ze-comments-list .table {
+    --bs-table-bg: transparent;
+    margin: 0;
+}
+
+html[data-zonely-bootstrap-panel] #ze_broadcast_comments_drawer .ze-comments-list :is(th, td) {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: .75rem;
+}
+
+html[data-zonely-bootstrap-panel] #ze_broadcast_comments_drawer .ze-comments-list td[colspan] {
+    padding-block: 1.5rem;
+}
+
+html[data-zonely-bootstrap-panel] #ze_broadcast_comments_drawer .ze-comments-pager {
+    justify-content: flex-end;
+    margin-block-start: .75rem;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content[data-parent-path="/admin/suggestions"] #oneriler .za-suggestion-user {
+    min-inline-size: 7rem;
+    gap: .625rem;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content[data-parent-path="/admin/suggestions"] #oneriler .za-suggestion-user > :last-child {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content[data-parent-path="/admin/suggestions"] #oneriler :is(h2, h3, h4, h5, .fs-2, .fs-3, .fs-4, .fs-5) {
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content[data-parent-path="/admin/suggestions"] #oneriler td:nth-child(4) > .row {
+    display: grid;
+    gap: .25rem;
+    margin: 0;
+    padding: 0;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content[data-parent-path="/admin/suggestions"] #oneriler td:nth-child(4) > .row > div {
+    min-inline-size: 0;
+    padding: 0;
+    overflow-wrap: anywhere;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content[data-parent-path="/admin/suggestions"] #oneriler :is(th, td):nth-child(4) {
+    width: auto !important;
+    min-inline-size: 0;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content[data-parent-path="/admin/suggestions"]:has(#oneriler_arama) .ze-dt-wrapper:has(> #oneriler) .dataTables_filter {
+    display: none !important;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content[data-parent-path="/admin/suggestions"] .ze-dt-wrapper:has(> #oneriler) {
+    max-inline-size: 100%;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content[data-parent-path="/admin/suggestions"] .ze-dt-wrapper:has(> #oneriler) > .row {
+    margin-inline: 0 !important;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .cc-panel-head:has([data-cc-status-filter]) {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .za-creator-search-tools {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+    flex-wrap: nowrap !important;
+    gap: .625rem !important;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .za-creator-search-tools > .ze-search-expand {
+    margin: 0 !important;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .cc-panel-body :is(.dt-layout-row, .row):has(> :is(.dt-layout-cell, [class*="col-"]) > :is(.dt-search, .dataTables_filter)[hidden]):not(:has(table, button, input, select)) {
+    display: none;
+}
+
+@media (max-width: 575px) {
+    html[data-zonely-bootstrap-panel] :is(form:has(.colorpickers), form:has(select[name="categoryID"]):has(textarea[name="content"]), [data-za-auction-create]) .modal-body .form-group.row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    html[data-zonely-bootstrap-panel] #zonely_content .za-creator-search-tools {
+        justify-content: flex-start;
+        margin-inline-start: 0 !important;
+        flex: 0 1 auto;
+        flex-wrap: wrap !important;
+    }
+}
+
+/* Use the same surfaces for mailbox settings, templates and message details. */
+html[data-zonely-bootstrap-panel] #zonely_content #drawer_google_mail_message .gm-message-source {
+    min-block-size: 0 !important;
+    padding: clamp(1rem, 2vw, 1.5rem) !important;
+    border: 0;
+    border-radius: .75rem !important;
+    background: var(--za-soft) !important;
+    color: var(--za-text) !important;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content #googleMailPlainBody {
+    font-family: inherit;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .gm-settings-page > .card-header {
+    min-height: 0;
+    padding-bottom: .5rem;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .gm-settings-page > .card-body {
+    display: grid;
+    gap: 1rem;
+    padding-top: 1rem;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .gm-settings-page > .card-body > .row {
+    --bs-gutter-x: 1rem;
+    --bs-gutter-y: .75rem;
+    margin-bottom: 0 !important;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .gm-settings-page :is(.gm-settings-provider, .gm-settings-panel) {
+    padding: 1rem;
+    background: var(--za-soft);
+    border-radius: .75rem;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .gm-settings-page .gm-settings-provider {
+    align-items: center;
+    min-height: 4.5rem;
+    cursor: pointer;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .gm-settings-page .gm-settings-provider:has(input:checked) {
+    background: var(--za-well);
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .gm-settings-page .gm-settings-provider .form-check-input {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .gm-settings-page .gm-settings-panel .row {
+    --bs-gutter-x: 1rem;
+    --bs-gutter-y: 1rem;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .gm-settings-page > .card-footer {
+    padding-bottom: clamp(1rem, 2vw, 1.5rem);
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content #googleMailTemplatesPane .gm-pane {
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border-radius: .875rem;
+    background: var(--za-surface);
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content #googleMailTemplatesPane :is(.gm-pane-header, .gm-template-panel) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content #googleMailTemplatesPane .gm-pane-title {
+    margin: 0;
+    font-size: 1.125rem;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content #googleMailTemplatesPane .gm-template-description {
+    margin: .375rem 0 1.25rem;
+    color: var(--za-muted);
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content #googleMailApp .gm-template-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    align-items: stretch;
+    gap: .5rem;
+    margin: 0 0 1rem;
+    padding: 0;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content #googleMailTemplatesPane .gm-template-tabs .nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 2.875rem;
+    width: 100%;
+    height: 100%;
+    padding: .625rem .875rem;
+    border: 0;
+    border-radius: .625rem;
+    background: var(--za-soft);
+    color: var(--za-muted);
+    font-size: .875rem;
+    font-weight: 600;
+    text-align: start;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content #googleMailTemplatesPane .gm-template-tabs .nav-link:is(:hover, .active) {
+    background: var(--za-well);
+    color: var(--za-text);
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content #googleMailTemplatesPane .gm-template-tabs .nav-link :is(h3, h4, h5, strong) {
+    font: inherit;
+    margin: 0;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content #googleMailTemplatesPane .gm-template-tabs .nav-link :is(p, small, .text-muted) {
+    display: none;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content #googleMailTemplatesPane .gm-template-editor {
+    padding: 1rem;
+    border: 0;
+    border-radius: .75rem;
+    background: var(--za-soft);
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .za-route-actions {
+    position: relative;
+    justify-content: flex-end;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content [data-route-list] .table-responsive {
+    overflow: visible;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .za-route-actions > summary {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 34px;
+    min-inline-size: 34px;
+    block-size: 34px;
+    margin-inline-start: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    box-shadow: none;
+    background: var(--za-soft);
+    color: var(--za-muted);
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .za-route-actions > summary:hover,
+html[data-zonely-bootstrap-panel] #zonely_content .za-route-actions[open] > summary {
+    background: var(--za-well);
+    color: var(--za-text);
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .za-route-actions > summary svg {
+    width: 17px;
+    height: 17px;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .za-route-actions > .dropdown-menu {
+    inset-inline: auto 0;
+    inset-block-start: calc(100% + .375rem);
+    margin: 0;
+    min-width: max-content;
+    padding: .375rem;
+    border: 0;
+    border-radius: .75rem;
+    background: var(--za-surface);
+    box-shadow: 0 .5rem 1.5rem rgb(0 0 0 / .18);
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .za-route-actions .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    width: 100%;
+    padding: .5rem .65rem;
+    border: 0;
+    border-radius: .5rem;
+    background: transparent;
+    color: var(--za-text);
+    font-size: .875rem;
+    text-align: start;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .za-route-actions .dropdown-item[hidden] {
+    display: none;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .za-route-actions .dropdown-item:is(:hover, :focus-visible) {
+    background: var(--za-well);
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .za-route-actions .dropdown-item svg {
+    width: 16px;
+    height: 16px;
+}
+
+html[data-zonely-bootstrap-panel] #zonely_content .za-route-table tbody th {
+    border-inline-start: 0;
+}

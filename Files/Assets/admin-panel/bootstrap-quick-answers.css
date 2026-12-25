@@ -1,0 +1,98 @@
+/* Quick replies use the support panel's existing table and editor in the page layout. */
+.za-quick-answers-page .za-quick-answers-list > .card {
+    border-radius: 16px !important;
+}
+.za-quick-answers-page .za-quick-answers-list :is(.card-footer, #drawer_quickanswers_list_close) {
+    display: none;
+}
+.za-quick-answers-page .za-quick-answers-list .card-header {
+    min-height: auto;
+    padding: 18px clamp(14px, 2vw, 24px) 0;
+    border: 0;
+}
+.za-quick-answers-page .za-quick-answers-list > .card > .card-body {
+    padding: clamp(14px, 2vw, 24px);
+    overflow-x: auto;
+}
+.za-quick-answers-page .za-quick-answers-list .card-toolbar > div {
+    flex-wrap: wrap;
+    justify-content: space-between !important;
+    width: 100%;
+    margin-block: 0 14px !important;
+}
+.za-quick-answers-page .za-quick-answers-list .card-toolbar > div > div:last-child {
+    position: relative;
+    margin-inline-start: auto;
+}
+.za-quick-answers-page .za-quick-answers-list .card-toolbar .svg-icon {
+    pointer-events: none;
+}
+.za-quick-answers-page .za-quick-answers-list td:last-child {
+    white-space: nowrap;
+}
+.za-quick-answers-page .za-quick-answers-list td:last-child .btn {
+    margin-inline: 2px !important;
+}
+.za-quick-answers-page [data-quick-answers-inline-form] {
+    display: block;
+    position: static;
+    height: auto;
+    overflow: visible;
+}
+.za-quick-answers-page [data-quick-answers-inline-form] .modal-dialog {
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    transform: none;
+}
+.za-quick-answers-page [data-quick-answers-inline-form] :is(.modal-content, .modal-body) {
+    max-height: none;
+    overflow: visible;
+}
+.za-quick-answers-page [data-quick-answers-inline-form] .modal-content {
+    border: 0;
+    border-radius: 16px;
+    background: var(--za-surface);
+    box-shadow: none;
+}
+.za-quick-answers-page [data-quick-answers-inline-form] :is(.modal-header, .modal-body, .modal-footer) {
+    padding: 18px clamp(14px, 2.5vw, 28px);
+    border: 0;
+}
+.za-quick-answers-page [data-quick-answers-inline-form] .modal-header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+}
+.za-quick-answers-page [data-quick-answers-inline-form] .modal-title {
+    margin: 0;
+    color: var(--za-text);
+}
+.za-quick-answers-page [data-quick-answers-inline-form] .modal-body {
+    display: grid;
+    gap: 18px;
+    padding-block: 8px;
+}
+.za-quick-answers-page [data-quick-answers-inline-form] .modal-body .form-group {
+    display: grid;
+    gap: 8px;
+    margin: 0 !important;
+}
+.za-quick-answers-page [data-quick-answers-inline-form] .modal-body .form-group > * {
+    min-width: 0;
+    width: 100%;
+    padding: 0;
+}
+.za-quick-answers-page [data-quick-answers-inline-form] .modal-body textarea {
+    min-height: 150px;
+}
+.za-quick-answers-page [data-quick-answers-inline-form] .ai-ed-shell {
+    margin-bottom: 0;
+}
+.za-quick-answers-page [data-quick-answers-inline-form] .ai-ed-shell :is(.fr-second-toolbar, .fr-counter, .fr-quick-insert) {
+    display: none;
+}
+.za-quick-answers-page [data-quick-answers-inline-form] .modal-footer {
+    justify-content: flex-end;
+}

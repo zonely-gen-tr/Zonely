@@ -1,0 +1,13 @@
+.zn-page-picker{margin-bottom:1rem}.zn-page-picker .zn-page-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}.zn-page-picker .form-label{display:block}.zn-page-picker-preview{display:block;margin-top:10px;overflow-wrap:anywhere;color:var(--bs-gray-600,#92939c);font-size:.9em}.zn-navigation-reset{white-space:nowrap}.zn-route-row-path{overflow-wrap:anywhere;max-width:380px}.zn-route-icon{width:18px;height:18px}[data-route-admin] .card-toolbar{flex-wrap:wrap}[data-route-admin] [data-route-scope]{width:180px}[data-route-admin] [data-route-search]{width:220px}.zn-page-picker select{width:100%}@media(max-width:600px){[data-route-admin] .card-toolbar{width:100%;padding-bottom:16px}[data-route-admin] [data-route-search]{width:100%}}
+#themePreviewWorkspace .zn-navigation-reset{margin-left:auto;align-self:center;margin-right:10px}
+[data-route-modal]{--zn-route-modal:var(--sq-drawer-bg,var(--sq-bg-sidebar,var(--bs-body-bg,#fff)));--zn-route-panel:var(--sq-bg-soft,var(--bs-body-bg,#fff));--zn-route-field:var(--sq-input-bg,var(--bs-body-bg,#fff));--zn-route-text:var(--sq-text-main,var(--bs-body-color,#202128));--zn-route-muted:var(--sq-text-muted,var(--bs-secondary-color,#626570));--zn-route-border:var(--sq-border,var(--bs-border-color,#dce0e7))}
+html body [data-route-modal] .modal-content,html body [data-route-modal] .modal-header,html body [data-route-modal] .modal-footer{background:var(--zn-route-modal)!important;color:var(--zn-route-text)!important;border-color:var(--zn-route-border)!important}
+html body [data-route-modal] .modal-body{background:var(--zn-route-panel)!important;color:var(--zn-route-text)!important}
+html body [data-route-modal] .form-control,html body [data-route-modal] .form-select{background-color:var(--zn-route-field)!important;color:var(--zn-route-text)!important;border-color:var(--zn-route-border)!important}
+html body [data-route-modal] .form-label,html body [data-route-modal] .modal-title,html body [data-route-modal] .modal-header [data-bs-dismiss="modal"]{color:var(--zn-route-text)!important}
+html body [data-route-modal] .text-muted{color:var(--zn-route-muted)!important}
+html body .modal[data-route-modal] .modal-footer .btn.btn-light{color:var(--zn-route-text)!important;background:var(--zn-route-field)!important;border:1px solid var(--zn-route-border)!important}
+[data-route-modal] [hidden]{display:none!important}
+[data-route-modal] .modal-body{max-height:calc(100dvh - 210px);overflow-y:auto}
+[data-route-admin] [data-route-scope]{width:auto;max-width:100%}
+[data-route-admin] [data-route-add][hidden]{display:none!important}

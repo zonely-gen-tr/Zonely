@@ -1,0 +1,7 @@
+<?php
+namespace Zonely\MVC\Drawers\Controllers\Auctions;
+
+final class AuctionUserUpdateController extends \Zonely\MVC\Drawers\Core\BaseDrawerController
+{
+    protected $drawerKey = 'auction_user_update';
+}

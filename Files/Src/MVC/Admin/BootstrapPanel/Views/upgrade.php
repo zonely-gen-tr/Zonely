@@ -1,0 +1,57 @@
+<?php
+if (!isset($permissions, $e, $icon) || !in_array('upgrades', $permissions, true)
+    || !in_array('settings', $permissions, true)) {
+    http_response_code(403);
+    return;
+}
+
+$versions = [];
+$allowCheck = true;
+try {
+    \p2_load_PremiumUpdate();
+    $versions = \PremiumUpdate::versions();
+    $license = $GLOBALS['p2license'] ?? null;
+    if (is_array($license)) {
+        $allowCheck = ($license['plan'] ?? '') === 'start'
+            && str_starts_with((string) ($license['id'] ?? ''), 'start-');
+    }
+} catch (\Throwable $error) {
+    error_log('Upgrade history unavailable: ' . get_class($error));
+}
+?>
+<div class="updates-widget" data-release-page data-check="<?= $allowCheck ? '1' : '0' ?>">
+    <div class="card show border-0 shadow-sm mb-4">
+        <div class="card-body p-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="rounded-circle bg-body-tertiary text-body d-inline-flex align-items-center justify-content-center flex-shrink-0 p-4">
+                    <?= $icon('upgrade') ?>
+                </div>
+                <div>
+                    <h4 class="h6 mb-0"><?= $e(_('Yükseltmeler')) ?></h4>
+                    <div class="small za-muted mt-1" data-release-current><?php if ($versions): ?><?= $e(_('Mevcut sürüm')) ?> <?= (int) $versions[0]['version'] ?><?php endif ?></div>
+                </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm flex-shrink-0 d-none" data-release-install aria-haspopup="dialog"><?= $e(_('Yükselt')) ?></button>
+        </div>
+    </div>
+    <div class="card show border-0 shadow-sm">
+        <div class="card-body px-4 py-2">
+            <div class="list-group list-group-flush" data-release-list aria-live="polite" aria-busy="false">
+                <?php foreach ($versions as $i => $item): ?>
+                <div class="d-flex align-items-center justify-content-between gap-3 py-3<?= $i ? ' border-top' : '' ?>">
+                    <span class="fw-semibold"><?= $e(_('Sürüm')) ?> <?= (int) $item['version'] ?></span>
+                    <?php if ($item['applied'] > 0): ?>
+                        <time class="ms-auto za-muted small" datetime="<?= gmdate('c', $item['applied']) ?>"><?= date('d.m.Y', $item['applied']) ?></time>
+                    <?php endif ?>
+                    <?php if ($i): ?>
+                        <span class="badge fw-medium p-2 bg-secondary-subtle text-secondary-emphasis"><?= $e(_('Önceki sürüm')) ?></span>
+                    <?php else: ?>
+                        <span class="badge fw-medium p-2 bg-success-subtle text-success-emphasis"><?= $e(_('Yüklü')) ?></span>
+                    <?php endif ?>
+                </div>
+                <?php endforeach ?>
+            </div>
+            <div class="py-3 text-secondary<?= $versions ? ' d-none' : '' ?>" data-release-error role="status"><?php if (!$versions): ?><?= $e(_('Sürümler alınamadı.')) ?><?php endif ?></div>
+        </div>
+    </div>
+</div>

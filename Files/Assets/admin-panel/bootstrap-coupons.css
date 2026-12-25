@@ -1,0 +1,45 @@
+.za-coupon-page .za-coupon-list > .card {
+    border-radius: 16px !important;
+    background: var(--za-surface);
+}
+
+#zonely_content .za-coupon-list > .card > .card-header {
+    min-height: 0;
+    flex-wrap: wrap;
+    padding: 18px clamp(14px, 2vw, 24px) 12px !important;
+}
+
+.za-coupon-list .card-title {
+    margin: 0;
+}
+
+.za-coupon-list > .card > .card-body {
+    min-width: 0;
+    padding: 0 clamp(14px, 2vw, 24px) 18px;
+}
+
+.za-coupon-list .ze-coupon-list-controls {
+    flex-wrap: wrap;
+}
+
+.za-coupon-list .ze-coupon-list-controls > div:last-child > .svg-icon {
+    display: none;
+}
+
+.za-coupon-list .ze-coupon-list-controls .form-control:not(.ze-search-input) {
+    padding-inline-start: 12px !important;
+}
+
+.za-coupon-list .ze-dt-scroll {
+    min-width: 0;
+}
+
+.za-coupon-list .ze-dt-scroll:has(tbody tr:not(:has(td.dataTables_empty, .ze-dt-empty))) table {
+    min-width: 760px;
+}
+
+.za-coupon-list #latest_product_coupons thead th {
+    background: var(--za-soft) !important;
+    color: var(--za-muted) !important;
+    border: 0 !important;
+}
