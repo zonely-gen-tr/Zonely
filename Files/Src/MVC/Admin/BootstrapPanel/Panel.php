@@ -243,6 +243,11 @@ final class Panel
                 http_response_code(403);
                 return true;
             }
+            if (($_SERVER['HTTP_X_ZONELY_RELEASE_NOTES'] ?? '') === '1' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
+                require_once __DIR__ . '/ReleaseNotes.php';
+                ReleaseNotes::respond();
+                return true;
+            }
             $page = ['upgrade', $requestPath, 'Yükseltmeler', 'settings', 'upgrades'];
         } elseif ($userAction) {
             [$actionView, $actionLabel, $actionPermission] = $userAction;

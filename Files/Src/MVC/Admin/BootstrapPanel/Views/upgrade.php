@@ -35,24 +35,41 @@ try {
             <button type="button" class="btn btn-primary btn-sm flex-shrink-0 d-none" data-release-install aria-haspopup="dialog"><?= $e(\mvc_translate('Yükselt')) ?></button>
         </div>
     </div>
+<?php
+    require_once dirname(__DIR__) . '/ReleaseNotes.php';
+    $notes = \Zonely\MVC\Admin\BootstrapPanel\ReleaseNotes::catalog();
+    ?>
     <div class="card show border-0 shadow-sm">
         <div class="card-body px-4 py-2">
-            <div class="list-group list-group-flush" data-release-list aria-live="polite" aria-busy="false">
-                <?php foreach ($versions as $i => $item): ?>
-                <div class="d-flex align-items-center justify-content-between gap-3 py-3<?= $i ? ' border-top' : '' ?>">
-                    <span class="fw-semibold"><?= $e(\mvc_translate('Sürüm')) ?> <?= $e(\Zonely\MVC\Admin\BootstrapPanel\Release::version((int)$item['version'])) ?></span>
-                    <?php if ($item['applied'] > 0): ?>
-                        <time class="ms-auto za-muted small" datetime="<?= gmdate('c', $item['applied']) ?>"><?= date('d.m.Y', $item['applied']) ?></time>
-                    <?php endif ?>
-                    <?php if ($i): ?>
-                        <span class="badge fw-medium p-2 bg-secondary-subtle text-secondary-emphasis"><?= $e(\mvc_translate('Önceki sürüm')) ?></span>
-                    <?php else: ?>
-                        <span class="badge fw-medium p-2 bg-success-subtle text-success-emphasis"><?= $e(\mvc_translate('Yüklü')) ?></span>
+            <div class="list-group list-group-flush" data-release-list aria-live="polite" aria-busy="false"
+                 data-notes="<?= $e(json_encode($notes, JSON_UNESCAPED_UNICODE)) ?>">
+                <?php foreach ($versions as $i => $item):
+                    $version = \Zonely\MVC\Admin\BootstrapPanel\Release::version((int) $item['version']);
+                ?>
+                <div class="py-3<?= $i ? ' border-top' : '' ?>">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="fw-semibold"><?= $e(\mvc_translate('Sürüm')) ?> <?= $e($version) ?></span>
+                        <?php if ($item['applied'] > 0): ?>
+                            <time class="ms-auto za-muted small" datetime="<?= gmdate('c', $item['applied']) ?>"><?= date('d.m.Y', $item['applied']) ?></time>
+                        <?php endif ?>
+                        <span class="badge fw-medium p-2 <?= empty($item['applied']) ? 'ms-auto ' : '' ?><?= $i ? 'bg-secondary-subtle text-secondary-emphasis' : 'bg-success-subtle text-success-emphasis' ?>">
+                            <?= $e(\mvc_translate($i ? 'Önceki sürüm' : 'Yüklü')) ?>
+                        </span>
+                    </div>
+                    <?php if (!empty($notes[$version])): ?>
+                    <details class="mt-2 small" data-version="<?= $e($version) ?>"<?= $i ? '' : ' open' ?>>
+                        <summary class="za-muted"><?= $e(\mvc_translate('Sürüm notları')) ?></summary>
+                        <ul class="mt-2 mb-0 ps-4 lh-lg text-break">
+                            <?php foreach ($notes[$version] as $line): ?>
+                            <li><?= $e($line) ?></li>
+                            <?php endforeach ?>
+                        </ul>
+                    </details>
                     <?php endif ?>
                 </div>
                 <?php endforeach ?>
             </div>
-            <div class="py-3 text-secondary<?= $versions ? ' d-none' : '' ?>" data-release-error role="status"><?php if (!$versions): ?><?= $e(\mvc_translate('Sürümler alınamadı.')) ?><?php endif ?></div>
+            <div class="py-3 text-secondary<?= $versions ? ' d-none' : '' ?>" data-release-error role="status"><?php if (!$versions): ?><?= $e(\mvc_translate('Sürümler alınamadı. Lütfen tekrar deneyin.')) ?><?php endif ?></div>
         </div>
     </div>
 </div>

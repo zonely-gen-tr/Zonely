@@ -5,8 +5,8 @@ namespace Zonely\MVC\Admin\BootstrapPanel;
 
 final class Release
 {
-    private const BUILD = 3;
-    private const NAMES = [1 => '3.0.0', 2 => '3.0.0-r1', 3 => '3.0.1'];
+    private const BUILD = 4;
+    private const NAMES = [1 => '3.0.0', 2 => '3.0.0-r1', 3 => '3.0.1', 4 => '3.0.2'];
 
     public static function names(): array
     {
@@ -15,7 +15,7 @@ final class Release
 
     public static function version(int $build): string
     {
-        return self::NAMES[$build] ?? ('#' . $build);
+        return self::NAMES[$build] ?? '';
     }
 
     public static function initialize(\PDO $db): void

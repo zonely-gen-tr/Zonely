@@ -28,11 +28,11 @@
             'Çisenti', 'Yoğun çisenti', 'Hafif yağmur', 'Yağmur', 'Kuvvetli yağmur',
             'Hafif sağanak', 'Sağanak', 'Kuvvetli sağanak', 'Gök gürültülü',
     ); ?>
-    <?php $panelMessages = array_merge($panelMessages, ['Sürüm','Yükselt','Vazgeç','Yüklü','Önceki sürüm','Yeni sürüm','Sürümü yükseltmek istiyor musunuz?', 'Bağlantı kurulamadı.', 'Bir hata oluştu. Lütfen tekrar deneyin.']); ?>
+    <?php $panelMessages = array_merge($panelMessages, ['Sürüm','Yükselt','Vazgeç','Yüklü','Önceki sürüm','Yeni sürüm','Sürüm notları','Sürümler alınamadı. Lütfen tekrar deneyin.','Sürümü yükseltmek istiyor musunuz?', 'Bağlantı kurulamadı.', 'Bir hata oluştu. Lütfen tekrar deneyin.']); ?>
     <script>window.ZonelyReleases = <?= json_encode(\Zonely\MVC\Admin\BootstrapPanel\Release::names()) ?>;window.ZonelyPanelLabels = <?= json_encode(array_combine($panelMessages, array_map('mvc_translate', $panelMessages)), JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?>;</script>
     <?php if ($cleanPanelUrls && !empty($account['id']) && function_exists('getMergedPermissionsCheck')
         && getMergedPermissionsCheck((int)$account['id'], 'settings') === 'true'): ?>
-    <script type="module" src="/Files/Assets/admin-panel/start-update.js?v=3.0.1"></script>
+    <script type="module" src="/Files/Assets/admin-panel/start-update.js?v=3.0.2"></script>
     <?php endif; ?>
     <?php if ($view === 'shop-settings'): ?>
     <script defer src="/Files/Assets/vendor/bootstrap-5.3.3/bootstrap.bundle.min.js"></script>

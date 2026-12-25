@@ -1,6 +1,6 @@
 const label = text => window.ZonelyPanelLabels?.[text] || text;
-const versionName = n => window.ZonelyReleases?.[Number(n)] || ('#' + Number(n));
-const versionTitle = n => label('Sürüm') + ' ' + versionName(n);
+const versionName = n => window.ZonelyReleases?.[Number(n)] || '';
+const versionTitle = n => versionName(n) ? label('Sürüm') + ' ' + versionName(n) : label('Yeni sürüm');
 const endpoint = '/Files/Controllers/ControllersAll.php?main=LocalServices&container=Manage';
 const deferredKey = 'zonely:start:deferred';
 const pages = new WeakSet();
@@ -26,13 +26,14 @@ async function request(fields, mode = 'panel') {
 }
 
 async function confirmUpgrade({ offer, csrf }, automatic = false) {
+    rememberVersion(offer, /^Zonely (\d+\.\d+\.\d+(?:-r\d+)?)(?:\s|$)/.exec(offer.notes || '')?.[1]);
     const { Swal } = window;
     if (!Swal?.fire || Swal.isVisible()) return;
     const answer = await Swal.fire({
         icon: 'question',
         didOpen: popup => { if (automatic) popup.dataset.releaseNotice = '1'; },
         title: label('Sürümü yükseltmek istiyor musunuz?'),
-        text: versionTitle(offer.from) + ' → ' + versionName(offer.to),
+        text: versionTitle(offer.from) + ' → ' + (versionName(offer.to) || label('Yeni sürüm')),
         showCancelButton: true, focusCancel: true,
         confirmButtonText: label('Yükselt'), cancelButtonText: label('Vazgeç'),
         showLoaderOnConfirm: true, allowOutsideClick: false, allowEscapeKey: () => !Swal.isLoading(),
@@ -56,13 +57,42 @@ async function confirmUpgrade({ offer, csrf }, automatic = false) {
     return answer;
 }
 
-function releaseRow(version, label, badge, timestamp) {
+function rememberVersion(offer, name) {
+    if (offer && /^\d+\.\d+\.\d+(?:-r\d+)?$/.test(name || '') && !versionName(offer.to)) {
+        window.ZonelyReleases ??= {};
+        window.ZonelyReleases[offer.to] = name;
+    }
+}
+
+async function readNotes(offer) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 6000);
+    try {
+        const response = await fetch('/admin/upgrade', {
+            headers: { 'X-Zonely-Release-Notes': '1', Accept: 'application/json' },
+            cache: 'no-store', credentials: 'same-origin', redirect: 'error', signal: controller.signal
+        });
+        if (!response.ok) return {};
+        const {notes, target} = await response.json();
+        if (offer && target?.digest === offer.digest) rememberVersion(offer, target.version);
+        return notes || {};
+    } catch {
+        return {};
+    } finally {
+        clearTimeout(timeout);
+    }
+}
+
+function releaseRow(version, statusText, badge, timestamp, notes, expanded) {
     const row = document.createElement('div');
-    row.className = 'd-flex align-items-center justify-content-between gap-3 py-3';
+    row.className = 'py-3';
+    const header = document.createElement('div');
+    header.className = 'd-flex flex-wrap align-items-center gap-2';
+    row.append(header);
     const heading = document.createElement('span');
     heading.className = 'fw-semibold';
     heading.textContent = versionTitle(version);
-    row.append(heading);
+    header.append(heading);
     if (timestamp > 0) {
         const time = document.createElement('time');
         const date = new Date(timestamp * 1000);
@@ -74,12 +104,37 @@ function releaseRow(version, label, badge, timestamp) {
         } catch {
             time.textContent = date.toLocaleDateString();
         }
-        row.append(time);
+        header.append(time);
     }
-    const status = document.createElement('span');
-    status.className = 'badge fw-medium p-2 ' + badge;
-    status.textContent = label;
-    row.append(status);
+    const status = document.createElement(statusText ? 'span' : 'a');
+    status.className = 'badge fw-medium p-2 ' + (timestamp > 0 ? '' : 'ms-auto ') + badge;
+    status.textContent = statusText || 'GitHub ↗';
+    if (!statusText) {
+        status.href = 'https://github.com/zonely-gen-tr/Zonely/releases/tag/v' + versionName(version);
+        status.target = '_blank';
+        status.rel = 'noopener noreferrer';
+        status.dataset.noSpa = 'true';
+    }
+    header.append(status);
+    const name = versionName(version);
+    const lines = notes[name];
+    if (!name || !Array.isArray(lines) || !lines.length) return row;
+    const details = document.createElement('details');
+    details.className = 'mt-2 small';
+    details.dataset.version = name;
+    details.open = expanded;
+    const summary = document.createElement('summary');
+    summary.className = 'za-muted';
+    summary.textContent = label('Sürüm notları');
+    const ul = document.createElement('ul');
+    ul.className = 'mt-2 mb-0 ps-4 lh-lg text-break';
+    for (const line of lines) {
+        const li = document.createElement('li');
+        li.textContent = line;
+        ul.append(li);
+    }
+    details.append(summary, ul);
+    row.append(details);
     return row;
 }
 
@@ -89,11 +144,7 @@ async function showVersions(page) {
     const list = page.querySelector('[data-release-list]');
     const message = page.querySelector('[data-release-error]');
     const install = page.querySelector('[data-release-install]');
-    const local = list.childElementCount > 0 && !!page.querySelector('[data-release-current]').textContent.trim();
-    if (page.dataset.check === '0') {
-        list.setAttribute('aria-busy', 'false');
-        return;
-    }
+    if (page.dataset.check === '0') return;
     list.setAttribute('aria-busy', 'true');
     const showError = text => {
         message.textContent = text;
@@ -104,38 +155,65 @@ async function showVersions(page) {
         if (!page.isConnected) { pages.delete(page); return; }
         const { offer, versions, csrf } = data;
         if (!versions?.length) throw new Error();
-        message.classList.add('d-none');
-        install.classList.add('d-none');
-        install.onclick = null;
-        if (local && !offer && !data.error && page.querySelector('[data-release-current]').textContent.includes(versionName(versions[0].version))) return;
         const current = versions[0].version;
+        const available = !!(offer && csrf && offer.from === current && offer.to > current);
+        const notes = JSON.parse(list.dataset.notes || '{}');
+        const render = () => {
+            const opened = new Map(Array.from(list.querySelectorAll('details[data-version]'),
+                el => [el.dataset.version, el.open]));
+            const rows = [];
+            if (available) {
+                rows.push(releaseRow(offer.to, label('Yeni sürüm'), 'bg-primary-subtle text-primary-emphasis',
+                    offer.published, notes, opened.get(versionName(offer.to)) ?? true));
+            }
+            const history = new Map(versions.map(item => [item.version, item]));
+            for (const id of Object.keys(window.ZonelyReleases || {}).map(Number)) {
+                const name = versionName(id);
+                if (id < current && !history.has(id) && /^\d+\.\d+\.\d+$/.test(name) && notes[name]) {
+                    history.set(id, {version: id, uninstalled: true});
+                }
+            }
+            for (const item of [...history.values()].sort((a, b) => b.version - a.version)) {
+                const active = item.version === current;
+                rows.push(releaseRow(item.version, item.uninstalled ? null : (active ? label('Yüklü') : label('Önceki sürüm')),
+                    active ? 'bg-success-subtle text-success-emphasis' : 'bg-secondary-subtle text-secondary-emphasis',
+                    item.applied, notes, opened.get(versionName(item.version)) ?? active));
+            }
+            rows.slice(1).forEach(row => row.classList.add('border-top'));
+            list.replaceChildren(...rows);
+        };
+        message.classList.add('d-none');
         page.querySelector('[data-release-current]').textContent = versionTitle(current);
-        const rows = [];
-        const available = offer && csrf && offer.from === current && offer.to > current;
+        install.classList.toggle('d-none', !available);
+        install.onclick = null;
+        const lookup = readNotes(available ? offer : null);
         if (available) {
-            rows.push(releaseRow(offer.to, label('Yeni sürüm'), 'bg-primary-subtle text-primary-emphasis', offer.published));
-            install.classList.remove('d-none');
             install.onclick = async () => {
                 install.disabled = true;
-                try { await confirmUpgrade(data); } finally { install.disabled = false; }
+                try {
+                    if (!versionName(offer.to)) await lookup;
+                    if (page.isConnected) await confirmUpgrade(data);
+                } finally {
+                    install.disabled = false;
+                }
             };
         }
-        for (const item of versions) {
-            const active = item.version === current;
-            rows.push(releaseRow(item.version, active ? label('Yüklü') : label('Önceki sürüm'),
-                active ? 'bg-success-subtle text-success-emphasis' : 'bg-secondary-subtle text-secondary-emphasis', item.applied));
-        }
-        rows.slice(1).forEach(row => row.classList.add('border-top'));
-        list.replaceChildren(...rows);
+        render();
+        list.setAttribute('aria-busy', 'false');
         if (data.error) {
             pages.delete(page);
             showError(data.error);
         }
+        const unknown = available && !versionName(offer.to);
+        const published = await lookup;
+        if (!page.isConnected) { pages.delete(page); return; }
+        if (unknown || Object.keys(published).some(name => JSON.stringify(notes[name]) !== JSON.stringify(published[name]))) {
+            Object.assign(notes, published);
+            render();
+        }
     } catch {
         pages.delete(page);
-        if (!page.isConnected) return;
-        if (!local) list.replaceChildren();
-        showError('Sürümler alınamadı. Lütfen tekrar deneyin.');
+        if (page.isConnected) showError(label('Sürümler alınamadı. Lütfen tekrar deneyin.'));
     } finally {
         list.setAttribute('aria-busy', 'false');
     }
