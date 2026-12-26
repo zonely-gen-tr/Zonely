@@ -38,7 +38,7 @@
     <script defer src="/Files/Assets/vendor/bootstrap-5.3.3/bootstrap.bundle.min.js"></script>
     <?php endif; ?>
     <script src="/Files/Assets/admin-panel/hizmetler.js?v=11"></script>
-    <script defer src="/Files/Assets/admin-panel/catalog.js?v=1"></script>
+    <script defer src="/Files/Assets/admin-panel/catalog.js?v=2"></script>
     <script defer src="/Files/Assets/js/zonely-ui-components.js?v=2"></script>
     <script defer src="/Files/Assets/admin-panel/bootstrap-panel.js?v=3.0.1"></script>
     <script defer src="/Files/Assets/js/zonely-docs-help.js?v=20261206-bootstrap-2"></script>

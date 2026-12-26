@@ -2,7 +2,7 @@ Options +SymLinksIfOwnerMatch -Indexes
 RewriteEngine On
 RewriteBase /
 
-<FilesMatch "(?i)^(?:README|LICENSE|TERMS)\.md$">
+<FilesMatch "(?i)^(?:README|LICENSE|TERMS|THIRD_PARTY_NOTICES)\.md$">
     Require all denied
 </FilesMatch>
 

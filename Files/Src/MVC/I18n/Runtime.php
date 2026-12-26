@@ -82,33 +82,6 @@ if (!function_exists('mvc_i18n_js_runtime')) {
     function mvc_i18n_js_catalogue(array $labels): string
     {
         $flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE;
-        $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
-        if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' &&
-                in_array($path, ['/', '/shop', '/broadcasts'], true) &&
-                function_exists('mvc_request_domain') &&
-                mvc_request_domain() === 'ghostcraft.com.tr' &&
-                function_exists('mvc_theme_current_name') &&
-                mvc_theme_current_name() === 'Ovrix') {
-            $keys = '';
-            $texts = [];
-            $metadata = [];
-            foreach ($labels as $key => $text) {
-                if (preg_match('/^ui_([a-f0-9]{16})$/D', (string) $key, $match)) {
-                    $keys .= $match[1];
-                    $texts[] = $text;
-                } else {
-                    $metadata[$key] = $text;
-                }
-            }
-            $packed = json_encode([base64_encode(hex2bin($keys)), $texts, (object) $metadata], $flags);
-            if ($packed !== false) {
-                return '(function(data){'
-                    . 'const bytes=atob(data[0]),texts=data[1],labels=data[2];'
-                    . 'const hex=Array.from({length:256},(_,n)=>n.toString(16).padStart(2,"0"));'
-                    . 'for(let i=0;i<texts.length;i++){let key="ui_";for(let j=i*8;j<i*8+8;j++)key+=hex[bytes.charCodeAt(j)];labels[key]=texts[i];}'
-                    . 'return labels;})(' . $packed . ')';
-            }
-        }
         return json_encode($labels, $flags) ?: '{}';
     }
 

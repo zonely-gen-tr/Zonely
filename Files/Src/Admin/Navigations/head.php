@@ -237,7 +237,7 @@
 
         [% script "Scripts/Global/jquery.php" %]
         <script src="/Files/Assets/admin-panel/hizmetler.js?v=11"></script>
-        <script defer src="/Files/Assets/admin-panel/catalog.js?v=1"></script>
+        <script defer src="/Files/Assets/admin-panel/catalog.js?v=2"></script>
         <script src="/Files/Assets/vendor/bootstrap-5.3.3/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"></script>
         <script src="/Files/Assets/vendor/select2-4.0.13/select2.full.min.js"></script>
 

@@ -6,6 +6,14 @@ namespace Zonely\MVC\Admin\BootstrapPanel;
 final class ReleaseNotes
 {
     private const SHIPPED = [
+        '3.0.3' => [
+            'Themes now use the same asset loading and translation logic on every domain.' =>
+                'Tema dosyaları ve çeviriler tüm alan adlarında aynı şekilde yüklenir.',
+            'Removed the sharing shortcut from the Themes page. Theme downloads and updates remain available.' =>
+                'Temalar sayfasından paylaşım düğmesi kaldırıldı. Tema indirme ve güncelleme seçenekleri korunuyor.',
+            'The full download now includes a third-party license index and omits unused libraries, examples and cached assets.' =>
+                'Tam pakete üçüncü taraf lisans listesi eklendi. Kullanılmayan kütüphaneler, örnekler ve eski tema dosyaları paketten çıkarıldı.',
+        ],
         '3.0.2' => [
             'Read release notes for available and installed versions directly in the Upgrades page.' =>
                 'Yeni ve kurulu sürümlerin değişikliklerini Yükseltmeler sayfasında okuyabilirsiniz.',

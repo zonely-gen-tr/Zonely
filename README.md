@@ -67,6 +67,8 @@ Try the light and dark versions in the [live demo](https://sandbox.zonely.gen.tr
 
 <p align="center"><a href="https://zonely.gen.tr/en/"><img width="100%" src="https://raw.githubusercontent.com/zonely-gen-tr/Zonely-Docs/main/showcase/en/management.svg" alt="Security, management and developer tools"></a></p>
 
+[Software license](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+
 ---
 
 <p align="center"><a href="https://zonely.gen.tr/en/">Zonely</a> &nbsp;·&nbsp; <a href="https://github.com/zonely-gen-tr">GitHub</a> &nbsp;·&nbsp; <a href="https://github.com/zonely-gen-tr/Zonely-Docs">Zonely Docs</a> &nbsp;·&nbsp; <a href="LICENSE.md">LICENSE</a> &nbsp;·&nbsp; <a href="TERMS.md">TERMS</a></p>

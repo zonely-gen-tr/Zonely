@@ -6,7 +6,7 @@ Copyright © 2026 Zonely. All rights reserved.
 
 ## 1. Scope
 
-This license covers the original Zonely software, documentation and assets supplied in this distribution. The respective rights holders retain ownership. Components distributed under a separate license remain subject to that license.
+This license covers the original Zonely software, documentation and assets supplied in this distribution. The respective rights holders retain ownership. Components distributed under a separate license remain subject to that license. See the [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## 2. Use on your own sites
 

@@ -143,7 +143,10 @@
             }));
             fragment.append(card);
         }
-        fragment.append(button(label[kind]+' paylaş','btn-light-primary',()=>bootstrap.Modal.getOrCreateInstance(dialog(kind)).show()));
+        if (kind === 'module') {
+            fragment.append(button(label[kind]+' paylaş','btn-light-primary',()=>bootstrap.Modal.getOrCreateInstance(dialog(kind)).show()));
+        }
+        row.classList.toggle('d-none', !fragment.childElementCount);
         row.replaceChildren(fragment);
     }
     async function run(kind) {

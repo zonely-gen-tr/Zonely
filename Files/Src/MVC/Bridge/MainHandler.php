@@ -318,10 +318,7 @@ if (!function_exists('zonely_mvc_main_handler')) {
                 }
             }
             require_once dirname(__DIR__) . '/Services/FeatherMarkup.php';
-            $zonelyMvcRenderedHtml = mvc_ghostcraft_preload_base_style((string) $zonelyMvcRenderedHtml);
-            $zonelyMvcRenderedHtml = mvc_ghostcraft_optimize_storefront_images($zonelyMvcRenderedHtml);
-            $zonelyMvcRenderedHtml = mvc_ghostcraft_share_spa_head($zonelyMvcRenderedHtml);
-            $zonelyMvcRenderedHtml = mvc_ghostcraft_first_paint($zonelyMvcRenderedHtml, !empty($getAccount['id']));
+            $zonelyMvcRenderedHtml = mvc_storefront_preload_base_style((string) $zonelyMvcRenderedHtml);
             echo \Zonely\MVC\Services\FeatherMarkup::render($zonelyMvcRenderedHtml);
         } catch (\Throwable $zonelyMvcRenderError) {
             while (ob_get_level() > $zonelyMvcOutputLevel) {

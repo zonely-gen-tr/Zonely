@@ -5,8 +5,8 @@ namespace Zonely\MVC\Admin\BootstrapPanel;
 
 final class Release
 {
-    private const BUILD = 4;
-    private const NAMES = [1 => '3.0.0', 2 => '3.0.0-r1', 3 => '3.0.1', 4 => '3.0.2'];
+    private const BUILD = 5;
+    private const NAMES = [1 => '3.0.0', 2 => '3.0.0-r1', 3 => '3.0.1', 4 => '3.0.2', 5 => '3.0.3'];
 
     public static function names(): array
     {
