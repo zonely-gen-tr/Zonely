@@ -1,3 +1,4 @@
 * -text
 /.gitattributes export-ignore
 /readme/** export-ignore
+/.github export-ignore
