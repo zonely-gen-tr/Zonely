@@ -82,7 +82,7 @@ RewriteRule ^discord-verify-round-router(/?)$ /Files/Api/discord-server-verify.p
 RewriteRule ^discord-server-listener(/?)$ /Files/Api/discord-servers.php [L]
 RewriteRule ^discord/?$ /Files/Src/MVC/Http/Endpoints/discord-mirror.php [END]
 
-RewriteRule ^(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.home [L]
+RewriteRule ^(/?)$ /index.php?main=Handlers&container=MainHandlers&route=main.home [L]
 RewriteRule ^fork(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.forks [L]
 RewriteRule ^gold(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=profiles.goldbanks [L]
 RewriteRule ^premium(/?)$ /Files/Controllers/ControllersAll.php?main=Handlers&container=MainHandlers&route=main.page.premium [L]

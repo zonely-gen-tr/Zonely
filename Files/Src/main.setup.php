@@ -1,5 +1,27 @@
 <?php
 define('ZONELY_INSTALL_ENTRY',true);
+// A pending database belongs to its original installation session. Do not try to
+// activate it again or use an anonymous request to claim that session.
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_POST['action'] ?? '') === 'activate') {
+    $__p2Unit = '@boot';
+    require dirname(__DIR__).'/Controllers/ControllersAll.php';
+    p2_load_PremiumLocal();
+    if (PremiumLocal::secureTransport()) {
+        PremiumLocal::session();
+        if (PremiumLocal::post()) {
+            $pendingState = PremiumLocal::config();
+            if (isset($pendingState['db'])) {
+                $pending = !empty($pendingState['setup_hash']);
+                header('Cache-Control: private, no-store');
+                header('Content-Type: application/json; charset=utf-8');
+                http_response_code(409);
+                echo json_encode(['ok'=>false, 'state'=>$pending ? 'resume' : 'complete']);
+                exit;
+            }
+            unset($pendingState);
+        }
+    }
+}
 { $__p2Unit = "Files/Local/database.php"; require dirname(__DIR__)."/Controllers/ControllersAll.php"; }
 // The database bootstrap closes setup as soon as installation is committed.
 if (($p2Pending ?? false) !== true) {
@@ -191,6 +213,10 @@ $setupHtml = static fn(string $label): string => htmlspecialchars($setupText($la
   <?php [, $sqAccent, $sqPage, $sqBar, $sqSurface, $sqInput] =
       (require __DIR__.'/MVC/Admin/BootstrapPanel/Views/appearance-presets.php')['graphite']; ?>
   html[data-bs-theme="dark"] {
+    --za-text: #f5f5f5;
+    --za-muted: #a3a3a3;
+    --za-border: #2c2c30;
+    --za-positive: #75c799;
     --za-accent: <?= $sqAccent ?>;
     --za-bg: <?= $sqPage ?>;
     --za-top: <?= $sqBar ?>;
@@ -2675,6 +2701,10 @@ $setupHtml = static fn(string $label): string => htmlspecialchars($setupText($la
     const labels=text.slice(0,7);
     labels.splice(1,1);
     const final=panes.length-1;
+    const needsSession=<?=json_encode(isset($known['db']) && !empty($known['setup_hash']) && !$p2Resuming)?>;
+    const resumeMessage=<?=json_encode($setupLocale==='tr_TR'
+        ? 'Kurulum daha önce başlatılmış. İlk kurulumun açık olduğu tarayıcıdan devam edin. Oturuma erişemiyorsanız sunucu yöneticisine başvurun.'
+        : 'Setup has already started. Continue in the original browser or contact the server administrator if the session is lost.', JSON_HEX_TAG|JSON_HEX_AMP)?>;
     let step=0,linked=<?=json_encode($p2Bound)?>,saved=<?=json_encode($p2Resuming)?>;
     const loadedLocale=<?=json_encode($setupLocale, JSON_HEX_TAG|JSON_HEX_AMP)?>;
     lang.value=loadedLocale;
@@ -2725,7 +2755,12 @@ $setupHtml = static fn(string $label): string => htmlspecialchars($setupText($la
         let data;
         try{data=await response.json()}catch{throw new Error(text[20])}
         if(!response.ok||(!data.ok&&!data.success)){
+            if(data.state==='complete'){
+                window.location.replace('/');
+                throw new Error(text[20]);
+            }
             const error=new Error(data.message||text[20]);
+            error.resume=data.state==='resume'||data.message==='installed';
             error.status=response.status;
             if(data.reconnect){
                 linked=false;checked=false;
@@ -2843,6 +2878,7 @@ $setupHtml = static fn(string $label): string => htmlspecialchars($setupText($la
         notify();
         if(step===final){install();return}
         if(!validate())return;
+        if(step===0 && needsSession){notify(resumeMessage);return}
         if(step===0 && !linked){
             busy=true;controls();
             try{
@@ -2850,8 +2886,8 @@ $setupHtml = static fn(string $label): string => htmlspecialchars($setupText($la
                 if(!activated.active||!activated.csrf)throw new Error();
                 csrf.value=activated.csrf;
                 linked=true;
-            }catch{
-                notify(activationErrors[lang.value]||activationErrors.en_US);
+            }catch(error){
+                notify(error.resume?resumeMessage:(activationErrors[lang.value]||activationErrors.en_US));
                 return;
             }finally{busy=false;controls()}
         }
@@ -2861,7 +2897,8 @@ $setupHtml = static fn(string $label): string => htmlspecialchars($setupText($la
     const initialMessage=alert.querySelector('[data-panel-notice-text]').textContent;
     const initialTone=alert.dataset.tone;
     show(0);
-    if(initialMessage)notify(initialMessage,initialTone);
+    if(needsSession)notify(resumeMessage);
+    else if(initialMessage)notify(initialMessage,initialTone);
     setTimeout(()=>document.getElementById('sqWelcomeScreen')?.remove(),1280);
 })();
 </script>
