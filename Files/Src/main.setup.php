@@ -1,26 +1,94 @@
 <?php
 define('ZONELY_INSTALL_ENTRY',true);
-// A pending database belongs to its original installation session. Do not try to
-// activate it again or use an anonymous request to claim that session.
-if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_POST['action'] ?? '') === 'activate') {
+// Older installers stored the connection before setup finished. A new browser
+// must prove ownership of that exact empty database before it may take over.
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' &&
+    in_array($_POST['action'] ?? null, ['activate', 'test'], true)) {
     $__p2Unit = '@boot';
     require dirname(__DIR__).'/Controllers/ControllersAll.php';
     p2_load_PremiumLocal();
-    if (PremiumLocal::secureTransport()) {
-        PremiumLocal::session();
-        if (PremiumLocal::post()) {
-            $pendingState = PremiumLocal::config();
-            if (isset($pendingState['db'])) {
-                $pending = !empty($pendingState['setup_hash']);
-                header('Cache-Control: private, no-store');
-                header('Content-Type: application/json; charset=utf-8');
-                http_response_code(409);
-                echo json_encode(['ok'=>false, 'state'=>$pending ? 'resume' : 'complete']);
-                exit;
+    (static function (): void {
+        $reply = static function (int $status, array $data): never {
+            header('Cache-Control: private, no-store');
+            header('Content-Type: application/json; charset=utf-8');
+            http_response_code($status);
+            echo json_encode(['ok'=>$status === 200] + $data, JSON_THROW_ON_ERROR);
+            exit;
+        };
+        try {
+            if (!PremiumLocal::secureTransport()) $reply(403, ['state'=>'transport']);
+            PremiumLocal::session();
+            if (!is_string($_POST['_p2'] ?? null) || !PremiumLocal::post()) {
+                $reply(403, ['state'=>'refresh']);
             }
-            unset($pendingState);
+            // A new installation continues through the original activation and test handlers.
+            if (!isset(PremiumLocal::config()['db'])) return;
+            $lock = PremiumLocal::lock();
+            clearstatcache(true, PremiumLocal::dir().'/local.json');
+            $state = PremiumLocal::config();
+            if (!isset($state['db'])) $reply(409, ['state'=>'refresh']);
+            if (empty($state['setup_hash'])) $reply(409, ['state'=>'complete']);
+            if (!is_string($state['setup_hash'])) $reply(409, ['state'=>'invalid']);
+            $license = PremiumLocal::license();
+            if (($license['plan'] ?? '') !== 'start' ||
+                !str_starts_with((string)($license['id'] ?? ''), 'start-')) {
+                $reply(403, ['state'=>'license']);
+            }
+            $binding = hash('sha256', json_encode([
+                $state['setup_hash'], $license['domainAdress'], $license['id']
+            ], JSON_THROW_ON_ERROR));
+            if ($_POST['action'] === 'activate') {
+                // License validation alone never authorizes the install controller.
+                $_SESSION['zonely_resume_check'] = ['binding'=>$binding, 'until'=>time()+1800];
+                $reply(200, ['active'=>true, 'csrf'=>$_SESSION['p2_form']]);
+            }
+            $check = $_SESSION['zonely_resume_check'] ?? [];
+            if (($check['until'] ?? 0) < time() || ($check['binding'] ?? null) !== $binding) {
+                $reply(409, ['state'=>'recheck', 'reconnect'=>true]);
+            }
+            // Keep a site-wide limit under the same install lock, independent of cookies.
+            $limit = PremiumLocal::dir().'/setup-retry.json';
+            $attempt = is_file($limit) ? json_decode(file_get_contents($limit), true, 4, JSON_THROW_ON_ERROR) : [];
+            if (($attempt['until'] ?? 0) <= time()) $attempt = ['until'=>time()+60, 'failed'=>0];
+            if ($attempt['failed'] >= 6) {
+                header('Retry-After: '.max(1, $attempt['until']-time()));
+                $reply(429, ['state'=>'slow']);
+            }
+            $stored = PremiumLocal::database($state['db']);
+            $match = false;
+            try {
+                $input = PremiumLocal::database($_POST);
+                $fingerprint = static fn(array $db): string => hash('sha256', serialize($db), true);
+                $match = hash_equals($fingerprint($stored), $fingerprint($input));
+            } catch (InvalidArgumentException $invalid) {}
+            if (!$match) {
+                ++$attempt['failed'];
+                PremiumCenter::write($limit, json_encode($attempt, JSON_THROW_ON_ERROR));
+                $reply(422, ['state'=>'credentials']);
+            }
+            $conn = PremiumLocal::connect($stored);
+            try {
+                PremiumLocal::requireEmpty($conn);
+            } catch (DomainException $notEmpty) {
+                $reply(409, ['state'=>'nonempty']);
+            }
+            if (!PremiumLocal::setupSession()) {
+                if (!session_regenerate_id(true)) throw new RuntimeException('session');
+                $token = bin2hex(random_bytes(32));
+                $state['setup_hash'] = hash('sha256', $token);
+                PremiumLocal::write($state);
+                $_SESSION['p2_setup'] = $token;
+                $_SESSION['p2_form'] = bin2hex(random_bytes(32));
+                $_SESSION['zonely_resume_check']['binding'] = hash('sha256', json_encode([
+                    $state['setup_hash'], $license['domainAdress'], $license['id']
+                ], JSON_THROW_ON_ERROR));
+            }
+            $reply(200, ['csrf'=>$_SESSION['p2_form']]);
+        } catch (Throwable $e) {
+            error_log('[Zonely setup] '.get_class($e).' at line '.$e->getLine());
+            $reply(503, ['state'=>$_POST['action']==='activate'?'license':'retry']);
         }
-    }
+    })();
 }
 { $__p2Unit = "Files/Local/database.php"; require dirname(__DIR__)."/Controllers/ControllersAll.php"; }
 // The database bootstrap closes setup as soon as installation is committed.
@@ -46,7 +114,7 @@ if(!function_exists('_')){function _(string $text):string{return $text;}}
 // Select the installer language independently of the host's system locales.
 $setupLocales = ZonelySiteLocale::locales();
 $requestedSetupLocale = $_GET['setup_lang'] ?? null;
-if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && !$p2Resuming
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET'
     && is_string($requestedSetupLocale) && isset($setupLocales[$requestedSetupLocale])
     && ZonelySiteLocale::available($requestedSetupLocale)) {
     $_SESSION['p2_setup_locale'] = $requestedSetupLocale;
@@ -2353,17 +2421,18 @@ $setupHtml = static fn(string $label): string => htmlspecialchars($setupText($la
             </div>
             <section data-zonely-stepper-element="content" id="dbStep" hidden>
                 <div class="sq-db-box">
+                    <?php if (!empty($known['setup_hash'])): ?>
+                    <p class="mb-3" role="note"><?= $setupLocale === 'tr_TR'
+                        ? 'Yarım kalan kuruluma devam etmek için daha önce kullandığınız veritabanı bilgilerini girin.'
+                        : 'To resume setup, enter the database details you used previously.' ?></p>
+                    <?php endif ?>
                     <fieldset class="sq-db-grid" id="dbFields">
-                    <?php if(empty($known['db'])): ?>
                         <?php foreach(['host'=>['Sunucu','localhost'],'port'=>['Port','3306'],'dbname'=>['Veritabanı adı',''],'username'=>['Kullanıcı adı','']] as $field=>[$label,$value]): ?>
                             <label class="<?=in_array($field,['username','dbname'])?'sq-wide':''?>"><?=$setupHtml($label)?>
                                 <input class="form-control form-control-solid" data-db="<?=$field?>" required <?=$field==='port'?'type="number" min="1" max="65535"':''?> value="<?=$esc($value)?>" autocomplete="off">
                             </label>
                         <?php endforeach ?>
                         <label class="sq-wide"><?= $setupHtml('Veritabanı parolası') ?><input class="form-control form-control-solid" data-db="password" type="password" autocomplete="new-password" required></label>
-                    <?php else: ?>
-                        <p class="sq-wide"><?=$esc($known['db']['dbname'])?></p>
-                    <?php endif ?>
                     </fieldset>
                     <div class="sq-db-tools">
                         <button class="sq-setup-test" id="sqTestDatabase" type="button">
@@ -2701,15 +2770,12 @@ $setupHtml = static fn(string $label): string => htmlspecialchars($setupText($la
     const labels=text.slice(0,7);
     labels.splice(1,1);
     const final=panes.length-1;
-    const needsSession=<?=json_encode(isset($known['db']) && !empty($known['setup_hash']) && !$p2Resuming)?>;
-    const resumeMessage=<?=json_encode($setupLocale==='tr_TR'
-        ? 'Kurulum daha önce başlatılmış. İlk kurulumun açık olduğu tarayıcıdan devam edin. Oturuma erişemiyorsanız sunucu yöneticisine başvurun.'
-        : 'Setup has already started. Continue in the original browser or contact the server administrator if the session is lost.', JSON_HEX_TAG|JSON_HEX_AMP)?>;
-    let step=0,linked=<?=json_encode($p2Bound)?>,saved=<?=json_encode($p2Resuming)?>;
+    const pendingDatabase=<?=json_encode(!empty($known['setup_hash']))?>;
+    let step=0,linked=!pendingDatabase && <?=json_encode($p2Bound)?>;
     const loadedLocale=<?=json_encode($setupLocale, JSON_HEX_TAG|JSON_HEX_AMP)?>;
     lang.value=loadedLocale;
     lang.addEventListener('change',()=>{
-        if (busy || step!==0 || saved || lang.value===loadedLocale) return;
+        if (busy || step!==0 || lang.value===loadedLocale) return;
         const target=new URL(window.location.href);
         target.searchParams.set('setup_lang',lang.value);
         target.hash='';
@@ -2725,7 +2791,7 @@ $setupHtml = static fn(string $label): string => htmlspecialchars($setupText($la
         alert.hidden=!message;
         alert.dataset.tone=tone;
         alert.querySelector('[data-panel-notice-text]').textContent=message;
-        if(message)noticeTimer=setTimeout(()=>{alert.hidden=true},tone==='error'?6500:3500);
+        if(message&&tone!=='error')noticeTimer=setTimeout(()=>{alert.hidden=true},3500);
     }
     alert.querySelector('[data-panel-notice-close]').onclick=()=>notify();
     function controls(){
@@ -2735,7 +2801,7 @@ $setupHtml = static fn(string $label): string => htmlspecialchars($setupText($la
         next.textContent=completed?text[16]:step===final?(busy&&checked?text[24]:text[11]):text[8];
         if(step===0 && busy)next.textContent=text[14];
         testButton.disabled=busy||completed;
-        fields.disabled=busy||saved;
+        fields.disabled=busy;
     }
     function show(index){
         step=index;
@@ -2747,6 +2813,21 @@ $setupHtml = static fn(string $label): string => htmlspecialchars($setupText($la
         document.documentElement.scrollTop=0;
         window.scrollTo({top:0,behavior:'instant'});
     }
+    const setupMessages=loadedLocale==='tr_TR'?{
+        credentials:'Önceki kurulumda kullandığınız veritabanı bilgilerini kontrol edin.',
+        nonempty:'Bu veritabanında tablolar var. Kurulum durduruldu. Mevcut veriler korunuyor.',
+        slow:'Çok fazla deneme yapıldı. Bir dakika sonra tekrar deneyin.',
+        recheck:'Doğrulama süresi doldu. Diğer Adım ile yeniden doğrulayın.',
+        refresh:'Oturum yenilendi. Sayfayı yenileyip tekrar deneyin.',
+        retry:'Bağlantıyı kontrol edip tekrar deneyin.'
+    }:{
+        credentials:'Check the database details used for the previous setup.',
+        nonempty:'This database already contains tables. Setup stopped without changing your data.',
+        slow:'Too many attempts. Try again in a minute.',
+        recheck:'Verification expired. Click Next Step to verify again.',
+        refresh:'Your session changed. Refresh the page and try again.',
+        retry:'Check your connection and try again.'
+    };
     async function send(url,body){
         let response;
         try{
@@ -2759,8 +2840,9 @@ $setupHtml = static fn(string $label): string => htmlspecialchars($setupText($la
                 window.location.replace('/');
                 throw new Error(text[20]);
             }
-            const error=new Error(data.message||text[20]);
-            error.resume=data.state==='resume'||data.message==='installed';
+            const hint=setupMessages[data.state];
+            const error=new Error(hint||data.message||text[20]);
+            error.setupHint=hint;
             error.status=response.status;
             if(data.reconnect){
                 linked=false;checked=false;
@@ -2804,17 +2886,17 @@ $setupHtml = static fn(string $label): string => htmlspecialchars($setupText($la
         return Object.fromEntries(inputs.map(el=>[el.dataset.db,el.value]));
     }
     function invalidate(){
-        if(saved)return;
         checked=false;notify();controls();
     }
     fields.addEventListener('input',invalidate);
     fields.addEventListener('change',invalidate);
     testButton.onclick=async()=>{
         if(busy||completed)return;
-        if(!saved&&inputs.some(el=>!el.reportValidity()))return;
+        if(inputs.some(el=>!el.reportValidity()))return;
         checked=false;notify();testButton.textContent=text[14];busy=true;controls();
         try{
-            await request('test',saved?{}:dbData());
+            const tested=await request('test',dbData());
+            if(tested.csrf)csrf.value=tested.csrf;
             checked=true;notify(text[22],'success');
         }catch(error){notify(error.message||text[23])}
         finally{testButton.textContent=testLabel;busy=false;controls()}
@@ -2824,7 +2906,7 @@ $setupHtml = static fn(string $label): string => htmlspecialchars($setupText($la
         busy=true;controls();notify();
         try{
             const data=new FormData(form);
-            if(!saved){
+            if(!pendingDatabase){
                 for(const [field,value] of Object.entries(dbData())){
                     data.set('_p2_database['+field+']',value);
                 }
@@ -2847,7 +2929,7 @@ $setupHtml = static fn(string $label): string => htmlspecialchars($setupText($la
             notify(text[15],'success');
             setTimeout(()=>window.location.replace('/admin'),1200);
         }catch(error){
-            if(!saved)checked=false;
+            checked=false;
             notify(error.message||text[20]);
         }finally{busy=false;controls()}
     }
@@ -2878,7 +2960,6 @@ $setupHtml = static fn(string $label): string => htmlspecialchars($setupText($la
         notify();
         if(step===final){install();return}
         if(!validate())return;
-        if(step===0 && needsSession){notify(resumeMessage);return}
         if(step===0 && !linked){
             busy=true;controls();
             try{
@@ -2887,7 +2968,7 @@ $setupHtml = static fn(string $label): string => htmlspecialchars($setupText($la
                 csrf.value=activated.csrf;
                 linked=true;
             }catch(error){
-                notify(error.resume?resumeMessage:(activationErrors[lang.value]||activationErrors.en_US));
+                notify(error.setupHint||activationErrors[lang.value]||activationErrors.en_US);
                 return;
             }finally{busy=false;controls()}
         }
@@ -2897,8 +2978,7 @@ $setupHtml = static fn(string $label): string => htmlspecialchars($setupText($la
     const initialMessage=alert.querySelector('[data-panel-notice-text]').textContent;
     const initialTone=alert.dataset.tone;
     show(0);
-    if(needsSession)notify(resumeMessage);
-    else if(initialMessage)notify(initialMessage,initialTone);
+    if(initialMessage)notify(initialMessage,initialTone);
     setTimeout(()=>document.getElementById('sqWelcomeScreen')?.remove(),1280);
 })();
 </script>
