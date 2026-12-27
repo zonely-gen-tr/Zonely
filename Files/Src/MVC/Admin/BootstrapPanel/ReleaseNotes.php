@@ -6,6 +6,14 @@ namespace Zonely\MVC\Admin\BootstrapPanel;
 final class ReleaseNotes
 {
     private const SHIPPED = [
+        '3.0.5' => [
+            'The setup page stays closed on installed sites, including sites upgraded from older installers.' =>
+                'Eski kurulum ekranından yükseltilen siteler dahil, kurulum tamamlandıktan sonra kurulum sayfası kapalı kalır.',
+            'New installations redirect to setup automatically and explain how to resume an unfinished session.' =>
+                'Yeni kurulumlarda site kurulum ekranına yönlendirir ve yarım kalan oturuma nasıl devam edileceğini açıklar.',
+            'The database form remains readable on dark backgrounds even if the panel stylesheet fails to load.' =>
+                'Panel stil dosyası yüklenemese bile veritabanı formu koyu zeminde okunabilir kalır.',
+        ],
         '3.0.4' => [
             'Improved loading times for the website and admin panel.' =>
                 'Site ve yönetim panelindeki sayfaların açılışı hızlandırıldı.',

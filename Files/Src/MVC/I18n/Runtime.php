@@ -1,5 +1,20 @@
 <?php
 
+// Older setup pages include this runtime immediately after the database bootstrap.
+// Only a completed installation can close these legacy entry points.
+if (defined('ZONELY_INSTALL_ENTRY') && defined('ZONELY_INTERNAL_DATABASE')
+    && isset($p2Pending) && $p2Pending === false) {
+    header('Cache-Control: private, no-store');
+    if (in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
+        header('Location: /', true, 302);
+    } else {
+        http_response_code(403);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['ok'=>false, 'message'=>'Kurulum kapalı.']);
+    }
+    exit;
+}
+
 require_once __DIR__ . '/CommunityTerminology.php';
 require_once __DIR__ . '/SiteLocale.php';
 require_once __DIR__ . '/DisplayCurrency.php';
