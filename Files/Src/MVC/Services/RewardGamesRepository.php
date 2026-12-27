@@ -55,9 +55,17 @@ final class RewardGamesRepository
         }
         if (!($this->db instanceof \PDO))
             throw new \RuntimeException(\mvc_i18n_label('ui_b4dc431e53554666'));
-        $this->db->exec('CREATE TABLE IF NOT EXISTS zonely_reward_games_state (id INT PRIMARY KEY, payload LONGTEXT NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
-        $seed = $this->db->prepare('INSERT IGNORE INTO zonely_reward_games_state (id,payload) VALUES (1,?)');
-        $seed->execute([json_encode(self::initial(false))]);
+        try {
+            $hasState = $this->db->query('SELECT id FROM zonely_reward_games_state WHERE id=1')->fetchColumn() !== false;
+        } catch (\PDOException $tableError) {
+            if ((int)($tableError->errorInfo[1] ?? 0) !== 1146 || $this->db->inTransaction()) throw $tableError;
+            $this->db->exec('CREATE TABLE IF NOT EXISTS zonely_reward_games_state (id INT PRIMARY KEY, payload LONGTEXT NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
+            $hasState = false;
+        }
+        if (!$hasState) {
+            $seed = $this->db->prepare('INSERT IGNORE INTO zonely_reward_games_state (id,payload) VALUES (1,?)');
+            $seed->execute([json_encode(self::initial(false))]);
+        }
         $this->db->beginTransaction();
         try {
             $state = json_decode($this->db->query('SELECT payload FROM zonely_reward_games_state WHERE id=1 FOR UPDATE')->fetchColumn(), true, 512, JSON_THROW_ON_ERROR);

@@ -66,6 +66,8 @@ if (!function_exists('zonely_mvc_admin_handler')) {
         try {
             require dirname(__DIR__, 2) . '/Bridge/Runtime/AdminHandlers.payload.php';
             $zonelyMvcRenderedHtml = (string) ob_get_clean();
+            $zonelyMvcRenderedHtml = str_replace('/Files/Assets/admin-panel/start-update.js?v=3.0.2',
+                '/Files/Assets/admin-panel/start-update.js?v=3.0.3-r1', $zonelyMvcRenderedHtml);
             require_once dirname(__DIR__, 2) . '/Services/TrafficRuntime.php';
             require_once dirname(__DIR__, 2) . '/Services/FeatherMarkup.php';
             $html = zonely_mvc_clean_admin_inspect_output(\Zonely\MVC\Services\NavigationRuntime::html($zonelyMvcRenderedHtml));

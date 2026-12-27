@@ -6,6 +6,24 @@ namespace Zonely\MVC\Admin\BootstrapPanel;
 final class ReleaseNotes
 {
     private const SHIPPED = [
+        '3.0.4' => [
+            'Improved loading times for the website and admin panel.' =>
+                'Site ve yönetim panelindeki sayfaların açılışı hızlandırıldı.',
+            'Updated the encryption infrastructure.' =>
+                'Şifreleme altyapısı yenilendi.',
+            'Fixed image uploads and issues with community topics and minigame rewards.' =>
+                'Görsel yükleme, topluluk konuları ve mini oyun ödülleriyle ilgili sorunlar giderildi.',
+            'Large updates can resume after a connection interruption.' =>
+                'Bağlantı kesilirse büyük güncellemeler son doğrulanan parçadan devam edebiliyor.',
+            'Improved language selection and database checks for new installations.' =>
+                'Yeni kurulumlarda dil seçimi ve veritabanı kontrolleri iyileştirildi.',
+        ],
+        '3.0.3-r1' => [
+            'The panel now downloads large updates in verified parts.' =>
+                'Panel artık büyük güncellemeleri parçalar halinde indirip doğruluyor.',
+            'Once this update finishes, open Upgrades again to install 3.0.4.' =>
+                'Bu güncelleme tamamlandıktan sonra Yükseltmeler sayfasını tekrar açıp 3.0.4 sürümünü kurabilirsiniz.',
+        ],
         '3.0.3' => [
             'Themes now use the same asset loading and translation logic on every domain.' =>
                 'Tema dosyaları ve çeviriler tüm alan adlarında aynı şekilde yüklenir.',

@@ -1,32 +1,79 @@
 <?php
 define('ZONELY_INSTALL_ENTRY',true);
 { $__p2Unit = "Files/Local/database.php"; require dirname(__DIR__)."/Controllers/ControllersAll.php"; }
+// The database bootstrap closes setup as soon as installation is committed.
+if (($p2Pending ?? false) !== true) {
+    if (in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
+        header('Location: /', true, 302);
+    } else {
+        http_response_code(403);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['ok' => false, 'message' => 'Kurulum kapalı.']);
+    }
+    exit;
+}
+
 require_once __DIR__.'/MVC/I18n/Runtime.php';
+require_once __DIR__.'/MVC/I18n/InstallSeedLocale.php';
 
 define("__ROOT__", $_SERVER["DOCUMENT_ROOT"]);
-$p2Pending=$p2Pending??false;
-$p2Continue=!$p2Pending && !empty($_SESSION['p2_continue']);
+$p2Continue=false;
 unset($_SESSION['p2_continue']);
-if($p2Pending)header('Referrer-Policy: same-origin');
+header('Referrer-Policy: same-origin');
 if(!function_exists('_')){function _(string $text):string{return $text;}}
-if (!$p2Pending) {
-if (!defined("ZONELY_CONTROLLERS_RUNTIME_ONLY")) {
-  define("ZONELY_CONTROLLERS_RUNTIME_ONLY", true);
+// Select the installer language independently of the host's system locales.
+$setupLocales = ZonelySiteLocale::locales();
+$requestedSetupLocale = $_GET['setup_lang'] ?? null;
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && !$p2Resuming
+    && is_string($requestedSetupLocale) && isset($setupLocales[$requestedSetupLocale])
+    && ZonelySiteLocale::available($requestedSetupLocale)) {
+    $_SESSION['p2_setup_locale'] = $requestedSetupLocale;
 }
-if (!defined('ZONELY_CONTROLLER_STARTED')) require(__ROOT__ . "/Files/Controllers/ControllersAll.php");
-
-if ((int)($getSettings["installStatus"] ?? 0) === 1) {
-  load("/");
-  exit;
+$setupLocale = $_SESSION['p2_setup_locale'] ?? $_SESSION['countryFlags'] ?? 'tr_TR';
+if (!is_string($setupLocale) || !isset($setupLocales[$setupLocale]) || !ZonelySiteLocale::available($setupLocale)) {
+    $setupLocale = 'tr_TR';
 }
-}
+$_SESSION['countryFlags'] = $setupLocale;
+header('Content-Language: '.str_replace('_', '-', $setupLocale));
+$setupWords = function_exists('mvc_translate')
+    ? ZonelyInstallSeedLocale::catalog($setupLocale, true)
+    : ZonelyInstallSeedLocale::catalog($setupLocale);
+$setupAliases = ['Site bilgileri' => 'Site Bilgileri', 'Sektör seçimi' => 'Sektör Seçimi', 'İlk yetkili hesabı' => 'İlk Yetkili Hesabı', 'İletişim bilgileri' => 'İletişim Bilgileri', 'Kullanıcı adı' => 'Kullanıcı Adı'];
+$setupExtraKeys = ['Site kurulumu', 'Veritabanı parolası', 'Veritabanını kontrol et', 'Bildirimi Kapat', 'Kurulumu başlat', 'İşlem sürüyor…', 'Kontrol ediliyor…', 'Yönetim paneli açılıyor…', 'Oyun seçin.', 'Hesabınızla giriş yapın.', 'İşlem tamamlanamadı. Tekrar deneyin.', 'Veritabanına bağlanıldı.', 'Bağlantı bilgilerini kontrol edin.', 'Kurulum sürüyor…', 'Veritabanı adı'];
+$setupExtra = [
+    'tr_TR' => ['Site kurulumu', 'Veritabanı parolası', 'Veritabanını kontrol et', 'Bildirimi kapat', 'Kurulumu başlat', 'İşlem sürüyor…', 'Kontrol ediliyor…', 'Yönetim paneli açılıyor…', 'Oyun seçin.', 'Hesabınızla giriş yapın.', 'İşlem tamamlanamadı. Tekrar deneyin.', 'Veritabanına bağlanıldı.', 'Bağlantı bilgilerini kontrol edin.', 'Kurulum sürüyor…', 'Veritabanı adı'],
+    'en_US' => ['Site setup', 'Database password', 'Test database connection', 'Dismiss notification', 'Start installation', 'Processing…', 'Checking…', 'Opening the admin panel…', 'Select a game.', 'Sign in to your account.', 'Could not complete the operation. Try again.', 'Connected to the database.', 'Check your connection details.', 'Installing…', 'Database name'],
+    'ja_JP' => ['サイトのセットアップ', 'データベースのパスワード', 'データベース接続を確認', '通知を閉じる', 'インストールを開始', '処理中…', '確認中…', '管理画面を開いています…', 'ゲームを選択してください。', 'アカウントにログインしてください。', '処理を完了できませんでした。もう一度お試しください。', 'データベースに接続しました。', '接続情報を確認してください。', 'インストール中…', 'データベース名'],
+    'cs_CZ' => ['Nastavení webu', 'Heslo k databázi', 'Ověřit připojení k databázi', 'Zavřít oznámení', 'Spustit instalaci', 'Zpracování…', 'Kontrola…', 'Otevírám administraci…', 'Vyberte hru.', 'Přihlaste se ke svému účtu.', 'Operaci se nepodařilo dokončit. Zkuste to znovu.', 'Připojeno k databázi.', 'Zkontrolujte údaje pro připojení.', 'Instalace probíhá…', 'Název databáze'],
+    'de_DE' => ['Website einrichten', 'Datenbankpasswort', 'Datenbankverbindung prüfen', 'Benachrichtigung schließen', 'Installation starten', 'Wird verarbeitet…', 'Wird geprüft…', 'Verwaltung wird geöffnet…', 'Wähle ein Spiel aus.', 'Melde dich mit deinem Konto an.', 'Vorgang fehlgeschlagen. Versuche es erneut.', 'Verbindung zur Datenbank hergestellt.', 'Prüfe die Verbindungsdaten.', 'Installation läuft…', 'Datenbankname'],
+    'es_ES' => ['Configuración del sitio', 'Contraseña de la base de datos', 'Probar conexión', 'Cerrar aviso', 'Iniciar instalación', 'Procesando…', 'Comprobando…', 'Abriendo el panel de administración…', 'Selecciona un juego.', 'Inicia sesión con tu cuenta.', 'No se pudo completar la operación. Inténtalo de nuevo.', 'Conexión establecida con la base de datos.', 'Revisa los datos de conexión.', 'Instalando…', 'Nombre de la base de datos'],
+    'fr_FR' => ['Configuration du site', 'Mot de passe de la base de données', 'Tester la connexion', 'Fermer la notification', 'Lancer l’installation', 'Traitement en cours…', 'Vérification en cours…', 'Ouverture du panneau d’administration…', 'Sélectionnez un jeu.', 'Connectez-vous à votre compte.', 'Échec de l’opération. Réessayez.', 'Connexion à la base de données établie.', 'Vérifiez les paramètres de connexion.', 'Installation en cours…', 'Nom de la base de données'],
+    'hi_IN' => ['साइट सेटअप', 'डेटाबेस पासवर्ड', 'डेटाबेस कनेक्शन जाँचें', 'सूचना बंद करें', 'इंस्टॉलेशन शुरू करें', 'प्रक्रिया जारी है…', 'जाँच जारी है…', 'एडमिन पैनल खुल रहा है…', 'कोई गेम चुनें।', 'अपने खाते में साइन इन करें।', 'प्रक्रिया पूरी नहीं हुई। फिर से कोशिश करें।', 'डेटाबेस से कनेक्ट हो गया।', 'कनेक्शन की जानकारी जाँचें।', 'इंस्टॉलेशन जारी है…', 'डेटाबेस का नाम'],
+    'hu_HU' => ['Webhely beállítása', 'Adatbázis jelszava', 'Kapcsolat ellenőrzése', 'Értesítés bezárása', 'Telepítés indítása', 'Feldolgozás…', 'Ellenőrzés…', 'Az adminisztrációs felület megnyitása…', 'Válassz játékot.', 'Jelentkezz be a fiókodba.', 'A művelet sikertelen. Próbáld újra.', 'Sikeres csatlakozás az adatbázishoz.', 'Ellenőrizd a kapcsolat adatait.', 'Telepítés folyamatban…', 'Adatbázis neve'],
+    'it_IT' => ['Configurazione del sito', 'Password del database', 'Verifica connessione al database', 'Chiudi notifica', 'Avvia installazione', 'Elaborazione…', 'Verifica…', 'Apertura del pannello di amministrazione…', 'Seleziona un gioco.', 'Accedi al tuo account.', 'Impossibile completare l’operazione. Riprova.', 'Connessione al database riuscita.', 'Controlla i dati di connessione.', 'Installazione in corso…', 'Nome del database'],
+    'nb_NO' => ['Nettstedsoppsett', 'Databasepassord', 'Test databasetilkoblingen', 'Lukk varselet', 'Start installasjonen', 'Behandler…', 'Kontrollerer…', 'Åpner administrasjonspanelet…', 'Velg et spill.', 'Logg inn på kontoen din.', 'Kunne ikke fullføre handlingen. Prøv igjen.', 'Koblet til databasen.', 'Kontroller tilkoblingsopplysningene.', 'Installerer…', 'Databasenavn'],
+    'nl_NL' => ['Website instellen', 'Databasewachtwoord', 'Databaseverbinding testen', 'Melding sluiten', 'Installatie starten', 'Bezig met verwerken…', 'Bezig met controleren…', 'Beheerpaneel openen…', 'Kies een spel.', 'Log in met je account.', 'De bewerking is niet voltooid. Probeer het opnieuw.', 'Verbonden met de database.', 'Controleer de verbindingsgegevens.', 'Installatie bezig…', 'Databasenaam'],
+    'pl_PL' => ['Konfiguracja witryny', 'Hasło bazy danych', 'Sprawdź połączenie z bazą', 'Zamknij powiadomienie', 'Rozpocznij instalację', 'Przetwarzanie…', 'Sprawdzanie…', 'Otwieranie panelu administracyjnego…', 'Wybierz grę.', 'Zaloguj się na swoje konto.', 'Nie udało się ukończyć operacji. Spróbuj ponownie.', 'Połączono z bazą danych.', 'Sprawdź dane połączenia.', 'Trwa instalacja…', 'Nazwa bazy danych'],
+    'pt_BR' => ['Configuração do site', 'Senha do banco de dados', 'Testar conexão', 'Fechar notificação', 'Iniciar instalação', 'Processando…', 'Verificando…', 'Abrindo o painel de administração…', 'Selecione um jogo.', 'Entre na sua conta.', 'Não foi possível concluir a operação. Tente novamente.', 'Conexão com o banco de dados estabelecida.', 'Verifique os dados de conexão.', 'Instalando…', 'Nome do banco de dados'],
+    'ro_RO' => ['Configurarea site-ului', 'Parola bazei de date', 'Verifică legătura cu baza de date', 'Închide notificarea', 'Începe instalarea', 'Se procesează…', 'Se verifică…', 'Se deschide panoul de administrare…', 'Alege un joc.', 'Autentifică-te în cont.', 'Operațiunea a eșuat. Încearcă din nou.', 'Conexiune stabilită cu baza de date.', 'Verifică datele de conectare.', 'Instalare în curs…', 'Numele bazei de date'],
+    'ru_RU' => ['Настройка сайта', 'Пароль базы данных', 'Проверить подключение', 'Закрыть уведомление', 'Начать установку', 'Обработка…', 'Проверка…', 'Открываем панель управления…', 'Выберите игру.', 'Войдите в свой аккаунт.', 'Не удалось завершить операцию. Попробуйте ещё раз.', 'Подключение к базе данных установлено.', 'Проверьте параметры подключения.', 'Идёт установка…', 'Имя базы данных'],
+    'sv_SE' => ['Webbplatsinställningar', 'Databaslösenord', 'Testa databasanslutningen', 'Stäng aviseringen', 'Starta installationen', 'Bearbetar…', 'Kontrollerar…', 'Öppnar administrationspanelen…', 'Välj ett spel.', 'Logga in på ditt konto.', 'Åtgärden kunde inte slutföras. Försök igen.', 'Ansluten till databasen.', 'Kontrollera anslutningsuppgifterna.', 'Installerar…', 'Databasnamn'],
+    'vi_VN' => ['Thiết lập trang web', 'Mật khẩu cơ sở dữ liệu', 'Kiểm tra kết nối', 'Đóng thông báo', 'Bắt đầu cài đặt', 'Đang xử lý…', 'Đang kiểm tra…', 'Đang mở bảng quản trị…', 'Chọn trò chơi.', 'Đăng nhập vào tài khoản của bạn.', 'Không thể hoàn tất thao tác. Hãy thử lại.', 'Đã kết nối với cơ sở dữ liệu.', 'Kiểm tra thông tin kết nối.', 'Đang cài đặt…', 'Tên cơ sở dữ liệu'],
+    'zh_CN' => ['站点设置', '数据库密码', '测试数据库连接', '关闭通知', '开始安装', '正在处理…', '正在检查…', '正在打开管理面板…', '请选择游戏。', '请登录您的帐户。', '操作未完成，请重试。', '已连接到数据库。', '请检查连接信息。', '正在安装…', '数据库名称'],
+];
+$setupCopy = array_combine($setupExtraKeys, $setupExtra[$setupLocale] ?? $setupExtra['tr_TR']);
+$setupText = static function(string $label) use ($setupLocale, $setupWords, $setupAliases, $setupCopy): string {
+    if ($setupLocale === 'tr_TR') return $label;
+    return $setupCopy[$label] ?? $setupWords[$setupAliases[$label] ?? $label] ?? $label;
+};
+$setupHtml = static fn(string $label): string => htmlspecialchars($setupText($label), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 ?>
 <!DOCTYPE html>
 <html lang="<?=htmlspecialchars(substr($_SESSION['countryFlags']??'tr',0,2),ENT_QUOTES,'UTF-8')?>" data-sq-mode="dark" data-bs-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= _('Site kurulumu') ?></title>
+<title><?= $setupHtml('Site kurulumu') ?></title>
 <link href="/Files/Assets/admin-panel/bootstrap-panel.css?v=51" rel="stylesheet">
 <link href="/Files/Assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
 <link href="/Files/Assets/css/style.bundle.css" rel="stylesheet" type="text/css" />
@@ -1828,12 +1875,6 @@ if ((int)($getSettings["installStatus"] ?? 0) === 1) {
   #zonely_stepper_form .form-switch .form-check-input:checked {background-color:var(--za-accent);border-color:var(--za-accent)}
   #zonely_stepper_form .form-switch .form-check-input:focus {box-shadow:0 0 0 4px color-mix(in srgb,var(--za-accent) 18%,transparent)}
   .sq-db-box {width:100%;max-width:720px;margin:0;text-align:left}
-  #licenseDetails[hidden] {display:none!important}
-  #licenseDetails {color:var(--sq-text-muted,#a5a8b1);font-size:14px;line-height:1.45}
-  #licenseSummary {list-style:none;cursor:pointer;padding:8px 4px;max-width:38vw}
-  #licenseSummary::-webkit-details-marker {display:none}
-  #licenseSummary:hover, #licenseSummary:focus-visible {color:inherit;text-decoration:underline}
-  #licenseNotice {position:absolute;bottom:100%;right:0;box-sizing:border-box;width:min(380px,calc(100vw - 48px));margin:0 0 10px;padding:16px;border-radius:12px;background:var(--za-row,#252629);color:var(--za-text,#eee);line-height:1.55;overflow-wrap:anywhere;box-shadow:0 4px 30px #0003}
   #wizardAlert[data-tone="success"] {
     background:color-mix(in srgb, var(--za-positive) 19%, var(--za-surface));
     color:color-mix(in srgb, var(--za-positive) 52%, var(--za-text));
@@ -1892,7 +1933,7 @@ if ((int)($getSettings["installStatus"] ?? 0) === 1) {
 <body class="dark-theme">
 <div class="sq-install-page">
   <div class="sq-welcome-screen" id="sqWelcomeScreen" aria-hidden="true">
-    <div class="sq-welcome-copy"><?php echo _('Kuruluma Hoşgeldiniz!'); ?></div>
+    <div class="sq-welcome-copy"><?php echo $setupHtml('Kuruluma Hoşgeldiniz!'); ?></div>
   </div>
   <div class="sq-install-shell">
 
@@ -1902,7 +1943,7 @@ if ((int)($getSettings["installStatus"] ?? 0) === 1) {
         <div class="d-flex flex-column-fluid">
           <div class="">
             <h3 class="fw-bolder text-dark display-6 sq-install-title-row">
-              <span id="sqInstallDynamicTitle"><?php echo _('Diller'); ?></span>
+              <span id="sqInstallDynamicTitle"><?php echo $setupHtml('Diller'); ?></span>
             </h3>
           </div>
         </div>
@@ -1913,7 +1954,7 @@ if ((int)($getSettings["installStatus"] ?? 0) === 1) {
             <div class="current" data-zonely-stepper-element="content">
               <div class="w-100">
                 <div class="pb-10 pb-lg-15">
-                  <h3 class="fw-bold text-gray-900 display-6"><?= _("Diller"); ?></h3>
+                  <h3 class="fw-bold text-gray-900 display-6"><?= $setupHtml("Diller"); ?></h3>
                 </div>
                 <?php
                 if (session_status() === PHP_SESSION_NONE) session_start();
@@ -2021,21 +2062,21 @@ if ((int)($getSettings["installStatus"] ?? 0) === 1) {
             <div class="" data-zonely-stepper-element="content" hidden>
               <div class="w-100">
                 <div class="pb-10 pb-lg-15">
-                  <h3 class="fw-bold text-gray-900 display-6"><?= _("Site Bilgileri"); ?></h3>
+                  <h3 class="fw-bold text-gray-900 display-6"><?= $setupHtml("Site Bilgileri"); ?></h3>
                 </div>
                 <div class="fv-row mb-10 fv-plugins-icon-container">
-                  <label class="fs-6 form-label fw-bold text-gray-900"><?= _("Ekip Adı"); ?></label>
-                  <input type="text" class="form-control form-control-lg form-control-solid " name="comnpanyname" placeholder="<?= _("Ekibinizin adını girin."); ?>" value="">
+                  <label class="fs-6 form-label fw-bold text-gray-900"><?= $setupHtml("Ekip Adı"); ?></label>
+                  <input type="text" class="form-control form-control-lg form-control-solid " name="comnpanyname" placeholder="<?= $setupHtml("Ekibinizin adını girin."); ?>" value="">
                   <div class="fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback"></div>
                 </div>
                 <div class="fv-row mb-10 fv-plugins-icon-container">
-                  <label class="fs-6 form-label fw-bold text-gray-900"><?= _("Ofis Adresi"); ?></label>
+                  <label class="fs-6 form-label fw-bold text-gray-900"><?= $setupHtml("Ofis Adresi"); ?></label>
                   <input type="text" class="form-control form-control-lg form-control-solid " name="address1">
                   <div class="fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback"></div>
                 </div>
                 <div class="d-flex mb-10 align-items-center justify-content-between">
                   <div>
-                    <span class="fs-6 fw-bold text-gray-800"><?= _("Bakım Modu"); ?>:</span>
+                    <span class="fs-6 fw-bold text-gray-800"><?= $setupHtml("Bakım Modu"); ?>:</span>
                   </div>
                   <div class="fv-row fv-plugins-icon-container">
                     <label class="form-check form-switch form-check-custom form-check-solid">
@@ -2051,41 +2092,41 @@ if ((int)($getSettings["installStatus"] ?? 0) === 1) {
               <div class="w-100">
 
                 <div class="pb-10 pb-lg-15">
-                  <h3 class="fw-bold text-gray-900 display-6"><?= _("Sektör Seçimi"); ?></h3>
+                  <h3 class="fw-bold text-gray-900 display-6"><?= $setupHtml("Sektör Seçimi"); ?></h3>
                 </div>
 
-                <label class="fs-6 form-label fw-bold text-gray-900"><?= _("Pazarlama Sistemleri"); ?></label>
+                <label class="fs-6 form-label fw-bold text-gray-900"><?= $setupHtml("Pazarlama Sistemleri"); ?></label>
                 <div class="sq-method-selector mb-6" data-zonely-buttons="true" data-zonely-buttons-target="[data-zonely-button]">
                   <label class="btn btn-outline-secondary text-muted text-hover-white text-active-white btn-outline btn-active-dark active" data-zonely-button="true">
                     <input class="btn-check" type="radio" name="method" value="1" checked />
-                    <?= _("Oyun İçi"); ?>
+                    <?= $setupHtml("Oyun İçi"); ?>
                   </label>
                   <label class="btn btn-outline-secondary text-muted text-hover-white text-active-white btn-outline btn-active-dark" data-zonely-button="true">
                     <input class="btn-check" type="radio" name="method" value="2" />
-                    <?= _("Dijital"); ?>
+                    <?= $setupHtml("Dijital"); ?>
                   </label>
                   <label class="btn btn-outline-secondary text-muted text-hover-white text-active-white btn-outline btn-active-dark" data-zonely-button="true">
                     <input class="btn-check" type="radio" name="method" value="6" />
-                    <?= _("SMM Panel"); ?>
+                    <?= $setupHtml("SMM Panel"); ?>
                   </label>
                 </div>
 
                 <div id="game-selector" class="mb-6">
-                  <label class="fs-6 form-label fw-bold text-gray-900"><?= _("Oyun"); ?> <?= _("Seçiniz"); ?></label>
+                  <label class="fs-6 form-label fw-bold text-gray-900"><?= $setupHtml("Oyun"); ?> <?= $setupHtml("Seçiniz"); ?></label>
                   <div class="d-flex flex-wrap gap-4 mb-6" data-zonely-buttons="true" data-zonely-buttons-target="[data-zonely-button]">
 
                     <label class="btn p-0 position-relative overflow-hidden rounded card-game-button" data-zonely-button="true">
                       <input type="radio" class="btn-check" name="game" value="minecraft" />
                       <div class="card-game-bg card-shadow" style="background-image:url('/Files/Assets/img/admin/themes/minecraft.png')">
 
-                        <div class="card-game-overlay"></div><span class="game-title"><?= _("Minecraft"); ?></span>
+                        <div class="card-game-overlay"></div><span class="game-title"><?= $setupHtml("Minecraft"); ?></span>
                       </div>
                     </label>
 
                     <label class="btn p-0 position-relative overflow-hidden rounded card-game-button" data-zonely-button="true">
                       <input type="radio" class="btn-check" name="game" value="fivem" />
                       <div class="card-game-bg card-shadow" style="background-image:url('/Files/Assets/img/admin/themes/fivem.png?v=20261128')">
-                        <div class="card-game-overlay"></div><span class="game-title"><?= _("FiveM"); ?></span>
+                        <div class="card-game-overlay"></div><span class="game-title"><?= $setupHtml("FiveM"); ?></span>
                       </div>
                     </label>
 
@@ -2100,21 +2141,21 @@ if ((int)($getSettings["installStatus"] ?? 0) === 1) {
                     <label class="btn p-0 position-relative overflow-hidden rounded card-game-button" data-zonely-button="true">
                       <input type="radio" class="btn-check" name="game" value="csgo" />
                       <div class="card-game-bg card-shadow" style="background-image:url('/Files/Assets/img/admin/themes/csgo.png')">
-                        <div class="card-game-overlay"></div><span class="game-title"><?= _("CS:GO"); ?></span>
+                        <div class="card-game-overlay"></div><span class="game-title"><?= $setupHtml("CS:GO"); ?></span>
                       </div>
                     </label>
 
                     <label class="btn p-0 position-relative overflow-hidden rounded card-game-button" data-zonely-button="true">
                       <input type="radio" class="btn-check" name="game" value="rust" />
                       <div class="card-game-bg card-shadow" style="background-image:url('/Files/Assets/img/admin/themes/rust.png')">
-                        <div class="card-game-overlay"></div><span class="game-title"><?= _("Rust"); ?></span>
+                        <div class="card-game-overlay"></div><span class="game-title"><?= $setupHtml("Rust"); ?></span>
                       </div>
                     </label>
                     <label class="btn p-0 position-relative overflow-hidden rounded card-game-button" data-zonely-button="true">
                       <input type="radio" class="btn-check" name="game" value="hytale" />
                       <div class="card-game-bg card-shadow" style="background-image:url('/Files/Assets/img/admin/themes/hytale.png')">
 
-                        <div class="card-game-overlay"></div><span class="game-title"><?= _("Hytale"); ?></span>
+                        <div class="card-game-overlay"></div><span class="game-title"><?= $setupHtml("Hytale"); ?></span>
                       </div>
                     </label>
 
@@ -2122,27 +2163,27 @@ if ((int)($getSettings["installStatus"] ?? 0) === 1) {
                     <label class="btn p-0 position-relative overflow-hidden rounded card-game-button" data-zonely-button="true">
                       <input type="radio" class="btn-check" name="game" value="arksurvival" />
                       <div class="card-game-bg card-shadow" style="background-image:url('/Files/Assets/img/admin/themes/arksurvival.png')">
-                        <div class="card-game-overlay"></div><span class="game-title"><?= _("ARK: Survival"); ?></span>
+                        <div class="card-game-overlay"></div><span class="game-title"><?= $setupHtml("ARK: Survival"); ?></span>
                       </div>
                     </label>
 
                     <label class="btn p-0 position-relative overflow-hidden rounded card-game-button" data-zonely-button="true">
                       <input type="radio" class="btn-check" name="game" value="roblox" />
                       <div class="card-game-bg card-shadow" style="background-image:url('/Files/Assets/img/admin/themes/roblox.png')">
-                        <div class="card-game-overlay"></div><span class="game-title"><?= _("Roblox"); ?></span>
+                        <div class="card-game-overlay"></div><span class="game-title"><?= $setupHtml("Roblox"); ?></span>
                       </div>
                     </label>
 
                     <label class="btn p-0 position-relative overflow-hidden rounded card-game-button" data-zonely-button="true">
                       <input type="radio" class="btn-check" name="game" value="garrysmod" />
                       <div class="card-game-bg card-shadow" style="background-image:url('/Files/Assets/img/admin/themes/garrysmod.png')">
-                        <div class="card-game-overlay"></div><span class="game-title"><?= _("Garry’s Mod"); ?></span>
+                        <div class="card-game-overlay"></div><span class="game-title"><?= $setupHtml("Garry’s Mod"); ?></span>
                       </div>
                     </label>
                     <label class="btn p-0 position-relative overflow-hidden rounded card-game-button" data-zonely-button="true">
                       <input type="radio" class="btn-check" name="game" value="unturned" />
                       <div class="card-game-bg card-shadow" style="background-image:url('/Files/Assets/img/admin/themes/unturned.png')">
-                        <div class="card-game-overlay"></div><span class="game-title"><?= _("Unturned"); ?></span>
+                        <div class="card-game-overlay"></div><span class="game-title"><?= $setupHtml("Unturned"); ?></span>
                       </div>
                     </label>
 
@@ -2156,7 +2197,7 @@ if ((int)($getSettings["installStatus"] ?? 0) === 1) {
               <div class="w-100">
 
                 <div class="pb-10 pb-lg-15">
-                  <h3 class="fw-bold text-gray-900 display-6"><?= _("İlk Yetkili Hesabı"); ?></h3>
+                  <h3 class="fw-bold text-gray-900 display-6"><?= $setupHtml("İlk Yetkili Hesabı"); ?></h3>
                 </div>
                 <div id="authPreview" class="card d-none mb-4" style="max-width:560px;">
                   <div class="card-body d-flex align-items-center gap-3">
@@ -2184,9 +2225,9 @@ if ((int)($getSettings["installStatus"] ?? 0) === 1) {
                   </div>
 
                   <div class="d-flex flex-wrap gap-3" id="authButtons">
-                    <button type="button" class="btn btn-secondary d-none" id="btnFiveMConnect"><?= _("CFX Giriş Yap"); ?></button>
-                    <button type="button" class="btn btn-danger d-none" id="btnRobloxConnect" disabled><?= _("Roblox ile giriş yap"); ?></button>
-                    <button type="button" class="btn btn-dark d-none" id="btnSteamConnect"><?= _("Steam ile giriş yap"); ?></button>
+                    <button type="button" class="btn btn-secondary d-none" id="btnFiveMConnect"><?= $setupHtml("CFX Giriş Yap"); ?></button>
+                    <button type="button" class="btn btn-danger d-none" id="btnRobloxConnect" disabled><?= $setupHtml("Roblox ile giriş yap"); ?></button>
+                    <button type="button" class="btn btn-dark d-none" id="btnSteamConnect"><?= $setupHtml("Steam ile giriş yap"); ?></button>
                   </div>
                   <input type="hidden" name="auth_provider" id="auth_provider" value="">
                   <input type="hidden" name="auth_avatar" id="auth_avatar" value="">
@@ -2207,30 +2248,30 @@ if ((int)($getSettings["installStatus"] ?? 0) === 1) {
 
                 <div class="step3-fields oyunici d-none" id="boxNick" style="display:none;">
                   <div class="fv-row">
-                    <label class="form-label fs-6 fw-bolder text-dark pt-5"><?php echo _('Kullanıcı Adı'); ?></label>
+                    <label class="form-label fs-6 fw-bolder text-dark pt-5"><?php echo $setupHtml('Kullanıcı Adı'); ?></label>
                     <input class="form-control form-control-lg form-control-solid" type="text" name="nick" minlength="3" autocomplete="off" />
                   </div>
                 </div>
 
                 <div class="step3-fields diger d-none" id="boxNameSurname">
                   <div class="fv-row">
-                    <label class="form-label fs-6 fw-bolder text-dark pt-5"><?php echo _('Adın'); ?></label>
+                    <label class="form-label fs-6 fw-bolder text-dark pt-5"><?php echo $setupHtml('Adın'); ?></label>
                     <input class="form-control form-control-lg form-control-solid" type="text" name="subname" minlength="3" autocomplete="off" />
                   </div>
                   <div class="fv-row mb-5">
-                    <label class="form-label fs-6 fw-bolder text-dark pt-5"><?php echo _('Soy Adın'); ?></label>
+                    <label class="form-label fs-6 fw-bolder text-dark pt-5"><?php echo $setupHtml('Soy Adın'); ?></label>
                     <input class="form-control form-control-lg form-control-solid" type="text" name="lastname" autocomplete="off" />
                   </div>
                 </div>
 
                 <div id="boxEmailPass">
                   <div class="fv-row mb-5">
-                    <label class="form-label fs-6 fw-bolder text-dark pt-5"><?= _("E-mail"); ?></label>
+                    <label class="form-label fs-6 fw-bolder text-dark pt-5"><?= $setupHtml("E-mail"); ?></label>
                     <input class="form-control form-control-lg form-control-solid" type="email" name="email" data-owner-email autocomplete="email" maxlength="254" />
                   </div>
 
                   <div id="zonely_password_meter_example" class="fv-row mb-10" data-zonely-password-meter="true">
-                    <label class="form-label fs-6 fw-bolder text-dark pt-5"><?php echo _('Şifren'); ?></label>
+                    <label class="form-label fs-6 fw-bolder text-dark pt-5"><?php echo $setupHtml('Şifren'); ?></label>
                     <div class="position-relative mb-3">
                       <input class="form-control form-control-lg form-control-solid" type="password" name="password" minlength="4" autocomplete="off">
                       <span class="btn btn-sm btn-icon position-absolute translate-middle top-50 end-0 me-n2" data-zonely-password-meter-control="visibility">
@@ -2241,7 +2282,7 @@ if ((int)($getSettings["installStatus"] ?? 0) === 1) {
                   </div>
 
                   <div id="zonely_password_meter_example" class="fv-row mb-10" data-zonely-password-meter="true">
-                    <label class="form-label fs-6 fw-bolder text-dark pt-5"><?php echo _('Şifren (Tekrar)'); ?></label>
+                    <label class="form-label fs-6 fw-bolder text-dark pt-5"><?php echo $setupHtml('Şifren (Tekrar)'); ?></label>
                     <div class="position-relative mb-3">
                       <input class="form-control form-control-lg form-control-solid" type="password" name="cpassword" autocomplete="off">
                       <span class="btn btn-sm btn-icon position-absolute translate-middle top-50 end-0 me-n2" data-zonely-password-meter-control="visibility">
@@ -2260,24 +2301,24 @@ if ((int)($getSettings["installStatus"] ?? 0) === 1) {
             <div class="" data-zonely-stepper-element="content" hidden>
               <div class="w-100">
                 <div class="pb-10 pb-lg-15">
-                  <h3 class="fw-bold text-gray-900 display-6"><?= _("İletişim Bilgileri"); ?></h3>
+                  <h3 class="fw-bold text-gray-900 display-6"><?= $setupHtml("İletişim Bilgileri"); ?></h3>
                 </div>
                 <div class="row">
                   <div class="step4-fields oyunici d-none">
                     <div class="fv-row mb-6">
-                      <label class="form-label fs-6 fw-bolder text-dark pt-5"><?php echo _('Sunucu Giriş IP Adresi'); ?></label>
-                      <input class="form-control form-control-lg form-control-solid" type="text" placeholder="<?= _("Sunucunuza giriş yapılan ip adresini girin."); ?>" name="ipadress" autocomplete="off" />
+                      <label class="form-label fs-6 fw-bolder text-dark pt-5"><?php echo $setupHtml('Sunucu Giriş IP Adresi'); ?></label>
+                      <input class="form-control form-control-lg form-control-solid" type="text" placeholder="<?= $setupHtml("Sunucunuza giriş yapılan ip adresini girin."); ?>" name="ipadress" autocomplete="off" />
                     </div>
                   </div>
                   <div class="col-xl-6">
                     <div class="mb-10">
-                      <label class="fs-6 form-label fw-bold text-gray-900"><?= _("Mail Adresi"); ?></label>
+                      <label class="fs-6 form-label fw-bold text-gray-900"><?= $setupHtml("Mail Adresi"); ?></label>
                       <input type="email" class="form-control form-control-lg form-control-solid " name="channelemail">
                     </div>
                   </div>
                   <div class="col-xl-6">
                     <div class="mb-10">
-                      <label class="fs-6 form-label fw-bold text-gray-900"><?= _("Telefon Numarası"); ?></label>
+                      <label class="fs-6 form-label fw-bold text-gray-900"><?= $setupHtml("Telefon Numarası"); ?></label>
                       <input class="form-control form-control-lg form-control-solid " name="channelphone">
                     </div>
                   </div>
@@ -2289,18 +2330,18 @@ if ((int)($getSettings["installStatus"] ?? 0) === 1) {
                     <fieldset class="sq-db-grid" id="dbFields">
                     <?php if(empty($known['db'])): ?>
                         <?php foreach(['host'=>['Sunucu','localhost'],'port'=>['Port','3306'],'dbname'=>['Veritabanı adı',''],'username'=>['Kullanıcı adı','']] as $field=>[$label,$value]): ?>
-                            <label class="<?=in_array($field,['username','dbname'])?'sq-wide':''?>"><?=$esc(_($label))?>
+                            <label class="<?=in_array($field,['username','dbname'])?'sq-wide':''?>"><?=$setupHtml($label)?>
                                 <input class="form-control form-control-solid" data-db="<?=$field?>" required <?=$field==='port'?'type="number" min="1" max="65535"':''?> value="<?=$esc($value)?>" autocomplete="off">
                             </label>
                         <?php endforeach ?>
-                        <label class="sq-wide"><?= _('Veritabanı parolası') ?><input class="form-control form-control-solid" data-db="password" type="password" autocomplete="new-password" required></label>
+                        <label class="sq-wide"><?= $setupHtml('Veritabanı parolası') ?><input class="form-control form-control-solid" data-db="password" type="password" autocomplete="new-password" required></label>
                     <?php else: ?>
                         <p class="sq-wide"><?=$esc($known['db']['dbname'])?></p>
                     <?php endif ?>
                     </fieldset>
                     <div class="sq-db-tools">
                         <button class="sq-setup-test" id="sqTestDatabase" type="button">
-                           <?= _('Veritabanını kontrol et') ?>
+                           <?= $setupHtml('Veritabanını kontrol et') ?>
                         </button>
                     </div>
                 </div>
@@ -2309,15 +2350,11 @@ if ((int)($getSettings["installStatus"] ?? 0) === 1) {
         </div></div></div></div></div>
         <div id="wizardAlert" class="za-panel-notice" data-panel-notice data-tone="<?=isset($err)?'error':'success'?>" <?=isset($err)||isset($ok)?'':'hidden'?>>
             <p class="mb-0" role="status" data-panel-notice-text><?=$esc($err??$ok??'')?></p>
-            <button type="button" class="btn" data-panel-notice-close aria-label="<?= _('Bildirimi Kapat') ?>">×</button>
+            <button type="button" class="btn" data-panel-notice-close aria-label="<?= $setupHtml('Bildirimi Kapat') ?>">×</button>
         </div>
         <div class="sq-action-dock">
-            <details id="licenseDetails">
-                <summary id="licenseSummary"></summary>
-                <p id="licenseNotice"></p>
-            </details>
-            <div><button type="button" class="btn btn-lg btn-light-info" data-zonely-stepper-action="previous" hidden><?= _('Önceki Adım') ?></button></div>
-            <div><button type="button" class="btn btn-lg btn-light-info" data-zonely-stepper-action="next"><?= _('Diğer Adım') ?></button></div>
+            <div><button type="button" class="btn btn-lg btn-light-info" data-zonely-stepper-action="previous" hidden><?= $setupHtml('Önceki Adım') ?></button></div>
+            <div><button type="button" class="btn btn-lg btn-light-info" data-zonely-stepper-action="next"><?= $setupHtml('Diğer Adım') ?></button></div>
         </div>
 <script nonce="<?=$esc($p2Nonce)?>">
   (function() {
@@ -2598,103 +2635,26 @@ if ((int)($getSettings["installStatus"] ?? 0) === 1) {
     const back=document.querySelector('[data-zonely-stepper-action="previous"]');
     const next=document.querySelector('[data-zonely-stepper-action="next"]');
     const heading=document.getElementById('sqInstallDynamicTitle');
-    const notice=document.getElementById('licenseNotice');
-    const licCopy={
-    "tr_TR": [
-        "Otomatik lisanslama için alan adı, sunucu IP’si, işletim sistemi, mimari, PHP ve yazılım sürümü Zonely’ye kaydedilir.",
-        "Lisans doğrulanamadı. Alan adını ve HTTPS bağlantısını kontrol edin.",
-        "Lisans bilgileri"
-    ],
-    "en_US": [
-        "Zonely records the domain, server IP, OS, architecture, PHP and software versions for automatic licensing.",
-        "License verification failed. Check your domain and HTTPS connection.",
-        "License details"
-    ],
-    "de_DE": [
-        "Zonely speichert Domain, Server-IP, Betriebssystem, Architektur sowie PHP- und Softwareversion für die automatische Lizenzierung.",
-        "Lizenzprüfung fehlgeschlagen. Domain und HTTPS prüfen.",
-        "Lizenzdetails"
-    ],
-    "fr_FR": [
-        "Pour activer la licence, Zonely enregistre le domaine, l’IP du serveur, le système, l’architecture et les versions de PHP et du logiciel.",
-        "Échec de la vérification. Vérifiez le domaine et HTTPS.",
-        "Infos sur la licence"
-    ],
-    "es_ES": [
-        "Zonely registra el dominio, la IP del servidor, el sistema, la arquitectura y las versiones de PHP y del software para activar la licencia.",
-        "No se pudo verificar la licencia. Revisa el dominio y HTTPS.",
-        "Datos de licencia"
-    ],
-    "pt_BR": [
-        "Para ativar a licença, a Zonely registra domínio, IP do servidor, sistema, arquitetura e versões do PHP e do software.",
-        "Falha ao verificar a licença. Confira o domínio e o HTTPS.",
-        "Dados da licença"
-    ],
-    "it_IT": [
-        "Per la licenza automatica Zonely registra dominio, IP del server, sistema operativo, architettura e versioni di PHP e del software.",
-        "Verifica della licenza non riuscita. Controlla il dominio e HTTPS.",
-        "Dati licenza"
-    ],
-    "nl_NL": [
-        "Zonely registreert het domein, server-IP, besturingssysteem, architectuur en PHP- en softwareversies voor de automatische licentie.",
-        "Controleer de domeinnaam en HTTPS-verbinding.",
-        "Licentiegegevens"
-    ],
-    "cs_CZ": [
-        "Pro aktivaci licence Zonely ukládá doménu, IP serveru, systém, architekturu a verze PHP a softwaru.",
-        "Ověření licence selhalo. Zkontrolujte doménu a HTTPS.",
-        "Informace o licenci"
-    ],
-    "pl_PL": [
-        "Do aktywacji licencji Zonely zapisuje domenę, IP serwera, system, architekturę oraz wersje PHP i oprogramowania.",
-        "Nie udało się zweryfikować licencji. Sprawdź domenę i HTTPS.",
-        "Dane licencji"
-    ],
-    "ja_JP": [
-        "ライセンスの自動認証のため、Zonely はドメイン、サーバー IP、OS、アーキテクチャ、PHP とソフトウェアのバージョンを記録します。",
-        "認証に失敗しました。ドメインと HTTPS を確認してください。",
-        "ライセンス情報"
-    ],
-    "zh_CN": [
-        "为自动激活许可证，Zonely 会记录域名、服务器 IP、操作系统、架构以及 PHP 和软件版本。",
-        "验证失败，请检查域名和 HTTPS 连接。",
-        "许可信息"
-    ],
-    "ru_RU": [
-        "Для активации лицензии Zonely сохраняет домен, IP сервера, ОС, архитектуру и версии PHP и ПО.",
-        "Лицензия не подтверждена. Проверьте домен и HTTPS.",
-        "О лицензии"
-    ],
-    "vi_VN": [
-        "Để kích hoạt giấy phép, Zonely lưu tên miền, IP máy chủ, hệ điều hành, kiến trúc và phiên bản PHP, phần mềm.",
-        "Không thể xác minh giấy phép. Kiểm tra tên miền và HTTPS.",
-        "Thông tin giấy phép"
-    ],
-    "hi_IN": [
-        "स्वचालित लाइसेंस के लिए Zonely डोमेन, सर्वर आईपी, सिस्टम, आर्किटेक्चर, PHP और सॉफ़्टवेयर संस्करण दर्ज करता है।",
-        "लाइसेंस सत्यापित नहीं हुआ। डोमेन और HTTPS जाँचें।",
-        "लाइसेंस विवरण"
-    ],
-    "hu_HU": [
-        "Az aktiváláshoz a Zonely rögzíti a domaint, a szerver IP-címét, a rendszert, az architektúrát, a PHP és a szoftver verzióját.",
-        "Sikertelen ellenőrzés. Ellenőrizze a domaint és a HTTPS-kapcsolatot.",
-        "Licencadatok"
-    ],
-    "nb_NO": [
-        "For automatisk lisensiering lagrer Zonely domenet, serverens IP, operativsystem, arkitektur samt PHP- og programvareversjon.",
-        "Kontroller domenet og HTTPS-tilkoblingen.",
-        "Lisensdetaljer"
-    ],
-    "ro_RO": [
-        "Pentru activare, Zonely salvează domeniul, IP-ul serverului, sistemul, arhitectura și versiunile PHP și ale aplicației.",
-        "Verificarea a eșuat. Verificați domeniul și conexiunea HTTPS.",
-        "Informații licență"
-    ],
-    "sv_SE": [
-        "För aktivering sparar Zonely domän, serverns IP-adress, operativsystem, arkitektur samt versioner av PHP och programvaran.",
-        "Verifieringen misslyckades. Kontrollera domänen och HTTPS.",
-        "Licensuppgifter"
-    ]
+    const activationErrors={
+        "tr_TR": "Lisans doğrulanamadı. Alan adını ve HTTPS bağlantısını kontrol edin.",
+        "en_US": "License verification failed. Check your domain and HTTPS connection.",
+        "de_DE": "Lizenzprüfung fehlgeschlagen. Domain und HTTPS prüfen.",
+        "fr_FR": "Échec de la vérification. Vérifiez le domaine et HTTPS.",
+        "es_ES": "No se pudo verificar la licencia. Revisa el dominio y HTTPS.",
+        "pt_BR": "Falha ao verificar a licença. Confira o domínio e o HTTPS.",
+        "it_IT": "Verifica della licenza non riuscita. Controlla il dominio e HTTPS.",
+        "nl_NL": "Controleer de domeinnaam en HTTPS-verbinding.",
+        "cs_CZ": "Ověření licence selhalo. Zkontrolujte doménu a HTTPS.",
+        "pl_PL": "Nie udało się zweryfikować licencji. Sprawdź domenę i HTTPS.",
+        "ja_JP": "認証に失敗しました。ドメインと HTTPS を確認してください。",
+        "zh_CN": "验证失败，请检查域名和 HTTPS 连接。",
+        "ru_RU": "Лицензия не подтверждена. Проверьте домен и HTTPS.",
+        "vi_VN": "Không thể xác minh giấy phép. Kiểm tra tên miền và HTTPS.",
+        "hi_IN": "लाइसेंस सत्यापित नहीं हुआ। डोमेन और HTTPS जाँचें।",
+        "hu_HU": "Sikertelen ellenőrzés. Ellenőrizze a domaint és a HTTPS-kapcsolatot.",
+        "nb_NO": "Kontroller domenet og HTTPS-tilkoblingen.",
+        "ro_RO": "Verificarea a eșuat. Verificați domeniul și conexiunea HTTPS.",
+        "sv_SE": "Verifieringen misslyckades. Kontrollera domänen och HTTPS."
 };
     const alert=document.getElementById('wizardAlert');
     const testButton=document.getElementById('sqTestDatabase');
@@ -2703,20 +2663,8 @@ if ((int)($getSettings["installStatus"] ?? 0) === 1) {
     const testLabel=testButton.textContent.trim();
     const csrf=form.elements.namedItem('_p2');
     const lang=form.elements.namedItem('lang_setup');
-    const licText=()=>licCopy[lang.value]||licCopy.en_US;
-    const details=document.getElementById('licenseDetails');
-    const summary=document.getElementById('licenseSummary');
-    const refreshNotice=()=>{notice.textContent=licText()[0];summary.textContent=licText()[2]};
-    details.addEventListener('keydown',event=>{
-        if(event.key==='Escape' && details.open){details.open=false;summary.focus()}
-    });
-    document.addEventListener('click',event=>{
-        if(details.open && !details.contains(event.target))details.open=false;
-    });
-    lang.addEventListener('change',refreshNotice);
-    refreshNotice();
     const read=name=>form.elements.namedItem(name)?.value||'';
-    const text=<?=json_encode(array_map('_',[
+    const text=<?=json_encode(array_map($setupText,[
         'Diller','','Site bilgileri','Sektör seçimi','İlk yetkili hesabı','İletişim bilgileri','Veritabanı',
         'Önceki Adım','Diğer Adım','','','Kurulumu başlat','İşlem sürüyor…','',
         'Kontrol ediliyor…','Kurulum tamamlandı.','Yönetim paneli açılıyor…','Oyun seçin.','Hesabınızla giriş yapın.',
@@ -2728,6 +2676,17 @@ if ((int)($getSettings["installStatus"] ?? 0) === 1) {
     labels.splice(1,1);
     const final=panes.length-1;
     let step=0,linked=<?=json_encode($p2Bound)?>,saved=<?=json_encode($p2Resuming)?>;
+    const loadedLocale=<?=json_encode($setupLocale, JSON_HEX_TAG|JSON_HEX_AMP)?>;
+    lang.value=loadedLocale;
+    lang.addEventListener('change',()=>{
+        if (busy || step!==0 || saved || lang.value===loadedLocale) return;
+        const target=new URL(window.location.href);
+        target.searchParams.set('setup_lang',lang.value);
+        target.hash='';
+        window.location.replace(target.href);
+    });
+    const passwordLabels=<?=json_encode([$setupText('Şifreyi göster'),$setupText('Şifreyi gizle')],JSON_HEX_TAG|JSON_HEX_AMP|JSON_UNESCAPED_UNICODE)?>;
+
     let busy=false,checked=false,completed=false;
 
     let noticeTimer;
@@ -2741,8 +2700,6 @@ if ((int)($getSettings["installStatus"] ?? 0) === 1) {
     alert.querySelector('[data-panel-notice-close]').onclick=()=>notify();
     function controls(){
         back.hidden=step===0||completed;
-        details.hidden=step!==0||completed;
-        if(details.hidden || busy)details.open=false;
         back.disabled=busy;
         next.disabled=busy||completed||(step===final&&!checked);
         next.textContent=completed?text[16]:step===final?(busy&&checked?text[24]:text[11]):text[8];
@@ -2831,12 +2788,12 @@ if ((int)($getSettings["installStatus"] ?? 0) === 1) {
         if(!checked||busy)return;
         busy=true;controls();notify();
         try{
-            if(!saved){
-                await request('save',dbData());
-                saved=true;
-                inputs.filter(el=>el.type==='password').forEach(el=>el.value='');
-            }
             const data=new FormData(form);
+            if(!saved){
+                for(const [field,value] of Object.entries(dbData())){
+                    data.set('_p2_database['+field+']',value);
+                }
+            }
             const ownerMail = form.querySelector('[data-owner-email]');
             if (ownerMail && (ownerMail.required || ownerMail.getClientRects().length)) {
                 data.set('email', ownerMail.value.trim());
@@ -2874,8 +2831,8 @@ if ((int)($getSettings["installStatus"] ?? 0) === 1) {
         toggle.setAttribute('role','button');toggle.tabIndex=0;
         const input=toggle.previousElementSibling;
         toggle.innerHTML='<svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="1.6"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></svg>';
-        toggle.setAttribute('aria-label','Şifreyi göster');
-        toggle.onclick=()=>{input.type=input.type==='password'?'text':'password';toggle.setAttribute('aria-label',input.type==='password'?'Şifreyi göster':'Şifreyi gizle')};
+        toggle.setAttribute('aria-label',passwordLabels[0]);
+        toggle.onclick=()=>{input.type=input.type==='password'?'text':'password';toggle.setAttribute('aria-label',input.type==='password'?passwordLabels[0]:passwordLabels[1])};
         toggle.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();toggle.click()}};
     });
     form.addEventListener('submit',e=>e.preventDefault());
@@ -2894,7 +2851,7 @@ if ((int)($getSettings["installStatus"] ?? 0) === 1) {
                 csrf.value=activated.csrf;
                 linked=true;
             }catch{
-                notify(licText()[1]);
+                notify(activationErrors[lang.value]||activationErrors.en_US);
                 return;
             }finally{busy=false;controls()}
         }

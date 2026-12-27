@@ -10,12 +10,16 @@ final class ThemeLocator
     private $renderSnapshotDepth = 0;
     private $renderManifests = array();
     private $renderRoots = array();
+    private $renderDirectories = array();
+    private $scriptSnapshot = null;
 
     public function beginRenderSnapshot()
     {
         if ($this->renderSnapshotDepth++ === 0) {
             $this->renderManifests = array();
             $this->renderRoots = array();
+            $this->renderDirectories = array();
+            $this->scriptSnapshot = new \stdClass();
         }
     }
 
@@ -25,7 +29,30 @@ final class ThemeLocator
         if ($this->renderSnapshotDepth === 0) {
             $this->renderManifests = array();
             $this->renderRoots = array();
+            $this->renderDirectories = array();
+            $this->scriptSnapshot = null;
         }
+    }
+
+    public function scriptSnapshotKey($root)
+    {
+        if ($this->renderSnapshotDepth <= 0 || !$this->isSnapshotCoreRoot($root)) return null;
+        return $this->scriptSnapshot;
+    }
+
+    public function renderDirectoryExists($root)
+    {
+        if ($this->renderSnapshotDepth <= 0 || !is_string($root)) return is_dir($root);
+        if (isset($this->renderDirectories[$root])) return true;
+        $valid = is_dir($root);
+        if ($valid && $this->isSnapshotCoreRoot($root)) $this->renderDirectories[$root] = true;
+        return $valid;
+    }
+
+    public function renderCoreManifest($root)
+    {
+        if ($this->renderSnapshotDepth <= 0 || !$this->isSnapshotCoreRoot($root)) return null;
+        return $this->manifestAt($root);
     }
 
     private function isSnapshotCoreRoot($root)
@@ -56,59 +83,67 @@ final class ThemeLocator
         return $this->domain;
     }
 
-    public function coreThemesRoot()
+    // Share the inventory only within the same discovery call. A later base
+    // lookup after a separate root lookup must still see current manifests.
+    private function scanCoreDirectory($root)
+    {
+        $score = 0;
+        $strong = $rootThemes = $all = array();
+        foreach ((array)@scandir($root) as $entry) {
+            if ($entry === '.' || $entry === '..' || strcasecmp($entry, 'Drawers') === 0) continue;
+            $slug = $this->sanitizeSlug($entry);
+            if ($slug === '') continue;
+            $dir = rtrim($root, '/\\') . '/' . $slug;
+            if (!$this->isPlatformThemeRoot($dir, $manifest)) continue;
+            $isBase = !empty($manifest['base']) || strtolower((string)($manifest['role'] ?? '')) === 'base';
+            $isRoot = trim((string)($manifest['extends'] ?? '')) === '';
+            $score += 1 + ($isBase ? 100 : ($isRoot ? 10 : 0));
+            $all[$slug] = $slug;
+            if ($isBase) $strong[$slug] = $slug;
+            if ($isRoot) $rootThemes[$slug] = $slug;
+        }
+        return array($score, $strong, $rootThemes, $all);
+    }
+
+    private function discoverCoreRoot(&$inventory)
     {
         if ($this->coreRoot !== null) return $this->coreRoot;
-        $candidates = array_values(array_unique(array(
+        $candidates = array(
             $this->root . '/Files/Src/Views/Themes',
             $this->root . '/Files/Views/Themes',
-        )));
-        $best = '';
+        );
+        $best = $candidates[0];
         $bestScore = -1;
         foreach ($candidates as $candidate) {
             if (!is_dir($candidate)) continue;
-            $score = 0;
-            foreach ((array)@scandir($candidate) as $entry) {
-                if ($entry === '.' || $entry === '..' || strcasecmp($entry, 'Drawers') === 0) continue;
-                $slug = $this->sanitizeSlug($entry);
-                if ($slug === '') continue;
-                $dir = rtrim($candidate, '/\\') . '/' . $slug;
-                if (!$this->isPlatformThemeRoot($dir)) continue;
-                $score++;
-                $manifest = $this->manifestAt($dir);
-                if (!empty($manifest['base']) || strtolower((string)($manifest['role'] ?? '')) === 'base') $score += 100;
-                elseif (trim((string)($manifest['extends'] ?? '')) === '') $score += 10;
-            }
-            if ($score > $bestScore) {
-                $bestScore = $score;
-                $best = rtrim(str_replace('\\', '/', $candidate), '/');
+            $found = $this->scanCoreDirectory($candidate);
+            if ($found[0] > $bestScore) {
+                $bestScore = $found[0];
+                $best = $candidate;
+                $inventory = $found;
             }
         }
-        if ($best === '') $best = rtrim(str_replace('\\', '/', $candidates[0]), '/');
-        $this->coreRoot = $best;
+        $this->coreRoot = rtrim(str_replace('\\', '/', $best), '/');
         return $this->coreRoot;
+    }
+
+    public function coreThemesRoot()
+    {
+        $unused = null;
+        return $this->discoverCoreRoot($unused);
     }
 
     public function baseThemeName()
     {
         if ($this->baseTheme !== null) return $this->baseTheme;
-        $root = $this->coreThemesRoot();
-        $strong = array();
-        $rootThemes = array();
-        $all = array();
-        if (is_dir($root)) {
-            foreach ((array)@scandir($root) as $entry) {
-                if ($entry === '.' || $entry === '..' || strcasecmp($entry, 'Drawers') === 0) continue;
-                $slug = $this->sanitizeSlug($entry);
-                if ($slug === '') continue;
-                $dir = $root . '/' . $slug;
-                if (!$this->isPlatformThemeRoot($dir)) continue;
-                $manifest = $this->manifestAt($dir);
-                $all[$slug] = $slug;
-                if (!empty($manifest['base']) || strtolower((string)($manifest['role'] ?? '')) === 'base') $strong[$slug] = $slug;
-                if (trim((string)($manifest['extends'] ?? '')) === '') $rootThemes[$slug] = $slug;
-            }
+        $inventory = null;
+        $root = $this->discoverCoreRoot($inventory);
+        if ($inventory === null) {
+            $inventory = is_dir($root)
+                ? $this->scanCoreDirectory($root)
+                : array(0, array(), array(), array());
         }
+        list(, $strong, $rootThemes, $all) = $inventory;
         foreach (array($strong, $rootThemes, $all) as $set) {
             if (!$set) continue;
             natcasesort($set);
@@ -321,7 +356,7 @@ final class ThemeLocator
         return $this->isPublicSharedThemeRoot($shared) ? $shared : '';
     }
 
-    private function isPlatformThemeRoot($root)
+    private function isPlatformThemeRoot($root, &$manifest = null)
     {
         if (!is_dir($root)) return false;
         $manifest = $this->manifestAt($root);

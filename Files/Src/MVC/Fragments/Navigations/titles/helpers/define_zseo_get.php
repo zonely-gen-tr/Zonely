@@ -231,17 +231,20 @@ if (!function_exists('zseo_get')) {
         return $label !== '' ? ucwords($label) : $route;
     }
 
-    function zseo_fetch_row($db, string $route): array
+    function zseo_fetch_row($db, string $route, ?bool $v2Visible = null): array
     {
         try {
-            $__mvcFragmentVars = mvc_fragment('Navigations/titles/data/prepare_table_exists_query', get_defined_vars());
-            if (is_array($__mvcFragmentVars)) {
-                extract($__mvcFragmentVars, EXTR_OVERWRITE);
-            }
-            unset($__mvcFragmentVars);
+            if ($v2Visible === null) {
+                $__mvcFragmentVars = mvc_fragment('Navigations/titles/data/prepare_table_exists_query', get_defined_vars());
+                if (is_array($__mvcFragmentVars)) {
+                    extract($__mvcFragmentVars, EXTR_OVERWRITE);
+                }
+                unset($__mvcFragmentVars);
 
-            $exists->execute(['seo_settings_v2']);
-            if ($exists->fetchColumn()) {
+                $exists->execute(['seo_settings_v2']);
+                $v2Visible = (bool) $exists->fetchColumn();
+            }
+            if ($v2Visible) {
                 $global = [];
                 $__mvcFragmentVars = mvc_fragment('Navigations/titles/data/load_global_seo_setting', get_defined_vars());
                 if (is_array($__mvcFragmentVars)) {
@@ -362,8 +365,9 @@ if (!function_exists('zseo_get')) {
         throw new RuntimeException(\mvc_i18n_label('ui_5be602d54b74437c'));
     }
 
-    function zseo_fetch_global_row($db): array
+    function zseo_fetch_global_row($db, &$v2Visible = null): array
     {
+        $v2Visible = null;
         try {
             $__mvcFragmentVars = mvc_fragment('Navigations/titles/data/prepare_table_exists_query_secondary', get_defined_vars());
             if (is_array($__mvcFragmentVars)) {
@@ -371,8 +375,19 @@ if (!function_exists('zseo_get')) {
             }
             unset($__mvcFragmentVars);
 
-            $exists->execute(['seo_settings_v2']);
-            if ($exists->fetchColumn()) {
+            $executed = $exists->execute(['seo_settings_v2']);
+            $visible = $exists->fetchColumn();
+            // Reuse metadata only for this connection and this title calculation.
+            if ($executed && $db instanceof \PDO && $exists instanceof \PDOStatement) {
+                try {
+                    if ($exists->errorCode() === '00000' && !$db->inTransaction()) {
+                        $v2Visible = (bool) $visible;
+                    }
+                } catch (\Throwable $ignored) {
+                    $v2Visible = null;
+                }
+            }
+            if ($visible) {
                 $__mvcFragmentVars = mvc_fragment('Navigations/titles/data/load_global_seo_setting_secondary', get_defined_vars());
                 if (is_array($__mvcFragmentVars)) {
                     extract($__mvcFragmentVars, EXTR_OVERWRITE);
@@ -388,17 +403,20 @@ if (!function_exists('zseo_get')) {
         return [];
     }
 
-    function zseo_fetch_route_row($db, string $route): array
+    function zseo_fetch_route_row($db, string $route, ?bool $v2Visible = null): array
     {
         try {
-            $__mvcFragmentVars = mvc_fragment('Navigations/titles/data/prepare_table_exists_query_alternate', get_defined_vars());
-            if (is_array($__mvcFragmentVars)) {
-                extract($__mvcFragmentVars, EXTR_OVERWRITE);
-            }
-            unset($__mvcFragmentVars);
+            if ($v2Visible === null) {
+                $__mvcFragmentVars = mvc_fragment('Navigations/titles/data/prepare_table_exists_query_alternate', get_defined_vars());
+                if (is_array($__mvcFragmentVars)) {
+                    extract($__mvcFragmentVars, EXTR_OVERWRITE);
+                }
+                unset($__mvcFragmentVars);
 
-            $exists->execute(['seo_settings_v2']);
-            if ($exists->fetchColumn()) {
+                $exists->execute(['seo_settings_v2']);
+                $v2Visible = (bool) $exists->fetchColumn();
+            }
+            if ($v2Visible) {
                 $__mvcFragmentVars = mvc_fragment('Navigations/titles/data/load_route_seo_setting', get_defined_vars());
                 if (is_array($__mvcFragmentVars)) {
                     extract($__mvcFragmentVars, EXTR_OVERWRITE);
@@ -531,8 +549,9 @@ $seoDb = zseo_resolve_db(
     (isset($db) ? $db : null)
 );
 
-$globalSeoRow = zseo_fetch_global_row($seoDb);
-$pageSeoRow = zseo_fetch_route_row($seoDb, $route);
+$zseoTableVisibleForTitle = null;
+$globalSeoRow = zseo_fetch_global_row($seoDb, $zseoTableVisibleForTitle);
+$pageSeoRow = zseo_fetch_route_row($seoDb, $route, $zseoTableVisibleForTitle);
 $dynamicSeo = zseo_dynamic_context($seoDb, $route, $settings);
 
 $usingGlobalMode = !empty($globalSeoRow) &&
@@ -549,8 +568,9 @@ if ($usingGlobalMode) {
 } elseif (!empty($globalSeoRow)) {
     $seoRow = $globalSeoRow;
 } else {
-    $seoRow = zseo_fetch_row($seoDb, $route);
+    $seoRow = zseo_fetch_row($seoDb, $route, $zseoTableVisibleForTitle);
 }
+unset($zseoTableVisibleForTitle);
 
 $siteTitle = zseo_trim($settings['team'] ?? 'Zonely', 255);
 $siteHeadline = zseo_trim($settings['slogan'] ?? '', 255);

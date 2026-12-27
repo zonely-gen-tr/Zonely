@@ -1,7 +1,7 @@
 const label = text => window.ZonelyPanelLabels?.[text] || text;
 const versionName = n => window.ZonelyReleases?.[Number(n)] || '';
 const versionTitle = n => versionName(n) ? label('Sürüm') + ' ' + versionName(n) : label('Yeni sürüm');
-const endpoint = '/Files/Controllers/ControllersAll.php?main=LocalServices&container=Manage';
+const endpoint = '/admin/upgrade';
 const deferredKey = 'zonely:start:deferred';
 const pages = new WeakSet();
 
@@ -11,7 +11,7 @@ async function request(fields, mode = 'panel') {
     try {
         const response = await fetch(endpoint, {
             method: fields ? 'POST' : 'GET',
-            headers: { 'X-Zonely-Update': mode, Accept: 'application/json' },
+            headers: { 'X-Zonely-Stream': mode, Accept: 'application/json' },
             credentials: 'same-origin', cache: 'no-store', redirect: 'error',
             signal: controller?.signal,
             body: fields ? new URLSearchParams(fields) : undefined
@@ -39,7 +39,20 @@ async function confirmUpgrade({ offer, csrf }, automatic = false) {
         showLoaderOnConfirm: true, allowOutsideClick: false, allowEscapeKey: () => !Swal.isLoading(),
         preConfirm: async () => {
             try {
-                const data = await request({ action: 'start_apply', _p2: csrf, digest: offer.digest });
+                let data;
+                let previous = -1;
+                do {
+                    data = await request({ action: 'start_apply', _p2: csrf, digest: offer.digest });
+                    if (data.result === 'downloading') {
+                        if (!Number.isSafeInteger(data.bytes) || data.bytes <= previous || data.total !== offer.total || data.bytes > data.total) {
+                            throw new Error(label('Sayfayı yenileyin.'));
+                        }
+                        previous = data.bytes;
+                        const title = Swal.getTitle?.();
+                        if (title) title.textContent = data.bytes === data.total ? label('Kuruluyor…')
+                            : label('İndiriliyor…') + ' ' + Math.floor(100 * data.bytes / data.total) + '%';
+                    }
+                } while (data.result === 'downloading');
                 if (data.result !== 'updated') throw new Error();
                 return true;
             } catch (error) {
@@ -154,6 +167,7 @@ async function showVersions(page) {
         const data = await request(null, 'versions');
         if (!page.isConnected) { pages.delete(page); return; }
         const { offer, versions, csrf } = data;
+        if (offer) rememberVersion(offer, /^Zonely (\d+\.\d+\.\d+(?:-r\d+)?)(?:\s|$)/.exec(offer.notes || '')?.[1]);
         if (!versions?.length) throw new Error();
         const current = versions[0].version;
         const available = !!(offer && csrf && offer.from === current && offer.to > current);

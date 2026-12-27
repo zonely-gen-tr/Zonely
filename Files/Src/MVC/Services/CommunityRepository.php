@@ -16,8 +16,16 @@ final class CommunityRepository
             return;
         if (!$db instanceof \PDO)
             throw new \RuntimeException(\mvc_i18n_label('ui_b4dc431e53554666'));
-        $db->exec('CREATE TABLE IF NOT EXISTS zonely_community_state (id INT PRIMARY KEY, payload LONGTEXT NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
-        $db->prepare('INSERT IGNORE INTO zonely_community_state (id,payload) VALUES (1,?)')->execute([json_encode(self::initial())]);
+        try {
+            $hasState = $db->query('SELECT id FROM zonely_community_state WHERE id=1')->fetchColumn() !== false;
+        } catch (\PDOException $tableError) {
+            if ((int)($tableError->errorInfo[1] ?? 0) !== 1146 || $db->inTransaction()) throw $tableError;
+            $db->exec('CREATE TABLE IF NOT EXISTS zonely_community_state (id INT PRIMARY KEY, payload LONGTEXT NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4');
+            $hasState = false;
+        }
+        if (!$hasState) {
+            $db->prepare('INSERT IGNORE INTO zonely_community_state (id,payload) VALUES (1,?)')->execute([json_encode(self::initial())]);
+        }
     }
 
     public static function runtime(): self

@@ -2957,7 +2957,7 @@ class Upload {
      * @return resource Destination image
      */
     function imagetransfer($src_im, $dst_im) {
-        if (is_resource($dst_im) || is_object($dst_im)) imagedestroy($dst_im);
+        if (is_resource($dst_im) || is_object($dst_im)) unset($dst_im);
         $dst_im = & $src_im;
         return $dst_im;
     }
@@ -4023,7 +4023,7 @@ class Upload {
                             imagecopyresized($filter, $image_dst, 0, 0, 0, 0, round($this->image_dst_x / $this->image_pixelate), round($this->image_dst_y / $this->image_pixelate), $this->image_dst_x, $this->image_dst_y);
                             imagecopyresized($image_dst, $filter, 0, 0, 0, 0, $this->image_dst_x, $this->image_dst_y, round($this->image_dst_x / $this->image_pixelate), round($this->image_dst_y / $this->image_pixelate));
                         }
-                        imagedestroy($filter);
+                        unset($filter);
                     }
 
                     // unsharp mask
@@ -4087,8 +4087,8 @@ class Upload {
                                     }
                                 }
                             }
-                            imagedestroy($canvas);
-                            imagedestroy($blur);
+                            unset($canvas);
+                            unset($blur);
                         }
                     }
 
@@ -4100,7 +4100,7 @@ class Upload {
                         $color = imagecolorallocate($filter, $red, $green, $blue);
                         imagefilledrectangle($filter, 0, 0, $this->image_dst_x, $this->image_dst_y, $color);
                         $this->imagecopymergealpha($image_dst, $filter, 0, 0, 0, 0, $this->image_dst_x, $this->image_dst_y, $this->image_overlay_opacity);
-                        imagedestroy($filter);
+                        unset($filter);
                     }
 
                     // add brightness, contrast and tint, turns to greyscale and inverts colors
@@ -4634,7 +4634,7 @@ class Upload {
                                 $background_color = imagecolorallocate($filter, $red, $green, $blue);
                                 imagefilledrectangle($filter, 0, 0, $text_width, $text_height, $background_color);
                                 $this->imagecopymergealpha($image_dst, $filter, $text_x, $text_y, 0, 0, $text_width, $text_height, $this->image_text_background_opacity);
-                                imagedestroy($filter);
+                                unset($filter);
                             } else {
                                 $background_color = imagecolorallocate($image_dst ,$red, $green, $blue);
                                 imagefilledrectangle($image_dst, $text_x, $text_y, $text_x + $text_width, $text_y + $text_height, $background_color);
@@ -4683,7 +4683,7 @@ class Upload {
                                              $text);
                             }
                             $this->imagecopymergealpha($image_dst, $filter, $text_x, $text_y, 0, 0, $t_width, $t_height, $this->image_text_opacity);
-                            imagedestroy($filter);
+                            unset($filter);
 
                         } else {
                             $text_color = imagecolorallocate($image_dst ,$red, $green, $blue);
@@ -5029,8 +5029,8 @@ class Upload {
                             $this->processed = false;
                             $this->error = $this->translate('no_conversion_type');
                     }
-                    if (is_resource($image_src) || is_object($image_src)) imagedestroy($image_src);
-                    if (is_resource($image_dst) || is_object($image_dst)) imagedestroy($image_dst);
+                    if (is_resource($image_src) || is_object($image_src)) unset($image_src);
+                    if (is_resource($image_dst) || is_object($image_dst)) unset($image_dst);
                     if ($this->processed) {
                         $this->log .= '&nbsp;&nbsp;&nbsp;&nbsp;image objects destroyed<br />';
                     }
@@ -5196,7 +5196,7 @@ class Upload {
         if (!imageistruecolor($im)) {
             $tmp = imagecreatetruecolor($w, $h);
             imagecopy($tmp, $im, 0, 0, 0, 0, $w, $h);
-            imagedestroy($im);
+            unset($im);
             $im = & $tmp;
         }
 

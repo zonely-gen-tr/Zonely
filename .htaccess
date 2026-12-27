@@ -7,7 +7,7 @@ RewriteBase /
 </FilesMatch>
 
 RewriteRule (?:^|/)\.premium2(?:/|$) - [F,NC,L]
-<FilesMatch "(?i)^(?:(?:local|license|start-status)\.json(?:\..*)?|.*\.(?:ini|log|sh|sql|sql\.gz|htaccess|htpasswd|po|mo|env|bak|old|tmp|swp|swo|conf|cfg))$">
+<FilesMatch "(?i)^(?:database\.key(?:[.~].*)?|(?:local|license|start-status|diagnostics)\.json(?:\..*)?|.*\.(?:ini|log|sh|sql|sql\.gz|htaccess|htpasswd|key|po|mo|env|bak|old|tmp|swp|swo|conf|cfg))$">
     Require all denied
 </FilesMatch>
 
@@ -28,6 +28,8 @@ RewriteRule ^Files/Assets/img/cosmetics/[A-Za-z0-9_-]+\.gif$ Files/Assets/img/zo
 RewriteCond %{QUERY_STRING} (^|&)action=preview(&|$)
 RewriteCond %{QUERY_STRING} (^|&)theme=Default(&|$)
 RewriteRule ^Files/Api/public-themes\.php$ Files/Src/MVC/Http/Endpoints/theme-showcase.php [END,NC]
+RewriteRule ^Files/Api/digital-release/upload\.php$ - [E=ZONELY_API:digital-release/upload,NC]
+RewriteRule ^Files/Api/digital-release/upload\.php$ Files/Controllers/ControllersAll.php [END,NC,QSD]
 RewriteRule ^Files/Api/([a-z0-9_.-]+)\.php$ - [E=ZONELY_API:$1,NC]
 RewriteRule ^Files/Api/[a-z0-9_.-]+\.php$ Files/Controllers/ControllersAll.php [END,NC]
 RewriteRule ^api/license/check/?$ Files/Api/license-check.php [L,NC,QSD]

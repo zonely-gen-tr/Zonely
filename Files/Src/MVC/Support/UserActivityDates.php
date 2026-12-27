@@ -48,7 +48,28 @@ final class UserActivityDates
     public static function recent($db): array
     {
         if ($db instanceof PDO && $db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql') {
-            $columns = $db->query('SHOW COLUMNS FROM userslist')->fetchAll(PDO::FETCH_COLUMN);
+            $columns = [];
+            if ($db instanceof \ZonelyNativeSchemaPDO && !$db->inTransaction()
+                && method_exists($db, 'zonelySchemaCacheIdentity')
+                && class_exists('ZonelySchemaCache', false) && method_exists('ZonelySchemaCache', 'columns')) {
+                try {
+                    $identity = $db->zonelySchemaCacheIdentity();
+                    if (($identity['generation'] ?? null) === 1) {
+                        $shape = \ZonelySchemaCache::columns($db, 'userslist');
+                        $names = array_column($shape, 'COLUMN_NAME');
+                        if (count($names) === count($shape) && in_array('id', $names, true)
+                            && in_array('created_at', $names, true)) $columns = $names;
+                    }
+                } catch (\PDOException $e) {
+                    $columns = [];
+                }
+            }
+            if (!$columns && $db instanceof \ZonelyNativeSchemaPDO && !$db->inTransaction()) {
+                $columns = self::recentColumns($db);
+            }
+            if (!$columns) {
+                $columns = $db->query('SHOW COLUMNS FROM userslist')->fetchAll(PDO::FETCH_COLUMN);
+            }
             $web = self::timestampSql('created_at', $columns, true);
             $authMe = self::timestampSql('authme_created_at', $columns);
             $nLogin = self::timestampSql('creation_date', $columns);
@@ -67,6 +88,49 @@ final class UserActivityDates
             return ($b['registration_timestamp'] <=> $a['registration_timestamp']) ?: ((int) $b['id'] <=> (int) $a['id']);
         });
         return array_slice($users, 0, 8);
+    }
+
+    // No cross-request state. Avoid scanning INFORMATION_SCHEMA after a schema change.
+    private static function recentColumns(PDO $db): array
+    {
+        try {
+            if ($db->getAttribute(PDO::ATTR_ERRMODE) !== PDO::ERRMODE_EXCEPTION ||
+                $db->getAttribute(PDO::ATTR_CASE) !== PDO::CASE_NATURAL) {
+                return [];
+            }
+            $definition = $db->query('SHOW CREATE TABLE userslist');
+            $ddl = $definition->fetchColumn(1);
+            $definition->closeCursor();
+            if (!is_string($ddl) || !str_starts_with($ddl, 'CREATE TABLE `userslist` (') ||
+                stripos($ddl, 'INVISIBLE') !== false) {
+                return [];
+            }
+            // Read only the result metadata, never fetch accounts.
+            $statement = $db->query('SELECT * FROM userslist LIMIT 0');
+            $fields = [];
+            try {
+                $count = $statement->columnCount();
+                for ($i = 0; $i < $count; ++$i) {
+                    $meta = $statement->getColumnMeta($i);
+                    if (!is_string($meta['name'] ?? null) || $meta['name'] === '') {
+                        return [];
+                    }
+                    $fields[] = $meta['name'];
+                }
+            } finally {
+                $statement->closeCursor();
+            }
+            // Hidden or unreported fields can affect registration order. Ask the original
+            // query whenever the two live metadata sources disagree on a relevant field.
+            foreach (['id', 'created_at', 'email', 'authme_created_at', 'creation_date'] as $field) {
+                if (in_array($field, $fields, true) !== (stripos($ddl, '`' . $field . '`') !== false)) {
+                    return [];
+                }
+            }
+            return in_array('id', $fields, true) && in_array('created_at', $fields, true) ? $fields : [];
+        } catch (\PDOException $failure) {
+            return [];
+        }
     }
 
     private static function timestampSql(string $column, array $columns, bool $dateOnly = false): string

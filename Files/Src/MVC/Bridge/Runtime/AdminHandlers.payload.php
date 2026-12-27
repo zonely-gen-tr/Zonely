@@ -107,7 +107,13 @@ require_once __DIR__.'/../../I18n/Runtime.php';
                 exit;
             }
 
-            if (!empty($_GET['zonely_graphics_api'])) {
+            if (isset($_SERVER['HTTP_X_ZONELY_STREAM']) &&
+    rtrim((string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/') === '/admin/upgrade') {
+    require_once __ROOT__ . '/Files/Src/MVC/Admin/BootstrapPanel/StreamUpdate.php';
+    \Zonely\MVC\Admin\BootstrapPanel\StreamUpdate::respond($getAdmin, $perms);
+}
+
+if (!empty($_GET['zonely_graphics_api'])) {
                 $GLOBALS['db'] = $db;
                 if (isset($loggedDb) && $loggedDb instanceof PDO) {
                     $GLOBALS['loggedDb'] = $loggedDb;

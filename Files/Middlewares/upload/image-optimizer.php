@@ -119,14 +119,14 @@ final class ImageOptimizer
                 $transparent = imagecolorallocatealpha($next, 0, 0, 0, 127);
                 imagefill($next, 0, 0, $transparent);
                 if (!imagecopyresampled($next, $original, 0, 0, 0, 0, $nextWidth, $nextHeight, $width, $height)) {
-                    imagedestroy($next);
+                    unset($next);
                     return false;
                 }
-                if ($image !== $original) imagedestroy($image);
+                if ($image !== $original) unset($image);
                 $image = $next;
             }
         } finally {
-            if ($image !== $original) imagedestroy($image);
+            if ($image !== $original) unset($image);
         }
         $upload->error = $upload->translate('image_output_too_big');
         return false;
