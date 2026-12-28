@@ -39,8 +39,6 @@ Zonely lisans ücreti, abonelik bedeli veya satış komisyonu almaz. Barındırm
 
 <p align="center"><a href="https://github.com/zonely-gen-tr/Zonely-Migration"><img width="100%" src="https://raw.githubusercontent.com/zonely-gen-tr/Zonely-Docs/main/showcase/tr/migration.svg" alt="Zonely’ye geçiş"></a></p>
 
-<p align="center"><a href="https://sandbox.zonely.gen.tr/demo/selector"><img width="100%" src="https://raw.githubusercontent.com/zonely-gen-tr/Zonely-Docs/main/showcase/tr/communities.svg" alt="Zonely kullanan topluluklar"></a></p>
-
 **Kurulum** · [Zonely.zip dosyasını indirin](https://github.com/zonely-gen-tr/Zonely/releases/latest/download/Zonely.zip) ve site kök dizinine çıkarın. PHP 8.2–8.5, uyumlu ionCube Loader ve MySQL kullanın. Alan adınızda `/zonely/setup` adresini açın. Korumalı iki PHP dosyasını `Files/Controllers` içinde birlikte tutun. MVC kodunu, şablonları ve görselleri [yazılım lisansı](../LICENSE.md) kapsamında düzenleyebilirsiniz.
 
 ## Temalar

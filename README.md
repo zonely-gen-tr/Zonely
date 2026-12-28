@@ -39,8 +39,6 @@ Zonely charges no license fee, subscription or sales commission. You choose your
 
 <p align="center"><a href="https://github.com/zonely-gen-tr/Zonely-Migration"><img width="100%" src="https://raw.githubusercontent.com/zonely-gen-tr/Zonely-Docs/main/showcase/en/migration.svg" alt="Moving your site to Zonely"></a></p>
 
-<p align="center"><a href="https://sandbox.zonely.gen.tr/demo/selector"><img width="100%" src="https://raw.githubusercontent.com/zonely-gen-tr/Zonely-Docs/main/showcase/en/communities.svg" alt="Communities using Zonely"></a></p>
-
 **Installation** · [Download Zonely.zip](https://github.com/zonely-gen-tr/Zonely/releases/latest/download/Zonely.zip) and extract it into the site root. Use PHP 8.2–8.5 with a compatible ionCube Loader and MySQL. Open `/zonely/setup` on your domain. Keep both protected PHP files together in `Files/Controllers`. The MVC code, templates and assets are editable under the [software license](LICENSE.md).
 
 ## Themes
